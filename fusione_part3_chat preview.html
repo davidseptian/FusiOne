@@ -1,0 +1,397 @@
+<iframe srcdoc='<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FusiOne — Omnichannel</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --blue-900:#0C2D6B; --blue-800:#1040A0; --blue-700:#1550C0;
+  --blue-600:#1A63D8; --blue-500:#2176F5; --blue-400:#4D94FF;
+  --blue-200:#93C5FD; --blue-100:#E8F0FE; --blue-50:#F0F4FF;
+  --white:#FFFFFF; --gray-50:#F7F8FA; --gray-100:#EEF0F4;
+  --gray-200:#DDE1E9; --gray-300:#C4CAD6; --gray-400:#9AA3B5;
+  --gray-500:#6B7589; --gray-600:#4A5366; --gray-700:#323B4E;
+  --gray-800:#1e293b; --gray-900:#111827;
+  --green:#16A34A; --green-bg:#DCFCE7;
+  --red:#DC2626; --red-bg:#FEE2E2;
+  --orange:#D97706; --orange-bg:#FEF3C7;
+  --sidebar-w:228px; --header-h:56px;
+  --font:"Plus Jakarta Sans",sans-serif;
+  --radius:10px; --radius-sm:6px;
+  --shadow-sm:0 1px 3px rgba(0,0,0,.07),0 1px 2px rgba(0,0,0,.05);
+  --shadow:0 4px 12px rgba(0,0,0,.08);
+}
+html,body{height:100%;font-family:var(--font);background:var(--gray-50);color:var(--gray-900);font-size:13px;}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-thumb{background:var(--gray-300);border-radius:10px}
+.app{display:flex;height:100vh;overflow:hidden}
+.sidebar{width:var(--sidebar-w);background:var(--blue-900);display:flex;flex-direction:column;flex-shrink:0;overflow-y:auto;overflow-x:hidden;z-index:100}
+.sidebar-brand{display:flex;align-items:center;gap:10px;padding:0 18px;height:var(--header-h);border-bottom:1px solid rgba(255,255,255,.08);flex-shrink:0}
+.brand-icon{width:30px;height:30px;background:var(--blue-500);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#fff;letter-spacing:-1px}
+.brand-name{font-size:15px;font-weight:800;color:#fff;letter-spacing:-.3px}
+.brand-sub{font-size:9px;color:rgba(255,255,255,.4);letter-spacing:.08em;text-transform:uppercase;margin-top:1px}
+.sidebar-store{margin:12px 12px 8px;background:rgba(255,255,255,.07);border-radius:var(--radius-sm);padding:9px 10px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.store-avatar{width:26px;height:26px;border-radius:6px;background:var(--blue-500);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0}
+.store-name{font-size:11px;font-weight:600;color:#fff}
+.store-role{font-size:10px;color:rgba(255,255,255,.45)}
+.nav-label{font-size:9.5px;font-weight:600;color:rgba(255,255,255,.3);letter-spacing:.1em;text-transform:uppercase;padding:14px 18px 6px}
+.nav-item{display:flex;align-items:center;gap:9px;padding:8px 18px 8px 16px;cursor:pointer;border-left:3px solid transparent;transition:all .15s}
+.nav-item:hover{background:rgba(255,255,255,.06)}
+.nav-item.active{background:rgba(33,118,245,.25);border-left-color:var(--blue-400)}
+.nav-icon{width:18px;height:18px;display:flex;align-items:center;justify-content:center;flex-shrink:0;opacity:.65;color:#fff}
+.nav-item.active .nav-icon{opacity:1}
+.nav-text{font-size:12.5px;font-weight:500;color:rgba(255,255,255,.75);flex:1}
+.nav-item.active .nav-text{color:#fff;font-weight:600}
+.nav-badge{background:var(--red);color:#fff;font-size:9px;font-weight:700;padding:2px 5px;border-radius:10px;min-width:18px;text-align:center}
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.header{height:var(--header-h);background:var(--white);border-bottom:1px solid var(--gray-200);display:flex;align-items:center;gap:12px;padding:0 20px;flex-shrink:0;z-index:50;box-shadow:var(--shadow-sm)}
+.header-title{font-size:15px;font-weight:700;color:var(--gray-900);flex:1}
+.hbtn{display:flex;align-items:center;gap:5px;padding:6px 12px;border-radius:var(--radius-sm);font-size:12px;font-weight:600;cursor:pointer;border:none;transition:all .15s;font-family:var(--font)}
+.hbtn-ghost{background:transparent;color:var(--gray-600);border:1px solid var(--gray-200)}
+.hbtn-ghost:hover{background:var(--gray-50)}
+.hbtn-primary{background:var(--blue-600);color:#fff}
+.hbtn-primary:hover{background:var(--blue-700)}
+.icon-btn{width:32px;height:32px;border-radius:var(--radius-sm);background:transparent;border:1px solid var(--gray-200);display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;color:var(--gray-500)}
+.notif-dot{position:absolute;top:5px;right:5px;width:6px;height:6px;background:var(--red);border-radius:50%;border:1.5px solid #fff}
+.user-avatar{width:30px;height:30px;border-radius:50%;background:var(--blue-600);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;cursor:pointer;margin-left:4px}
+.divider-v{width:1px;height:20px;background:var(--gray-200)}
+.content{flex:1;overflow:hidden;display:flex;flex-direction:column}
+.page{display:none;flex:1;overflow:hidden;flex-direction:column}
+.page.active{display:flex}
+.card{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius);box-shadow:var(--shadow-sm)}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:20px;font-size:10.5px;font-weight:600}
+.badge-blue{background:var(--blue-100);color:var(--blue-700)}
+.badge-green{background:var(--green-bg);color:var(--green)}
+.badge-red{background:var(--red-bg);color:var(--red)}
+.badge-orange{background:var(--orange-bg);color:var(--orange)}
+.badge-gray{background:var(--gray-100);color:var(--gray-600)}
+.plat-icon{width:18px;height:18px;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;color:#fff;flex-shrink:0}
+.plat-shopee{background:#EE4D2D}.plat-tokped{background:#00AA5B}.plat-tiktok{background:#111}
+.plat-lazada{background:#0F2AB0}.plat-wa{background:#25D366}
+.plat-ig{background:linear-gradient(135deg,#E1306C,#833AB4)}.plat-fb{background:#1877F2}
+table{width:100%;border-collapse:collapse}
+thead th{padding:10px 12px;background:var(--gray-50);font-size:11px;font-weight:600;color:var(--gray-500);text-align:left;white-space:nowrap;border-bottom:1px solid var(--gray-200)}
+tbody td{padding:10px 12px;border-bottom:1px solid var(--gray-100);vertical-align:middle;font-size:12px;color:var(--gray-700)}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:var(--gray-50)}
+.sel{padding:7px 10px;border:1px solid var(--gray-200);border-radius:var(--radius-sm);font-size:12px;font-family:var(--font);color:var(--gray-700);background:var(--white);outline:none;cursor:pointer}
+.page-tabs{display:flex;gap:0;border-bottom:1px solid var(--gray-200);background:var(--white);padding:0 16px;flex-shrink:0}
+.page-tab{padding:12px 16px;font-size:12.5px;font-weight:500;color:var(--gray-500);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .15s;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.page-tab:hover{color:var(--gray-700)}
+.page-tab.active{color:var(--blue-600);font-weight:600;border-bottom-color:var(--blue-600)}
+.chat-layout{display:flex;flex:1;overflow:hidden}
+.chat-sidebar{width:295px;border-right:1px solid var(--gray-200);display:flex;flex-direction:column;background:var(--white);flex-shrink:0}
+.chat-sidebar-header{padding:12px 14px;border-bottom:1px solid var(--gray-100);display:flex;flex-direction:column;gap:8px}
+.chat-search{display:flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid var(--gray-200);border-radius:var(--radius-sm);background:var(--gray-50)}
+.chat-search input{border:none;outline:none;font-size:12px;font-family:var(--font);color:var(--gray-700);background:transparent;width:100%}
+.filter-row{display:flex;gap:4px;overflow-x:auto}
+.filter-row::-webkit-scrollbar{height:0}
+.filter-pill{padding:3px 9px;border-radius:20px;font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap;border:1px solid var(--gray-200);color:var(--gray-500);background:var(--white);display:flex;align-items:center;gap:3px}
+.filter-pill.active{background:var(--blue-600);color:#fff;border-color:var(--blue-600)}
+.chat-list{flex:1;overflow-y:auto}
+.chat-row{display:flex;align-items:flex-start;gap:9px;padding:11px 14px;border-bottom:1px solid var(--gray-100);cursor:pointer;transition:background .1s}
+.chat-row:hover{background:var(--gray-50)}
+.chat-row.is-active{background:var(--blue-50);border-left:3px solid var(--blue-500);padding-left:11px}
+.chat-row.unread .chat-name{font-weight:700;color:var(--gray-900)}
+.cavatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;position:relative}
+.cavatar-badge{position:absolute;bottom:-2px;right:-2px;width:14px;height:14px;border-radius:3px;border:1.5px solid #fff;display:flex;align-items:center;justify-content:center;font-size:7px;font-weight:800;color:#fff}
+.chat-meta{flex:1;min-width:0}
+.chat-name-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:2px}
+.chat-name{font-size:12px;font-weight:500;color:var(--gray-700)}
+.chat-time{font-size:10px;color:var(--gray-400)}
+.chat-preview{font-size:11px;color:var(--gray-400);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.unread-dot{width:7px;height:7px;background:var(--blue-500);border-radius:50%;flex-shrink:0;margin-top:6px}
+.chat-window{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.chat-win-header{padding:12px 16px;border-bottom:1px solid var(--gray-200);display:flex;align-items:center;gap:10px;background:var(--white);flex-shrink:0}
+.chat-win-avatar{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+.chat-messages{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px;background:var(--gray-50)}
+.msg-bubble{max-width:65%;display:flex;flex-direction:column;gap:3px}
+.msg-bubble.out{align-self:flex-end;align-items:flex-end}
+.msg-bubble.in{align-self:flex-start;align-items:flex-start}
+.bubble{padding:9px 13px;border-radius:12px;font-size:12px;line-height:1.55}
+.msg-bubble.in .bubble{background:var(--white);color:var(--gray-800);border:1px solid var(--gray-200);border-bottom-left-radius:3px}
+.msg-bubble.out .bubble{background:var(--blue-600);color:#fff;border-bottom-right-radius:3px}
+.bubble-time{font-size:10px;color:var(--gray-400);padding:0 3px}
+.date-label{text-align:center;font-size:10.5px;color:var(--gray-400);font-weight:600;margin:4px 0}
+.chat-toolbar{padding:6px 14px;border-top:1px solid var(--gray-100);background:var(--white);display:flex;gap:5px;flex-shrink:0}
+.chat-input-row{padding:8px 14px 10px;border-top:1px solid var(--gray-100);background:var(--white);display:flex;align-items:center;gap:8px;flex-shrink:0}
+.chat-input{flex:1;padding:8px 14px;border:1px solid var(--gray-200);border-radius:20px;font-size:12.5px;font-family:var(--font);outline:none;color:var(--gray-800);background:var(--gray-50)}
+.send-btn{width:34px;height:34px;border-radius:50%;background:var(--blue-600);border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff;flex-shrink:0}
+.customer-panel{width:225px;border-left:1px solid var(--gray-200);background:var(--white);overflow-y:auto;flex-shrink:0}
+.cp-sec{padding:12px 14px;border-bottom:1px solid var(--gray-100)}
+.cp-lbl{font-size:10px;font-weight:700;color:var(--gray-400);letter-spacing:.06em;text-transform:uppercase;margin-bottom:7px}
+.cp-row{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:5px;font-size:11.5px}
+.cp-key{color:var(--gray-500)}
+.cp-val{color:var(--gray-800);font-weight:500;text-align:right;max-width:120px;word-break:break-word}
+.order-layout{display:flex;flex-direction:column;flex:1;overflow:hidden;padding:14px;gap:11px}
+.order-sum-row{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;flex-shrink:0}
+.osc{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius);padding:12px 14px;box-shadow:var(--shadow-sm);cursor:pointer;transition:border-color .15s}
+.osc:hover{border-color:var(--blue-400)}
+.osc.active{border-color:var(--blue-500);background:var(--blue-50)}
+.osc-lbl{font-size:11px;color:var(--gray-500);margin-bottom:3px}
+.osc-val{font-size:22px;font-weight:700;color:var(--gray-900)}
+.osc.active .osc-val{color:var(--blue-600)}
+.osc-sub{font-size:10.5px;color:var(--gray-400);margin-top:2px}
+.order-toolbar{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.order-search{display:flex;align-items:center;gap:6px;padding:7px 11px;border:1px solid var(--gray-200);border-radius:var(--radius-sm);background:var(--white);flex:1;max-width:280px}
+.order-search input{border:none;outline:none;font-size:12px;font-family:var(--font);color:var(--gray-700);background:transparent;width:100%}
+.order-table-wrap{flex:1;overflow:auto;background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius);box-shadow:var(--shadow-sm)}
+.promo-layout{display:flex;flex-direction:column;flex:1;overflow:hidden;padding:14px;gap:11px}
+.ptab-content{display:none;flex:1;overflow:auto;flex-direction:column;gap:11px}
+.ptab-content.active{display:flex}
+.promo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.promo-card{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow-sm)}
+.promo-card-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+.promo-card-title{font-size:12.5px;font-weight:600;color:var(--gray-800);margin-bottom:3px}
+.promo-card-sub{font-size:11px;color:var(--gray-400);margin-bottom:8px;line-height:1.4}
+.promo-card-val{font-size:20px;font-weight:700;color:var(--gray-900)}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon">F1</div>
+    <div><div class="brand-name">FusiOne</div><div class="brand-sub">Omnichannel ERP</div></div>
+  </div>
+  <div class="sidebar-store">
+    <div class="store-avatar">H</div>
+    <div><div class="store-name">Hypospot Official</div><div class="store-role">Owner · 4 channel aktif</div></div>
+    <div style="color:rgba(255,255,255,.4);font-size:10px;margin-left:auto">⌄</div>
+  </div>
+  <div class="nav-label">Utama</div>
+  <div class="nav-item" onclick="switchPage(&apos;dashboard&apos;)">
+    <div class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+    <div class="nav-text">Dashboard</div>
+  </div>
+  <div class="nav-label">Omnichannel</div>
+  <div class="nav-item active" id="nav-chat" onclick="switchPage(&apos;chat&apos;)">
+    <div class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+    <div class="nav-text">Chat Terpadu</div><div class="nav-badge">12</div>
+  </div>
+  <div class="nav-item" id="nav-order" onclick="switchPage(&apos;order&apos;)">
+    <div class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg></div>
+    <div class="nav-text">Kelola Pesanan</div><div class="nav-badge">39</div>
+  </div>
+  <div class="nav-item" id="nav-promo" onclick="switchPage(&apos;promo&apos;)">
+    <div class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
+    <div class="nav-text">Produk &amp; Promo</div>
+  </div>
+  <div class="nav-label">Keuangan</div>
+  <div class="nav-item"><div class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div class="nav-text">Finance</div></div>
+  <div class="nav-label">Gudang</div>
+  <div class="nav-item"><div class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></div><div class="nav-text">Inventory</div></div>
+  <div class="nav-label">Marketing</div>
+  <div class="nav-item"><div class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></svg></div><div class="nav-text">WA Blast</div></div>
+  <div style="flex:1"></div>
+  <div style="padding:12px;border-top:1px solid rgba(255,255,255,.08)">
+    <div class="nav-item" style="border-radius:var(--radius-sm)">
+      <div class="nav-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
+      <div><div class="nav-text" style="line-height:1.2">David Septian</div><div style="font-size:10px;color:rgba(255,255,255,.35)">Owner</div></div>
+    </div>
+  </div>
+</aside>
+<div class="main">
+  <header class="header">
+    <div class="header-title" id="hdr-title">Chat Terpadu <span style="font-size:11px;color:var(--gray-400);font-weight:400;margin-left:6px">Semua pesan dari semua platform</span></div>
+    <div style="display:flex;align-items:center;gap:8px">
+      <div class="icon-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><div class="notif-dot"></div></div>
+      <div class="icon-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
+      <div class="divider-v"></div>
+      <div class="user-avatar">DS</div>
+    </div>
+  </header>
+  <div class="content">
+    <!-- CHAT -->
+    <div class="page active" id="page-chat">
+      <div class="chat-layout">
+        <div class="chat-sidebar">
+          <div class="chat-sidebar-header">
+            <div class="chat-search"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="flex-shrink:0;color:var(--gray-400)"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><input type="text" placeholder="Cari nama / pesan..."></div>
+            <div class="filter-row">
+              <div class="filter-pill active">Semua (12)</div>
+              <div class="filter-pill"><span class="plat-icon plat-shopee" style="width:12px;height:12px;font-size:6px">S</span>Shopee</div>
+              <div class="filter-pill"><span class="plat-icon plat-tokped" style="width:12px;height:12px;font-size:6px">T</span>Tokped</div>
+              <div class="filter-pill"><span class="plat-icon plat-tiktok" style="width:12px;height:12px;font-size:6px">TT</span>TikTok</div>
+              <div class="filter-pill"><span class="plat-icon plat-wa" style="width:12px;height:12px;font-size:6px">W</span>WA</div>
+              <div class="filter-pill"><span class="plat-icon plat-ig" style="width:12px;height:12px;font-size:6px">I</span>IG</div>
+            </div>
+          </div>
+          <div class="chat-list">
+            <div class="chat-row unread is-active"><div class="cavatar" style="background:#DCFCE7;color:#16A34A">AN<div class="cavatar-badge plat-shopee">S</div></div><div class="chat-meta"><div class="chat-name-row"><div class="chat-name">Anisa Rahayu</div><div class="chat-time">10:32</div></div><div class="chat-preview">Kak stok lem sepatu masih ada gak?</div></div><div class="unread-dot"></div></div>
+            <div class="chat-row unread"><div class="cavatar" style="background:#FEF3C7;color:#D97706">RP<div class="cavatar-badge plat-wa">W</div></div><div class="chat-meta"><div class="chat-name-row"><div class="chat-name">Rizky Prabowo</div><div class="chat-time">09:58</div></div><div class="chat-preview">Bisa COD gak kak untuk daerah Jakarta?</div></div><div class="unread-dot"></div></div>
+            <div class="chat-row unread"><div class="cavatar" style="background:#FCE7F3;color:#9D174D">SM<div class="cavatar-badge plat-ig">I</div></div><div class="chat-meta"><div class="chat-name-row"><div class="chat-name">Siti Munawaroh</div><div class="chat-time">09:21</div></div><div class="chat-preview">Request custom bundle bisa gak kak?</div></div><div class="unread-dot"></div></div>
+            <div class="chat-row"><div class="cavatar" style="background:var(--blue-100);color:var(--blue-700)">BW<div class="cavatar-badge plat-tiktok">TT</div></div><div class="chat-meta"><div class="chat-name-row"><div class="chat-name">Budi Wibowo</div><div class="chat-time">Kem.</div></div><div class="chat-preview">Makasih kak udah cepet 🙏</div></div></div>
+            <div class="chat-row"><div class="cavatar" style="background:#EDE9FE;color:#7C3AED">DM<div class="cavatar-badge plat-tokped">T</div></div><div class="chat-meta"><div class="chat-name-row"><div class="chat-name">Dewi Maharani</div><div class="chat-time">Kem.</div></div><div class="chat-preview">Boleh minta foto produk lebih jelas kak?</div></div></div>
+            <div class="chat-row"><div class="cavatar" style="background:#FEE2E2;color:#DC2626">HA<div class="cavatar-badge plat-fb">F</div></div><div class="chat-meta"><div class="chat-name-row"><div class="chat-name">Hendra Agus</div><div class="chat-time">Sen</div></div><div class="chat-preview">Produknya bagus banget, mau order lagi!</div></div></div>
+          </div>
+        </div>
+        <div class="chat-window">
+          <div class="chat-win-header">
+            <div class="chat-win-avatar" style="background:#DCFCE7;color:#16A34A">AN</div>
+            <div style="flex:1"><div style="font-size:13px;font-weight:600;color:var(--gray-900)">Anisa Rahayu</div><div style="font-size:11px;color:var(--gray-400);display:flex;align-items:center;gap:5px"><span class="plat-icon plat-shopee" style="width:13px;height:13px;font-size:7px">S</span>Shopee · Terakhir aktif 10 mnt lalu</div></div>
+            <button class="hbtn hbtn-ghost" style="font-size:11px">Lihat Pesanan</button>
+            <button class="hbtn hbtn-ghost" style="font-size:11px">Profil</button>
+          </div>
+          <div class="chat-messages">
+            <div class="date-label">Hari ini, 4 Juni 2026</div>
+            <div class="msg-bubble in"><div class="bubble">Halo kak, mau tanya stok HypoGlue lem sepatu super masih ada gak? Yang 30ml.</div><div class="bubble-time">10:28</div></div>
+            <div class="msg-bubble out"><div class="bubble">Halo kak Anisa 😊 Masih ada stoknya! HypoGlue 30ml ready. Mau order berapa pcs?</div><div class="bubble-time">10:30 ✓✓</div></div>
+            <div class="msg-bubble in"><div class="bubble">Syukurlah kak! Rencananya mau order 3 pcs. Bisa dapat diskon gak kak kalau beli 3?</div><div class="bubble-time">10:31</div></div>
+            <div class="msg-bubble in"><div class="bubble">Kak stok lem sepatu masih ada gak? 🙏</div><div class="bubble-time">10:32</div></div>
+          </div>
+          <div class="chat-toolbar">
+            <button class="hbtn hbtn-ghost" style="font-size:11px">📎 Lampiran</button>
+            <button class="hbtn hbtn-ghost" style="font-size:11px">🏷️ Kirim Produk</button>
+            <button class="hbtn hbtn-ghost" style="font-size:11px">🎟️ Voucher</button>
+            <button class="hbtn hbtn-ghost" style="font-size:11px">📋 Template</button>
+          </div>
+          <div class="chat-input-row">
+            <input type="text" class="chat-input" placeholder="Ketik pesan..." value="Bisa kak! Kalau beli 3 pcs dapet diskon 10% ya 😊 Total jadi Rp">
+            <button class="send-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
+          </div>
+        </div>
+        <div class="customer-panel">
+          <div style="padding:14px;border-bottom:1px solid var(--gray-100);text-align:center">
+            <div style="width:46px;height:46px;border-radius:50%;background:#DCFCE7;color:#16A34A;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;margin:0 auto 7px">AN</div>
+            <div style="font-size:13px;font-weight:600;color:var(--gray-900)">Anisa Rahayu</div>
+            <div style="font-size:11px;color:var(--gray-400);margin-top:2px">Customer sejak Mar 2025</div>
+            <span class="badge badge-green" style="margin-top:6px">Pelanggan Aktif</span>
+          </div>
+          <div class="cp-sec"><div class="cp-lbl">Info Kontak</div><div class="cp-row"><span class="cp-key">Platform</span><span class="cp-val" style="display:flex;align-items:center;gap:3px"><span class="plat-icon plat-shopee" style="width:13px;height:13px;font-size:7px">S</span>Shopee</span></div><div class="cp-row"><span class="cp-key">Kota</span><span class="cp-val">Jakarta Selatan</span></div><div class="cp-row"><span class="cp-key">WhatsApp</span><span class="cp-val" style="color:var(--blue-600)">+62 812-xxx</span></div></div>
+          <div class="cp-sec"><div class="cp-lbl">Riwayat Transaksi</div><div class="cp-row"><span class="cp-key">Total Order</span><span class="cp-val" style="font-weight:700;color:var(--gray-900)">7 pesanan</span></div><div class="cp-row"><span class="cp-key">Total Belanja</span><span class="cp-val" style="font-weight:700;color:var(--green)">Rp 642.000</span></div><div class="cp-row"><span class="cp-key">Terakhir Order</span><span class="cp-val">12 Mei 2026</span></div><div class="cp-row"><span class="cp-key">Rating ke Toko</span><span class="cp-val">⭐ 5.0</span></div></div>
+          <div class="cp-sec"><div class="cp-lbl">Sering Dibeli</div><div style="display:flex;flex-direction:column;gap:5px"><div style="font-size:11.5px;color:var(--gray-700);display:flex;justify-content:space-between"><span>HypoGlue 30ml</span><span class="badge badge-blue">4x</span></div><div style="font-size:11.5px;color:var(--gray-700);display:flex;justify-content:space-between"><span>Silica Gel 50g</span><span class="badge badge-blue">2x</span></div><div style="font-size:11.5px;color:var(--gray-700);display:flex;justify-content:space-between"><span>Starterkit Prem.</span><span class="badge badge-blue">1x</span></div></div></div>
+          <div class="cp-sec"><button class="hbtn hbtn-primary" style="width:100%;justify-content:center;font-size:12px">Kirim WA Blast</button></div>
+        </div>
+      </div>
+    </div>
+    <!-- ORDER -->
+    <div class="page" id="page-order">
+      <div class="page-tabs">
+        <div class="page-tab active">Pesanan Baru <span class="badge badge-red">39</span></div>
+        <div class="page-tab">Diproses <span class="badge badge-orange">28</span></div>
+        <div class="page-tab">Dikirim <span class="badge badge-blue">98</span></div>
+        <div class="page-tab">Selesai</div>
+        <div class="page-tab">Pembatalan / Retur <span class="badge badge-red">5</span></div>
+      </div>
+      <div class="order-layout">
+        <div class="order-sum-row">
+          <div class="osc active"><div class="osc-lbl">Pesanan Baru</div><div class="osc-val">39</div><div class="osc-sub">Butuh tindakan</div></div>
+          <div class="osc"><div class="osc-lbl">Diproses</div><div class="osc-val">28</div><div class="osc-sub">Dalam packing</div></div>
+          <div class="osc"><div class="osc-lbl">Dalam Pengiriman</div><div class="osc-val">98</div><div class="osc-sub">Di kurir</div></div>
+          <div class="osc"><div class="osc-lbl">Selesai Hari Ini</div><div class="osc-val">22</div><div class="osc-sub" style="color:var(--green)">+12 vs kemarin</div></div>
+          <div class="osc"><div class="osc-lbl">Retur / Batal</div><div class="osc-val" style="color:var(--red)">5</div><div class="osc-sub">Perlu review</div></div>
+        </div>
+        <div class="order-toolbar">
+          <div class="order-search"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="flex-shrink:0;color:var(--gray-400)"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><input type="text" placeholder="Cari no. pesanan / nama pembeli..."></div>
+          <select class="sel"><option>Semua Channel</option><option>Shopee</option><option>Tokopedia</option><option>TikTok Shop</option><option>Lazada</option></select>
+          <select class="sel"><option>Semua Kurir</option><option>JNE</option><option>J&amp;T</option><option>SiCepat</option></select>
+          <div style="margin-left:auto;display:flex;gap:6px">
+            <button class="hbtn hbtn-ghost" style="font-size:12px">Export</button>
+            <button class="hbtn hbtn-primary" style="font-size:12px">Proses Semua (39)</button>
+          </div>
+        </div>
+        <div class="order-table-wrap">
+          <table>
+            <thead><tr><th><input type="checkbox"></th><th>No. Pesanan</th><th>Pembeli</th><th>Produk</th><th>Channel</th><th>Total</th><th>Kurir</th><th>Tgl Order</th><th>Status</th><th>Aksi</th></tr></thead>
+            <tbody>
+              <tr><td><input type="checkbox"></td><td><span style="color:var(--blue-600);font-weight:700;font-size:11.5px">#SP-8845</span></td><td><div style="font-size:12px;font-weight:500">Anisa Rahayu</div><div style="font-size:10px;color:var(--gray-400)">Jakarta Selatan</div></td><td><div style="font-size:12px">HypoGlue 30ml × 3</div><div style="font-size:10px;color:var(--gray-400)">+ Silica Gel 50g × 1</div></td><td><span class="plat-icon plat-shopee">S</span></td><td style="font-weight:600">Rp 135.000</td><td><span class="badge badge-gray">J&amp;T Express</span></td><td style="font-size:11px;color:var(--gray-500)">04 Jun, 10:28</td><td><span class="badge badge-red">Baru</span></td><td><div style="display:flex;gap:4px"><button class="hbtn hbtn-primary" style="font-size:10.5px;padding:4px 8px">Proses</button><button class="hbtn hbtn-ghost" style="font-size:10.5px;padding:4px 8px">Detail</button></div></td></tr>
+              <tr><td><input type="checkbox"></td><td><span style="color:var(--blue-600);font-weight:700;font-size:11.5px">#TT-5521</span></td><td><div style="font-size:12px;font-weight:500">Budi Wibowo</div><div style="font-size:10px;color:var(--gray-400)">Surabaya</div></td><td><div style="font-size:12px">Starterkit Premium × 1</div></td><td><span class="plat-icon plat-tiktok">TT</span></td><td style="font-weight:600">Rp 185.000</td><td><span class="badge badge-gray">SiCepat</span></td><td style="font-size:11px;color:var(--gray-500)">04 Jun, 09:45</td><td><span class="badge badge-red">Baru</span></td><td><div style="display:flex;gap:4px"><button class="hbtn hbtn-primary" style="font-size:10.5px;padding:4px 8px">Proses</button><button class="hbtn hbtn-ghost" style="font-size:10.5px;padding:4px 8px">Detail</button></div></td></tr>
+              <tr><td><input type="checkbox"></td><td><span style="color:var(--blue-600);font-weight:700;font-size:11.5px">#TK-2290</span></td><td><div style="font-size:12px;font-weight:500">Dewi Maharani</div><div style="font-size:10px;color:var(--gray-400)">Bandung</div></td><td><div style="font-size:12px">Alat Press Penjepit × 2</div></td><td><span class="plat-icon plat-tokped">T</span></td><td style="font-weight:600">Rp 248.000</td><td><span class="badge badge-gray">JNE REG</span></td><td style="font-size:11px;color:var(--gray-500)">04 Jun, 09:12</td><td><span class="badge badge-red">Baru</span></td><td><div style="display:flex;gap:4px"><button class="hbtn hbtn-primary" style="font-size:10.5px;padding:4px 8px">Proses</button><button class="hbtn hbtn-ghost" style="font-size:10.5px;padding:4px 8px">Detail</button></div></td></tr>
+              <tr><td><input type="checkbox"></td><td><span style="color:var(--blue-600);font-weight:700;font-size:11.5px">#LZ-0118</span></td><td><div style="font-size:12px;font-weight:500">Hendra Agus</div><div style="font-size:10px;color:var(--gray-400)">Bekasi</div></td><td><div style="font-size:12px">Silica Gel 200g × 10</div></td><td><span class="plat-icon plat-lazada">L</span></td><td style="font-weight:600">Rp 420.000</td><td><span class="badge badge-gray">Lazada Express</span></td><td style="font-size:11px;color:var(--gray-500)">03 Jun, 22:14</td><td><span class="badge badge-red">Baru</span></td><td><div style="display:flex;gap:4px"><button class="hbtn hbtn-primary" style="font-size:10.5px;padding:4px 8px">Proses</button><button class="hbtn hbtn-ghost" style="font-size:10.5px;padding:4px 8px">Detail</button></div></td></tr>
+            </tbody>
+          </table>
+          <div style="padding:11px 16px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--gray-100)">
+            <span style="font-size:11.5px;color:var(--gray-500)">Menampilkan 4 dari 39 pesanan baru</span>
+            <div style="display:flex;gap:4px">
+              <button class="hbtn hbtn-ghost" style="font-size:11px;padding:4px 10px">← Prev</button>
+              <button class="hbtn hbtn-primary" style="font-size:11px;padding:4px 10px">1</button>
+              <button class="hbtn hbtn-ghost" style="font-size:11px;padding:4px 10px">2</button>
+              <button class="hbtn hbtn-ghost" style="font-size:11px;padding:4px 10px">3</button>
+              <button class="hbtn hbtn-ghost" style="font-size:11px;padding:4px 10px">Next →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- PROMO -->
+    <div class="page" id="page-promo">
+      <div class="page-tabs">
+        <div class="page-tab active" onclick="switchPromoTab(&apos;produk&apos;,this)">Produk</div>
+        <div class="page-tab" onclick="switchPromoTab(&apos;flashsale&apos;,this)">Flash Sale</div>
+        <div class="page-tab" onclick="switchPromoTab(&apos;voucher&apos;,this)">Voucher</div>
+        <div class="page-tab" onclick="switchPromoTab(&apos;pusat&apos;,this)">Pusat Promosi</div>
+      </div>
+      <div class="promo-layout">
+        <div class="ptab-content active" id="promo-produk">
+          <div style="display:flex;gap:8px;align-items:center;flex-shrink:0">
+            <div class="order-search" style="max-width:260px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="flex-shrink:0;color:var(--gray-400)"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><input type="text" placeholder="Cari produk..." style="border:none;outline:none;font-size:12px;font-family:var(--font);color:var(--gray-700);background:transparent;width:100%"></div>
+            <select class="sel"><option>Semua Channel</option><option>Shopee</option><option>Tokopedia</option></select>
+            <div style="margin-left:auto;display:flex;gap:6px"><button class="hbtn hbtn-ghost" style="font-size:12px">Sinkronisasi Stok</button><button class="hbtn hbtn-primary" style="font-size:12px">+ Tambah Produk</button></div>
+          </div>
+          <div style="background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius);box-shadow:var(--shadow-sm);overflow:auto;flex:1">
+            <table>
+              <thead><tr><th>Produk</th><th>SKU</th><th>Harga Jual</th><th>Stok</th><th>Terjual</th><th>Channel</th><th>Status</th><th>Aksi</th></tr></thead>
+              <tbody>
+                <tr><td><div style="display:flex;align-items:center;gap:8px"><div style="width:32px;height:32px;background:var(--gray-100);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--gray-400);flex-shrink:0">IMG</div><div><div style="font-size:12px;font-weight:500">HypoGlue Lem Sepatu Super</div><div style="font-size:10px;color:var(--gray-400)">30ml · Lem</div></div></div></td><td style="font-size:11px;color:var(--gray-500)">HSBP000001</td><td style="font-weight:600">Rp 28.500</td><td><span style="font-weight:600;color:var(--green)">142 pcs</span></td><td>342</td><td><div style="display:flex;gap:3px"><span class="plat-icon plat-shopee" style="width:14px;height:14px;font-size:7px">S</span><span class="plat-icon plat-tokped" style="width:14px;height:14px;font-size:7px">T</span><span class="plat-icon plat-tiktok" style="width:14px;height:14px;font-size:7px">TT</span></div></td><td><span class="badge badge-green">Aktif</span></td><td><div style="display:flex;gap:4px"><button class="hbtn hbtn-ghost" style="font-size:10.5px;padding:4px 8px">Edit</button><button class="hbtn hbtn-ghost" style="font-size:10.5px;padding:4px 8px">Promo</button></div></td></tr>
+                <tr><td><div style="display:flex;align-items:center;gap:8px"><div style="width:32px;height:32px;background:var(--gray-100);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--gray-400);flex-shrink:0">IMG</div><div><div style="font-size:12px;font-weight:500">Starterkit Premium Paket</div><div style="font-size:10px;color:var(--gray-400)">Bundle · Set lengkap</div></div></div></td><td style="font-size:11px;color:var(--gray-500)">HSSK000004</td><td style="font-weight:600">Rp 175.000</td><td><span style="font-weight:600;color:var(--green)">58 pcs</span></td><td>217</td><td><div style="display:flex;gap:3px"><span class="plat-icon plat-shopee" style="width:14px;height:14px;font-size:7px">S</span><span class="plat-icon plat-tiktok" style="width:14px;height:14px;font-size:7px">TT</span></div></td><td><span class="badge badge-green">Aktif</span></td><td><div style="display:flex;gap:4px"><button class="hbtn hbtn-ghost" style="font-size:10.5px;padding:4px 8px">Edit</button><button class="hbtn hbtn-ghost" style="font-size:10.5px;padding:4px 8px">Promo</button></div></td></tr>
+                <tr><td><div style="display:flex;align-items:center;gap:8px"><div style="width:32px;height:32px;background:var(--gray-100);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--gray-400);flex-shrink:0">IMG</div><div><div style="font-size:12px;font-weight:500">Silica Gel Anti Jamur 50-200g</div><div style="font-size:10px;color:var(--gray-400)">Perawatan · Anti jamur</div></div></div></td><td style="font-size:11px;color:var(--gray-500)">HSBP000005</td><td style="font-weight:600">Rp 12.000</td><td><span style="font-weight:600;color:var(--orange)">14 pcs</span></td><td>198</td><td><div style="display:flex;gap:3px"><span class="plat-icon plat-shopee" style="width:14px;height:14px;font-size:7px">S</span><span class="plat-icon plat-tokped" style="width:14px;height:14px;font-size:7px">T</span><span class="plat-icon plat-tiktok" style="width:14px;height:14px;font-size:7px">TT</span><span class="plat-icon plat-lazada" style="width:14px;height:14px;font-size:7px">L</span></div></td><td><span class="badge badge-orange">Stok Menipis</span></td><td><div style="display:flex;gap:4px"><button class="hbtn hbtn-ghost" style="font-size:10.5px;padding:4px 8px">Edit</button><button class="hbtn hbtn-ghost" style="font-size:10.5px;padding:4px 8px">Promo</button></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="ptab-content" id="promo-flashsale">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-shrink:0"><div style="font-size:13px;font-weight:600;color:var(--gray-800)">Flash Sale Aktif &amp; Mendatang</div><button class="hbtn hbtn-primary" style="font-size:12px">+ Buat Flash Sale</button></div>
+          <div class="promo-grid">
+            <div class="promo-card" style="border-left:3px solid var(--green)"><div class="promo-card-icon" style="background:var(--green-bg)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.2" stroke-linecap="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><div class="promo-card-title">Flash Sale Shopee</div><div class="promo-card-sub">04 Jun · 10:00–12:00 WIB</div><div class="promo-card-val" style="color:var(--green)">48 terjual</div><span class="badge badge-green" style="margin-top:8px">Aktif Sekarang</span></div>
+            <div class="promo-card" style="border-left:3px solid var(--orange)"><div class="promo-card-icon" style="background:var(--orange-bg)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div class="promo-card-title">Flash Sale TikTok</div><div class="promo-card-sub">04 Jun · 20:00–22:00 WIB</div><div class="promo-card-val" style="color:var(--orange)">Hari ini</div><span class="badge badge-orange" style="margin-top:8px">Segera</span></div>
+            <div class="promo-card" style="border-left:3px solid var(--blue-500)"><div class="promo-card-icon" style="background:var(--blue-100)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2176F5" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div class="promo-card-title">Flash Sale Tokopedia</div><div class="promo-card-sub">07 Jun · 12:00–14:00 WIB</div><div class="promo-card-val" style="color:var(--blue-600)">3 hari lagi</div><span class="badge badge-blue" style="margin-top:8px">Terjadwal</span></div>
+            <div class="promo-card" style="border:1.5px dashed var(--gray-300);background:var(--gray-50);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:160px"><div style="font-size:28px;color:var(--gray-300);margin-bottom:6px">+</div><div style="font-size:12px;font-weight:600;color:var(--gray-500)">Buat Flash Sale Baru</div><div style="font-size:11px;color:var(--gray-400);margin-top:3px">Shopee · TikTok · Tokopedia</div></div>
+          </div>
+        </div>
+        <div class="ptab-content" id="promo-voucher">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-shrink:0"><div style="font-size:13px;font-weight:600;color:var(--gray-800)">Voucher Aktif</div><button class="hbtn hbtn-primary" style="font-size:12px">+ Buat Voucher</button></div>
+          <div style="background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius);box-shadow:var(--shadow-sm);overflow:auto;flex:1">
+            <table><thead><tr><th>Kode</th><th>Tipe</th><th>Nilai</th><th>Min. Belanja</th><th>Kuota</th><th>Terpakai</th><th>Berlaku</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td><span style="font-family:monospace;font-size:12px;font-weight:700;color:var(--blue-700);background:var(--blue-50);padding:2px 8px;border-radius:4px">HYPO10</span></td><td>Diskon %</td><td style="font-weight:600">10%</td><td>Rp 50.000</td><td>500</td><td><span style="font-weight:600;color:var(--green)">312</span></td><td style="font-size:11px;color:var(--gray-500)">01–30 Jun 2026</td><td><span class="badge badge-green">Aktif</span></td></tr>
+              <tr><td><span style="font-family:monospace;font-size:12px;font-weight:700;color:var(--blue-700);background:var(--blue-50);padding:2px 8px;border-radius:4px">BUNDLEJUN</span></td><td>Diskon Rp</td><td style="font-weight:600">Rp 20.000</td><td>Rp 150.000</td><td>200</td><td><span style="font-weight:600;color:var(--green)">87</span></td><td style="font-size:11px;color:var(--gray-500)">01–15 Jun 2026</td><td><span class="badge badge-green">Aktif</span></td></tr>
+              <tr><td><span style="font-family:monospace;font-size:12px;font-weight:700;color:var(--gray-500);background:var(--gray-100);padding:2px 8px;border-radius:4px">HARBOLNAS</span></td><td>Diskon %</td><td style="font-weight:600">25%</td><td>Rp 100.000</td><td>1000</td><td>1000</td><td style="font-size:11px;color:var(--gray-500)">12 Des 2025</td><td><span class="badge badge-gray">Kuota Habis</span></td></tr>
+            </tbody></table>
+          </div>
+        </div>
+        <div class="ptab-content" id="promo-pusat">
+          <div class="promo-grid">
+            <div class="promo-card" style="cursor:pointer"><div class="promo-card-icon" style="background:#FEF3C7"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2.2" stroke-linecap="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><div class="promo-card-title">Flash Sale</div><div class="promo-card-sub">Daftarkan produk ke slot flash sale marketplace</div><div class="promo-card-val">3 aktif</div></div>
+            <div class="promo-card" style="cursor:pointer"><div class="promo-card-icon" style="background:#EDE9FE"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="2.2" stroke-linecap="round"><path d="M20 12V22H4V12"/><path d="M22 7H2v5h20V7z"/><path d="M12 22V7"/></svg></div><div class="promo-card-title">Voucher Toko</div><div class="promo-card-sub">Buat &amp; kelola voucher diskon semua channel</div><div class="promo-card-val">2 aktif</div></div>
+            <div class="promo-card" style="cursor:pointer"><div class="promo-card-icon" style="background:#DCFCE7"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div class="promo-card-title">Promo Gratis Ongkir</div><div class="promo-card-sub">Daftarkan ke program gratis ongkir marketplace</div><div class="promo-card-val">1 aktif</div></div>
+            <div class="promo-card" style="cursor:pointer"><div class="promo-card-icon" style="background:#FEE2E2"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></div><div class="promo-card-title">Iklan Produk</div><div class="promo-card-sub">Boost produk di halaman utama marketplace</div><div class="promo-card-val">5 berjalan</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+<script>
+function switchPage(page){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.querySelectorAll(".nav-item").forEach(n=>n.classList.remove("active"));
+  document.getElementById("page-"+page).classList.add("active");
+  const titles={chat:"Chat Terpadu",order:"Kelola Pesanan",promo:"Produk & Promo"};
+  document.getElementById("hdr-title").textContent=titles[page]||"";
+  const navMap={chat:"nav-chat",order:"nav-order",promo:"nav-promo"};
+  if(navMap[page])document.getElementById(navMap[page]).classList.add("active");
+}
+function switchPromoTab(tab,el){
+  document.querySelectorAll(".ptab-content").forEach(t=>t.classList.remove("active"));
+  document.querySelectorAll("#page-promo .page-tab").forEach(t=>t.classList.remove("active"));
+  document.getElementById("promo-"+tab).classList.add("active");
+  el.classList.add("active");
+}
+</script>
+</body>
+</html>' style="width:100%;height:600px;border:none;border-radius:10px;overflow:hidden;display:block;"></iframe>

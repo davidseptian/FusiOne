@@ -1,0 +1,979 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:#E8EBF0;padding:20px 24px;display:flex;flex-direction:column;align-items:center;gap:14px;min-height:100vh}
+
+/* NAV */
+.demo-nav{display:flex;gap:7px;align-items:center;background:#fff;border:1px solid #DDE1E9;border-radius:7px;padding:8px 16px;font-size:11px;color:#4A5366;width:1280px}
+.dnb{padding:4px 12px;border-radius:5px;border:1.5px solid #DDE1E9;background:#fff;font-size:10.5px;font-weight:600;color:#4A5366;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif}
+.dnb.act{background:#1A63D8;border-color:#1A63D8;color:#fff}
+.dsep{width:1px;height:14px;background:#DDE1E9}
+
+/* SCREENS */
+.screen{display:none;width:1280px}
+.screen.act{display:block}
+
+/* FRAME */
+.fo{font-family:'Plus Jakarta Sans',sans-serif;display:flex;background:#F7F8FA;border-radius:10px;border:1px solid #DDE1E9;overflow:hidden;width:1280px;font-size:12px}
+.sb{width:220px;background:#0C2D6B;display:flex;flex-direction:column;flex-shrink:0}
+.sb-brand{display:flex;align-items:center;gap:7px;padding:0 12px;height:48px;border-bottom:1px solid rgba(255,255,255,.08)}
+.sb-icon{width:24px;height:24px;background:#2176F5;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#fff}
+.sb-name{font-size:12px;font-weight:800;color:#fff}
+.sb-sub{font-size:7.5px;color:rgba(255,255,255,.4);letter-spacing:.07em;text-transform:uppercase}
+.sb-store{margin:8px 8px 4px;background:rgba(255,255,255,.07);border-radius:5px;padding:7px 8px;display:flex;align-items:center;gap:6px}
+.st-av{width:20px;height:20px;border-radius:4px;background:#2176F5;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:#fff;flex-shrink:0}
+.st-name{font-size:9.5px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-role{font-size:8px;color:rgba(255,255,255,.45)}
+.nl{font-size:7.5px;font-weight:600;color:rgba(255,255,255,.3);letter-spacing:.1em;text-transform:uppercase;padding:10px 12px 4px}
+.ni{display:flex;align-items:center;gap:7px;padding:6px 12px 6px 10px;border-left:2.5px solid transparent}
+.ni.act{background:rgba(33,118,245,.22);border-left-color:#4D94FF}
+.ni-ic{width:14px;height:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;opacity:.55;color:#fff}
+.ni.act .ni-ic,.ni:hover .ni-ic{opacity:1}
+.ni-tx{font-size:10.5px;font-weight:500;color:rgba(255,255,255,.65);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ni.act .ni-tx{color:#fff;font-weight:600}
+.ni-bd{background:#DC2626;color:#fff;font-size:7.5px;font-weight:700;padding:1px 4px;border-radius:8px;flex-shrink:0}
+
+.main{flex:1;display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.hdr{height:48px;background:#fff;border-bottom:1px solid #DDE1E9;display:flex;align-items:center;gap:6px;padding:0 16px;flex-shrink:0}
+.hdr-ttl{font-size:13px;font-weight:700;color:#111827;flex:1}
+.hdr-bc{font-size:10px;color:#9AA3B5}
+.ic-btn{width:28px;height:28px;border-radius:5px;border:1px solid #DDE1E9;display:flex;align-items:center;justify-content:center;color:#6B7589;background:#fff;position:relative}
+.nd{position:absolute;top:4px;right:4px;width:5px;height:5px;background:#DC2626;border-radius:50%;border:1.5px solid #fff}
+.dvd{width:1px;height:16px;background:#DDE1E9}
+.av{width:26px;height:26px;border-radius:50%;background:#1A63D8;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#fff}
+.cnt{flex:1;overflow-y:auto;padding:18px 20px;display:flex;flex-direction:column;gap:14px;height:700px}
+
+/* CARDS */
+.card{background:#fff;border:1px solid #DDE1E9;border-radius:8px}
+.ch{padding:10px 14px;border-bottom:1px solid #EEF0F4;display:flex;align-items:center;justify-content:space-between}
+.ct{font-size:11px;font-weight:700;color:#1e293b}
+.cb{padding:13px 14px}
+
+/* TAGS */
+.tag{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:20px;font-size:9px;font-weight:600}
+.t-ent{background:#F3EEFF;color:#7C3AED}
+.t-act{background:#DCFCE7;color:#16A34A}
+.t-id{background:#F3F4F6;color:#4A5366}
+
+/* TAB NAV */
+.tab-nav{display:flex;border-bottom:2px solid #DDE1E9}
+.tbn{padding:8px 14px;font-size:10.5px;font-weight:600;color:#6B7589;border-bottom:2.5px solid transparent;margin-bottom:-2px;white-space:nowrap;cursor:pointer}
+.tbn.act{color:#1A63D8;border-bottom-color:#1A63D8}
+
+/* COMPANY HERO */
+.co-hero{background:#fff;border:1px solid #DDE1E9;border-radius:8px;padding:14px 16px;display:flex;align-items:center;gap:14px}
+.co-logo{width:48px;height:48px;border-radius:9px;background:linear-gradient(135deg,#1A63D8,#0C2D6B);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#fff;flex-shrink:0}
+.co-name{font-size:13px;font-weight:800;color:#111827;margin-bottom:2px}
+.co-legal{font-size:9px;color:#9AA3B5;margin-bottom:5px}
+.co-meta{display:flex;gap:6px;flex-wrap:wrap}
+.co-right{margin-left:auto;text-align:right;flex-shrink:0}
+.btn-upgrade{background:#1A63D8;color:#fff;border:none;border-radius:6px;padding:5px 12px;font-size:10px;font-weight:700;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;margin-top:6px}
+
+/* TIER INFO */
+.tier-body{padding:12px 14px;display:flex;gap:11px;align-items:flex-start}
+.tier-icon{width:38px;height:38px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.tier-name{font-size:12px;font-weight:800;color:#1e293b;margin-bottom:2px}
+.tier-price{font-size:17px;font-weight:800;color:#1A63D8;letter-spacing:-.4px}
+.tier-price span{font-size:9px;font-weight:500;color:#9AA3B5}
+.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:7px}
+.fi{display:flex;align-items:center;gap:4px;font-size:9px;color:#323B4E}
+.fck{width:13px;height:13px;border-radius:50%;background:#DCFCE7;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+
+/* USAGE */
+.usage-item{background:#F7F8FA;border-radius:6px;padding:9px 11px;margin-bottom:7px}
+.usage-item:last-child{margin-bottom:0}
+.ul{font-size:9px;color:#9AA3B5;margin-bottom:3px;font-weight:500}
+.uv{font-size:11px;font-weight:700;color:#111827;margin-bottom:4px}
+.ubar{height:4px;background:#EEF0F4;border-radius:3px;overflow:hidden}
+.ubfill{height:100%;border-radius:3px}
+.u-pct{font-size:8.5px;color:#6B7589;margin-top:2px}
+
+/* TABLE */
+table{width:100%;border-collapse:collapse}
+thead th{padding:6px 11px;background:#F7F8FA;font-size:9px;font-weight:600;color:#6B7589;text-align:left;border-bottom:1px solid #DDE1E9;white-space:nowrap}
+tbody td{padding:7px 11px;border-bottom:1px solid #EEF0F4;font-size:10px;color:#323B4E;vertical-align:middle}
+tbody tr:last-child td{border-bottom:none}
+.r-owner{background:#EEF3FF;color:#1550C0;padding:2px 7px;border-radius:20px;font-size:8px;font-weight:600;display:inline-flex}
+.r-stoker{background:#FEF3C7;color:#B45309;padding:2px 7px;border-radius:20px;font-size:8px;font-weight:600;display:inline-flex}
+.r-admin{background:#E8F0FE;color:#1A63D8;padding:2px 7px;border-radius:20px;font-size:8px;font-weight:600;display:inline-flex}
+.s-on{display:inline-flex;align-items:center;gap:4px;font-size:9.5px;color:#16A34A;font-weight:600}
+.s-on::before{content:'';width:6px;height:6px;border-radius:50%;background:#16A34A}
+.abtn{padding:3px 8px;border-radius:5px;border:1px solid #DDE1E9;background:#fff;font-size:9px;font-weight:600;color:#4A5366;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif}
+.btn-add{display:inline-flex;align-items:center;gap:4px;background:#1A63D8;color:#fff;border:none;border-radius:5px;padding:4px 10px;font-size:9.5px;font-weight:700;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif}
+
+/* ===== PAYMENT FLOW ===== */
+.stepper{display:flex;align-items:center;padding:12px 16px;background:#fff;border:1px solid #DDE1E9;border-radius:8px}
+.stp{display:flex;align-items:center;gap:6px;flex:1}
+.snum{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:700;flex-shrink:0}
+.snum.done{background:#16A34A;color:#fff}
+.snum.cur{background:#1A63D8;color:#fff}
+.snum.wait{background:#EEF0F4;color:#9AA3B5}
+.slbl{font-size:9.5px;font-weight:600}
+.slbl.done{color:#16A34A}
+.slbl.cur{color:#1A63D8}
+.slbl.wait{color:#9AA3B5}
+.sline{flex:1;height:1.5px;margin:0 6px}
+.sline.done{background:#16A34A}
+.sline.wait{background:#DDE1E9}
+
+/* TIER SELECT */
+.tc{background:#fff;border:2px solid #DDE1E9;border-radius:10px;padding:16px;cursor:pointer;position:relative}
+.tc.sel{border-color:#1A63D8;background:#F0F6FF}
+.tc.popular::before{content:'POPULER';position:absolute;top:-1px;right:14px;background:#1A63D8;color:#fff;font-size:8px;font-weight:700;padding:3px 8px;border-radius:0 0 6px 6px;letter-spacing:.05em}
+.tc-badge{display:inline-flex;padding:3px 9px;border-radius:10px;font-size:9px;font-weight:700;margin-bottom:8px}
+.b-start{background:#E8F0FE;color:#1550C0}
+.b-grow{background:#DCFCE7;color:#15803D}
+.b-ent{background:#F3EEFF;color:#7C3AED}
+.tc-name{font-size:14px;font-weight:800;color:#111827;margin-bottom:4px}
+.tc-price{font-size:18px;font-weight:800;color:#111827;letter-spacing:-.3px;margin-bottom:4px}
+.tc-price span{font-size:10px;font-weight:500;color:#9AA3B5}
+.tc-feats{display:flex;flex-direction:column;gap:5px;margin-top:10px}
+.tf{display:flex;align-items:center;gap:6px;font-size:10.5px;color:#4A5366}
+.sel-ring{width:16px;height:16px;border-radius:50%;border:2px solid #DDE1E9;position:absolute;top:14px;right:14px;display:flex;align-items:center;justify-content:center}
+.tc.sel .sel-ring{border-color:#1A63D8;background:#1A63D8}
+.tc.sel .sel-ring::after{content:'';width:6px;height:6px;border-radius:50%;background:#fff}
+
+/* PAYMENT METHOD */
+.pm{display:flex;align-items:center;gap:10px;padding:10px 14px;border:1.5px solid #DDE1E9;border-radius:8px;cursor:pointer;margin-bottom:8px}
+.pm.sel{border-color:#1A63D8;background:#F0F6FF}
+.pm-radio{width:15px;height:15px;border-radius:50%;border:2px solid #DDE1E9;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.pm.sel .pm-radio{border-color:#1A63D8}
+.pm.sel .pm-radio::after{content:'';width:6px;height:6px;border-radius:50%;background:#1A63D8;display:block}
+.pm-logo{width:38px;height:22px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:800;flex-shrink:0;letter-spacing:-.5px}
+.pm-name{font-size:11px;font-weight:600;color:#323B4E}
+.pm-sub{font-size:9px;color:#9AA3B5}
+
+/* ORDER SUMMARY */
+.os-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #EEF0F4;font-size:11px}
+.os-lbl{color:#6B7589}
+.os-val{color:#323B4E;font-weight:600}
+.os-total{display:flex;justify-content:space-between;padding:9px 0;margin-top:4px;border-top:2px solid #DDE1E9}
+.os-tlbl{font-size:12px;font-weight:700;color:#1e293b}
+.os-tval{font-size:16px;font-weight:800;color:#1A63D8;letter-spacing:-.4px}
+
+/* FORM FIELDS */
+.flbl{font-size:10px;font-weight:600;color:#4A5366;margin-bottom:4px}
+.finp{width:100%;border:1.5px solid #DDE1E9;border-radius:7px;padding:8px 11px;font-size:11px;color:#323B4E;font-family:'Plus Jakarta Sans',sans-serif;background:#fff}
+
+/* DURATION */
+.dur-opt{flex:1;border:1.5px solid #DDE1E9;border-radius:8px;padding:10px 14px;cursor:pointer;text-align:center}
+.dur-opt.sel{border-color:#1A63D8;background:#F0F6FF}
+
+/* PAY BTN */
+.btn-pay{width:100%;background:#1A63D8;color:#fff;border:none;border-radius:8px;padding:11px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:6px}
+
+/* SUCCESS */
+.success-wrap{display:flex;flex-direction:column;align-items:center;padding:32px 24px;text-align:center}
+.success-icon{width:68px;height:68px;border-radius:50%;background:#DCFCE7;display:flex;align-items:center;justify-content:center;margin-bottom:13px}
+.receipt{background:#F7F8FA;border:1px solid #DDE1E9;border-radius:9px;padding:16px 20px;width:100%;margin:14px 0}
+.rc-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #EEF0F4;font-size:10.5px}
+.rc-row:last-child{border-bottom:none}
+.rc-lbl{color:#9AA3B5}
+.rc-val{font-weight:600;color:#323B4E}
+.rc-val.big{font-size:14px;font-weight:800;color:#1A63D8}
+</style>
+
+<div id="root">
+<div class="demo-nav">
+  <span>🖥️ FusiOne — Profil & Pembayaran</span>
+  <div class="dsep"></div>
+  <button class="dnb act" onclick="show('profil')">Profil Merchant</button>
+  <button class="dnb" onclick="show('bayar')">Form Pembayaran</button>
+  <button class="dnb" onclick="show('sukses')">Pembayaran Berhasil</button>
+  <button class="dnb" onclick="show('integrasi')">Integrasi Channel</button>
+</div>
+
+<!-- =================== SCREEN 1: PROFIL =================== -->
+<div class="screen act" id="s-profil">
+<div class="fo">
+  <!-- SIDEBAR -->
+  <div class="sb">
+    <div class="sb-brand"><div class="sb-icon">F1</div><div><div class="sb-name">FusiOne</div><div class="sb-sub">Omnichannel ERP</div></div></div>
+    <div class="sb-store"><div class="st-av">H</div><div style="min-width:0"><div class="st-name">Hypospot Official</div><div class="st-role">Owner · 4 channel</div></div></div>
+    <div class="nl">Utama</div>
+    <div class="ni"><div class="ni-ic"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div><div class="ni-tx">Dashboard</div></div>
+    <div class="nl">Omnichannel</div>
+    <div class="ni"><div class="ni-ic"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><div class="ni-tx">Chat Terpadu</div><div class="ni-bd">12</div></div>
+    <div class="ni"><div class="ni-ic"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg></div><div class="ni-tx">Kelola Pesanan</div><div class="ni-bd">39</div></div>
+    <div class="ni"><div class="ni-ic"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div><div class="ni-tx">Produk & Promo</div></div>
+    <div class="nl">Keuangan</div>
+    <div class="ni"><div class="ni-ic"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div class="ni-tx">Finance</div></div>
+    <div class="nl">Gudang</div>
+    <div class="ni"><div class="ni-ic"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></div><div class="ni-tx">Inventory</div></div>
+    <div class="nl">Marketing</div>
+    <div class="ni"><div class="ni-ic"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></svg></div><div class="ni-tx">WA Blast</div></div>
+    <div style="flex:1"></div>
+    <div style="padding:8px;border-top:1px solid rgba(255,255,255,.08)">
+      <div class="ni act"><div class="ni-ic"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></div><div style="min-width:0"><div class="ni-tx" style="line-height:1.2">David Septian</div><div style="font-size:8px;color:rgba(255,255,255,.35)">Owner</div></div></div>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="hdr">
+      <span class="hdr-bc">Pengaturan</span>
+      <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#C8CDD8" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+      <div class="hdr-ttl" style="font-size:12px;flex:1">Profil Merchant</div>
+      <div class="ic-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><div class="nd"></div></div>
+      <div class="dvd"></div>
+      <div class="av">DS</div>
+    </div>
+
+    <div class="cnt">
+      <!-- TAB NAV -->
+      <div class="tab-nav">
+        <div class="tbn act">Informasi Perusahaan</div>
+        <div class="tbn" onclick="show('bayar')">Paket & Tagihan</div>
+        <div class="tbn">Keamanan</div>
+        <div class="tbn">Notifikasi</div>
+      </div>
+
+      <!-- COMPANY HERO -->
+      <div class="co-hero">
+        <div class="co-logo">HS</div>
+        <div>
+          <div class="co-name">PT Hypospot Amerta Sejahtera</div>
+          <div class="co-legal">Badan Hukum · NPWP 01.234.567.8-901.000 · Jakarta Selatan</div>
+          <div class="co-meta">
+            <span class="tag t-ent">
+              <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              Enterprise
+            </span>
+            <span class="tag t-act">
+              <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              Aktif
+            </span>
+            <span class="tag t-id">ID: HSP-20250112-0042</span>
+          </div>
+        </div>
+        <div class="co-right">
+          <div style="font-size:8.5px;color:#9AA3B5">Berlangganan s.d.</div>
+          <div style="font-size:11px;font-weight:600;color:#323B4E">10 Jul 2026</div>
+          <div style="font-size:8.5px;color:#9AA3B5;margin-top:1px">29 hari lagi</div>
+          <button class="btn-upgrade" onclick="show('bayar')">⟳ Perpanjang / Upgrade</button>
+        </div>
+      </div>
+
+      <!-- 2 COL -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:11px">
+        <!-- Paket aktif -->
+        <div class="card">
+          <div class="ch"><div class="ct">Paket Berlangganan Aktif</div><span class="tag t-ent" style="font-size:8.5px">Enterprise</span></div>
+          <div class="tier-body">
+            <div class="tier-icon" style="background:linear-gradient(135deg,#7C3AED,#4F46E5)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <div style="flex:1">
+              <div class="tier-name">Enterprise</div>
+              <div style="font-size:9px;color:#6B7589;margin-bottom:5px">Solusi lengkap bisnis skala menengah–besar</div>
+              <div class="tier-price">Rp 3.500.000<span> / bulan</span></div>
+              <div class="feat-grid">
+                <div class="fi"><div class="fck"><svg width="7" height="7" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>Dashboard all</div>
+                <div class="fi"><div class="fck"><svg width="7" height="7" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>Kelola pesanan</div>
+                <div class="fi"><div class="fck"><svg width="7" height="7" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>Chat MP & Social Media</div>
+                <div class="fi"><div class="fck"><svg width="7" height="7" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>User unlimited</div>
+                <div class="fi"><div class="fck"><svg width="7" height="7" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>Finance</div>
+                <div class="fi"><div class="fck"><svg width="7" height="7" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>WA Blast</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Usage -->
+        <div class="card">
+          <div class="ch"><div class="ct">Penggunaan Bulan Ini</div><span style="font-size:8.5px;color:#9AA3B5">Juni 2026</span></div>
+          <div class="cb">
+            <div class="usage-item">
+              <div class="ul">Channel Terhubung</div>
+              <div class="uv">4 / Unlimited</div>
+              <div class="ubar"><div class="ubfill" style="width:35%;background:#2176F5"></div></div>
+              <div class="u-pct">Shopee · Tokopedia · TikTok · Lazada</div>
+            </div>
+            <div class="usage-item">
+              <div class="ul">WA Blast Terkirim</div>
+              <div class="uv">42.800 / 100.000</div>
+              <div class="ubar"><div class="ubfill" style="width:43%;background:#16A34A"></div></div>
+              <div class="u-pct">42.8% terpakai</div>
+            </div>
+            <div class="usage-item">
+              <div class="ul">Pengguna Admin</div>
+              <div class="uv">2 / Unlimited</div>
+              <div class="ubar"><div class="ubfill" style="width:20%;background:#7C3AED"></div></div>
+              <div class="u-pct">2 akun aktif terdaftar</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADMIN TABLE -->
+      <div class="card">
+        <div class="ch">
+          <div class="ct">Daftar Admin & Pengguna</div>
+          <button class="btn-add">
+            <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Tambah Pengguna
+          </button>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Nama</th><th>Email</th><th>Role</th><th>Akses Modul</th><th>Status</th><th>Bergabung</th><th>Aksi</th></tr>
+          </thead>
+          <tbody>
+            <!-- Budi -->
+            <tr>
+              <td>
+                <div style="display:flex;align-items:center;gap:7px">
+                  <div style="width:24px;height:24px;border-radius:50%;background:#1A63D8;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:#fff;flex-shrink:0">BS</div>
+                  <div>
+                    <div style="font-weight:600;font-size:10.5px;color:#111827">Budi Santoso</div>
+                    <div style="font-size:8.5px;color:#9AA3B5">Admin akun</div>
+                  </div>
+                </div>
+              </td>
+              <td style="color:#6B7589">budi@hypospot.id</td>
+              <td><span class="r-admin">Admin</span></td>
+              <td style="font-size:9px;color:#4A5366">Semua Modul</td>
+              <td><span class="s-on">Online</span></td>
+              <td style="font-size:9px;color:#9AA3B5">12 Jan 2025</td>
+              <td><button class="abtn">Edit</button></td>
+            </tr>
+            <!-- David — Owner -->
+            <tr>
+              <td>
+                <div style="display:flex;align-items:center;gap:7px">
+                  <div style="width:24px;height:24px;border-radius:50%;background:#0C2D6B;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:#fff;flex-shrink:0">DS</div>
+                  <div>
+                    <div style="font-weight:600;font-size:10.5px;color:#111827">David Septian</div>
+                    <div style="font-size:8.5px;color:#9AA3B5">Owner akun</div>
+                  </div>
+                </div>
+              </td>
+              <td style="color:#6B7589">david@hypospot.id</td>
+              <td><span class="r-owner">Owner</span></td>
+              <td style="font-size:9px;color:#4A5366">Semua Modul</td>
+              <td><span class="s-on">Online</span></td>
+              <td style="font-size:9px;color:#9AA3B5">12 Jan 2025</td>
+              <td><button class="abtn">Edit</button></td>
+            </tr>
+            <!-- Stoker -->
+            <tr>
+              <td>
+                <div style="display:flex;align-items:center;gap:7px">
+                  <div style="width:24px;height:24px;border-radius:50%;background:#D97706;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:#fff;flex-shrink:0">RA</div>
+                  <div>
+                    <div style="font-weight:600;font-size:10.5px;color:#111827">Rizal Anwar</div>
+                    <div style="font-size:8.5px;color:#9AA3B5">Staff gudang</div>
+                  </div>
+                </div>
+              </td>
+              <td style="color:#6B7589">rizal@hypospot.id</td>
+              <td><span class="r-stoker">Stoker</span></td>
+              <td style="font-size:9px;color:#4A5366">Inventory · Gudang</td>
+              <td><span class="s-on" style="color:#9AA3B5">· Offline</span></td>
+              <td style="font-size:9px;color:#9AA3B5">3 Mar 2025</td>
+              <td><button class="abtn">Edit</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div><!-- /cnt -->
+  </div>
+</div>
+</div>
+
+<!-- =================== SCREEN 2: FORM BAYAR =================== -->
+<div class="screen" id="s-bayar">
+<div class="fo">
+  <!-- SIDEBAR sama -->
+  <div class="sb">
+    <div class="sb-brand"><div class="sb-icon">F1</div><div><div class="sb-name">FusiOne</div><div class="sb-sub">Omnichannel ERP</div></div></div>
+    <div class="sb-store"><div class="st-av">H</div><div style="min-width:0"><div class="st-name">Hypospot Official</div><div class="st-role">Owner · 4 channel</div></div></div>
+    <div class="nl">Utama</div>
+    <div class="ni"><div class="ni-ic"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div><div class="ni-tx">Dashboard</div></div>
+    <div class="nl">Omnichannel</div>
+    <div class="ni"><div class="ni-ic"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><div class="ni-tx">Chat Terpadu</div><div class="ni-bd">12</div></div>
+    <div class="ni"><div class="ni-ic"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg></div><div class="ni-tx">Kelola Pesanan</div><div class="ni-bd">39</div></div>
+    <div style="flex:1"></div>
+    <div style="padding:8px;border-top:1px solid rgba(255,255,255,.08)">
+      <div class="ni act"><div class="ni-ic"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></div><div style="min-width:0"><div class="ni-tx" style="line-height:1.2">David Septian</div><div style="font-size:8px;color:rgba(255,255,255,.35)">Owner</div></div></div>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="hdr">
+      <span class="hdr-bc" style="cursor:pointer;font-size:10.5px" onclick="show('profil')">← Profil</span>
+      <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#C8CDD8" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+      <div class="hdr-ttl" style="font-size:12px;flex:1">Perpanjang / Upgrade Paket</div>
+      <div class="dvd"></div>
+      <div class="av">DS</div>
+    </div>
+
+    <div class="cnt">
+      <!-- STEPPER -->
+      <div class="stepper">
+        <div class="stp">
+          <div class="snum done">✓</div>
+          <div class="slbl done">Pilih Paket</div>
+          <div class="sline done"></div>
+        </div>
+        <div class="stp">
+          <div class="snum cur">2</div>
+          <div class="slbl cur">Durasi & Bayar</div>
+          <div class="sline wait"></div>
+        </div>
+        <div class="stp" style="flex:0">
+          <div class="snum wait">3</div>
+          <div class="slbl wait">Konfirmasi</div>
+        </div>
+      </div>
+
+      <!-- 2 COL: Form + Summary -->
+      <div style="display:grid;grid-template-columns:1fr 380px;gap:16px;flex:1">
+
+        <!-- LEFT: Tier select + Duration + Payment -->
+        <div style="display:flex;flex-direction:column;gap:13px;overflow-y:auto">
+
+          <!-- Pilih Paket -->
+          <div class="card">
+            <div class="ch"><div class="ct">Pilih Paket</div></div>
+            <div class="cb" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
+              <!-- Basic -->
+              <div class="tc">
+                <div class="sel-ring"></div>
+                <div class="tc-badge b-start">Basic</div>
+                <div class="tc-name">Basic</div>
+                <div class="tc-price">Rp 1.500.000<span> /bln</span></div>
+                <div class="tc-feats">
+                  <div class="tf"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>Dashboard terbatas</div>
+                  <div class="tf"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>Kelola pesanan</div>
+                  <div class="tf"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>Chat marketplace only</div>
+                  <div class="tf"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>Maks. 5 user</div>
+                  <div class="tf"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>Finance</div>
+                  <div class="tf"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#9AA3B5" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span style="color:#9AA3B5">WA Blast</span></div>
+                </div>
+              </div>
+              <!-- Pro -->
+              <div class="tc popular">
+                <div class="sel-ring"></div>
+                <div class="tc-badge b-grow">Pro</div>
+                <div class="tc-name">Pro</div>
+                <div class="tc-price">Rp 2.250.000<span> /bln</span></div>
+                <div class="tc-feats">
+                  <div class="tf"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>Dashboard semua</div>
+                  <div class="tf"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>Kelola pesanan</div>
+                  <div class="tf"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>Chat MP & Social Media</div>
+                  <div class="tf"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>Maks. 15 user</div>
+                  <div class="tf"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>Finance</div>
+                  <div class="tf"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#9AA3B5" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span style="color:#9AA3B5">WA Blast</span></div>
+                </div>
+              </div>
+              <!-- Enterprise — SELECTED -->
+              <div class="tc sel">
+                <div class="sel-ring"></div>
+                <div class="tc-badge b-ent">Enterprise</div>
+                <div class="tc-name">Enterprise</div>
+                <div class="tc-price">Rp 3.500.000<span> /bln</span></div>
+                <div class="tc-feats">
+                  <div class="tf"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>Dashboard all</div>
+                  <div class="tf"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>Kelola pesanan</div>
+                  <div class="tf"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>Chat MP & Social Media</div>
+                  <div class="tf"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>User unlimited</div>
+                  <div class="tf"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>Finance</div>
+                  <div class="tf"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>WA Blast</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Durasi -->
+          <div class="card">
+            <div class="ch"><div class="ct">Pilih Durasi</div></div>
+            <div class="cb" style="display:flex;gap:11px">
+              <div class="dur-opt"><div style="font-size:12px;font-weight:700;color:#323B4E">1 Bulan</div><div style="font-size:10px;color:#9AA3B5">Rp 3.500.000</div></div>
+              <div class="dur-opt sel"><div style="font-size:12px;font-weight:700;color:#1A63D8">3 Bulan</div><div style="font-size:10px;color:#16A34A;font-weight:600">Hemat 5% · Rp 9.975.000</div></div>
+              <div class="dur-opt"><div style="font-size:12px;font-weight:700;color:#323B4E">12 Bulan</div><div style="font-size:10px;color:#16A34A;font-weight:600">Hemat 15% · Rp 35.700.000</div></div>
+            </div>
+          </div>
+
+          <!-- Metode Bayar -->
+          <div class="card">
+            <div class="ch"><div class="ct">Metode Pembayaran</div></div>
+            <div class="cb">
+              <!-- Transfer Bank — SELECTED -->
+              <div class="pm sel">
+                <div class="pm-radio"></div>
+                <div class="pm-logo" style="background:#003087;color:#fff">BNI</div>
+                <div><div class="pm-name">Transfer Bank — BNI</div><div class="pm-sub">Virtual Account · Konfirmasi otomatis</div></div>
+              </div>
+              <div class="pm">
+                <div class="pm-radio"></div>
+                <div class="pm-logo" style="background:#008CC8;color:#fff">BCA</div>
+                <div><div class="pm-name">Transfer Bank — BCA</div><div class="pm-sub">Virtual Account · Konfirmasi otomatis</div></div>
+              </div>
+              <div class="pm">
+                <div class="pm-radio"></div>
+                <div class="pm-logo" style="background:#EE4D2D;color:#fff">SPay</div>
+                <div><div class="pm-name">ShopeePay</div><div class="pm-sub">Dompet digital</div></div>
+              </div>
+              <div class="pm">
+                <div class="pm-radio"></div>
+                <div class="pm-logo" style="background:#00AA5B;color:#fff">GoPay</div>
+                <div><div class="pm-name">GoPay</div><div class="pm-sub">Dompet digital</div></div>
+              </div>
+              <div class="pm">
+                <div class="pm-radio"></div>
+                <div class="pm-logo" style="background:#5433FF;color:#fff">OVO</div>
+                <div><div class="pm-name">OVO</div><div class="pm-sub">Dompet digital</div></div>
+              </div>
+              <!-- Input VA (only for bank) -->
+              <div style="margin-top:10px;background:#F7F8FA;border-radius:7px;padding:10px 12px">
+                <div class="flbl">Nomor Rekening Pengirim (opsional)</div>
+                <input class="finp" type="text" placeholder="Masukkan nomor rekening sumber transfer">
+                <div style="font-size:8.5px;color:#9AA3B5;margin-top:5px">Nomor Virtual Account BNI akan digenerate setelah konfirmasi.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Order Summary -->
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div class="card" style="position:sticky;top:0">
+            <div class="ch"><div class="ct">Ringkasan Pembayaran</div></div>
+            <div class="cb">
+              <!-- Tier badge -->
+              <div style="background:#F3EEFF;border-radius:7px;padding:10px 12px;margin-bottom:11px;display:flex;align-items:center;gap:9px">
+                <div style="width:32px;height:32px;border-radius:7px;background:linear-gradient(135deg,#7C3AED,#4F46E5);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </div>
+                <div>
+                  <div style="font-size:10.5px;font-weight:700;color:#7C3AED">Enterprise Plan</div>
+                  <div style="font-size:8.5px;color:#9AA3B5">PT Hypospot Amerta Sejahtera</div>
+                </div>
+              </div>
+              <div class="os-row"><span class="os-lbl">Paket</span><span class="os-val">Enterprise</span></div>
+              <div class="os-row"><span class="os-lbl">Durasi</span><span class="os-val">3 Bulan</span></div>
+              <div class="os-row"><span class="os-lbl">Harga per bulan</span><span class="os-val">Rp 3.500.000</span></div>
+              <div class="os-row"><span class="os-lbl">Subtotal (×3)</span><span class="os-val">Rp 10.500.000</span></div>
+              <div class="os-row"><span class="os-lbl" style="color:#16A34A">Diskon 5%</span><span class="os-val" style="color:#16A34A">− Rp 525.000</span></div>
+              <div class="os-row"><span class="os-lbl">Metode Bayar</span><span class="os-val">Transfer BNI VA</span></div>
+              <div class="os-total">
+                <span class="os-tlbl">Total</span>
+                <span class="os-tval">Rp 9.975.000</span>
+              </div>
+              <button class="btn-pay" onclick="show('sukses')">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                Bayar Sekarang · Rp 9.975.000
+              </button>
+              <div style="text-align:center;margin-top:7px;font-size:8.5px;color:#9AA3B5">🔒 Transaksi diamankan SSL · Data terenkripsi</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- =================== SCREEN 4: INTEGRASI =================== -->
+<div class="screen" id="s-integrasi">
+<div class="fo" style="height:760px">
+  <!-- SIDEBAR -->
+  <div class="sb">
+    <div class="sb-brand"><div class="sb-icon">F1</div><div><div class="sb-name">FusiOne</div><div class="sb-sub">Omnichannel ERP</div></div></div>
+    <div class="sb-store"><div class="st-av">H</div><div style="min-width:0"><div class="st-name">Hypospot Official</div><div class="st-role">Owner · 4 channel</div></div></div>
+    <div class="nl">Utama</div>
+    <div class="ni"><div class="ni-ic"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div><div class="ni-tx">Dashboard</div></div>
+    <div class="nl">Omnichannel</div>
+    <div class="ni"><div class="ni-ic"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><div class="ni-tx">Chat Terpadu</div><div class="ni-bd">12</div></div>
+    <div class="ni"><div class="ni-ic"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg></div><div class="ni-tx">Kelola Pesanan</div><div class="ni-bd">39</div></div>
+    <div class="ni"><div class="ni-ic"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div><div class="ni-tx">Produk & Promo</div></div>
+    <div class="nl">Keuangan</div>
+    <div class="ni"><div class="ni-ic"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div class="ni-tx">Finance</div></div>
+    <div class="nl">Marketing</div>
+    <div class="ni"><div class="ni-ic"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></svg></div><div class="ni-tx">WA Blast</div></div>
+    <div class="nl">Pengaturan</div>
+    <div class="ni act"><div class="ni-ic"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div><div class="ni-tx">Integrasi</div></div>
+    <div style="flex:1"></div>
+    <div style="padding:8px;border-top:1px solid rgba(255,255,255,.08)">
+      <div class="ni"><div class="ni-ic"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></div><div style="min-width:0"><div class="ni-tx" style="line-height:1.2">David Septian</div><div style="font-size:8px;color:rgba(255,255,255,.35)">Owner</div></div></div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+    <div class="hdr">
+      <span class="hdr-bc" style="font-size:10.5px">Pengaturan Sistem</span>
+      <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#C8CDD8" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+      <span class="hdr-bc" style="font-size:10.5px">Integrasi</span>
+      <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#C8CDD8" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+      <div class="hdr-ttl" style="font-size:13px;flex:1">Marketplace & Social Media</div>
+      <div class="ic-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><div class="nd"></div></div>
+      <div class="dvd"></div>
+      <div class="av">DS</div>
+    </div>
+
+    <!-- CONTENT -->
+    <div style="flex:1;display:flex;overflow:hidden">
+
+      <!-- LEFT TABS -->
+      <div style="width:190px;flex-shrink:0;border-right:1px solid #EEF0F4;padding:14px 10px;display:flex;flex-direction:column;gap:3px;overflow-y:auto">
+        <div style="font-size:9px;font-weight:700;color:#9AA3B5;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;margin-bottom:2px">Kategori</div>
+        <div style="display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:7px;font-size:11px;font-weight:500;color:#6B7589;cursor:pointer">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Internal
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:7px;font-size:11px;font-weight:600;color:#1A63D8;background:#EEF4FF;cursor:pointer">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#1A63D8" stroke-width="2.2" stroke-linecap="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>Marketplace
+          <span style="margin-left:auto;background:#1A63D8;color:#fff;font-size:8px;font-weight:700;padding:1px 6px;border-radius:8px">2</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:7px;font-size:11px;font-weight:500;color:#6B7589;cursor:pointer">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 2H3v16h5l3 3 3-3h7V2z"/></svg>Social Commerce
+          <span style="margin-left:auto;background:#16A34A;color:#fff;font-size:8px;font-weight:700;padding:1px 6px;border-radius:8px">2</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:7px;font-size:11px;font-weight:500;color:#6B7589;cursor:pointer">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>Point of Sales
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:7px;font-size:11px;font-weight:500;color:#6B7589;cursor:pointer">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>Web Store
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:7px;font-size:11px;font-weight:500;color:#6B7589;cursor:pointer">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>Pengiriman
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:7px;font-size:11px;font-weight:500;color:#6B7589;cursor:pointer">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>Fulfillment
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:7px;font-size:11px;font-weight:500;color:#6B7589;cursor:pointer">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>Payment Gateway
+        </div>
+      </div>
+
+      <!-- RIGHT CONTENT -->
+      <div style="flex:1;overflow-y:auto;padding:18px 20px;display:flex;flex-direction:column;gap:14px">
+
+        <!-- Info banner -->
+        <div style="background:#EFF6FF;border:1px solid #BFDBFE;border-radius:9px;padding:12px 16px;display:flex;align-items:flex-start;gap:10px">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1A63D8" stroke-width="2" stroke-linecap="round" style="flex-shrink:0;margin-top:1px"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <div style="font-size:11px;color:#1E40AF;line-height:1.5">Sambungkan akun-akun Anda dan nikmati layanan omnichannel FusiOne. Kami tidak akan menyimpan data akun Anda — password hanya digunakan sebagai token untuk menghubungkan toko.</div>
+        </div>
+
+        <!-- Section: Marketplace -->
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+            <div style="font-size:12px;font-weight:700;color:#111827;display:flex;align-items:center;gap:7px">
+              <span>🛒</span> Marketplace
+              <span style="background:#E8F0FE;color:#1A63D8;font-size:9px;font-weight:700;padding:2px 8px;border-radius:10px">2 Tersambung</span>
+            </div>
+            <div style="font-size:10px;color:#9AA3B5">Total: 4 Toko</div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:8px">
+
+            <!-- Shopee -->
+            <div style="background:#fff;border:1px solid #DDE1E9;border-radius:10px;overflow:hidden">
+              <div style="display:flex;align-items:center;padding:14px 18px;gap:14px">
+                <div style="width:100px;display:flex;align-items:center">
+                  <svg width="22" height="22" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="6" fill="#EE4D2D"/><path d="M16 5c-3.31 0-6 2.24-6 5v1H8l-1 15h18l-1-15h-2v-1c0-2.76-2.69-5-6-5zm0 2c2.2 0 4 1.34 4 3v1h-8v-1c0-1.66 1.8-3 4-3z" fill="white"/></svg>
+                  <span style="font-size:13px;font-weight:800;color:#EE4D2D;margin-left:5px">Shopee</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:5px;flex:1">
+                  <div style="width:7px;height:7px;border-radius:50%;background:#16A34A"></div>
+                  <span style="font-size:11px;color:#16A34A;font-weight:600">Tersambung</span>
+                </div>
+                <span style="font-size:11px;color:#6B7589;margin-right:10px">2 Toko</span>
+                <button style="display:flex;align-items:center;gap:5px;background:#1A63D8;color:#fff;border:none;border-radius:7px;padding:7px 14px;font-size:11px;font-weight:600;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Tambah Toko
+                </button>
+                <div onclick="toggleExpand('exp-shopee')" style="cursor:pointer;padding:4px 8px;color:#9AA3B5">
+                  <svg id="arr-exp-shopee" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" style="transition:transform .2s"><polyline points="6 9 12 15 18 9"/></svg>
+                </div>
+              </div>
+              <!-- Expanded rows -->
+              <div id="exp-shopee" style="display:none;border-top:1px solid #EEF0F4">
+                <div style="display:flex;align-items:center;padding:10px 18px 10px 48px;gap:12px;border-bottom:1px solid #F7F8FA">
+                  <div style="width:28px;height:28px;border-radius:6px;background:#FFF1EE;display:flex;align-items:center;justify-content:center;font-size:10px">🏪</div>
+                  <div style="flex:1">
+                    <div style="font-size:11px;font-weight:600;color:#323B4E">Hypospot Official</div>
+                    <div style="font-size:9.5px;color:#9AA3B5">ID: 12847291 · Aktif sejak 12 Jan 2024</div>
+                  </div>
+                  <span style="background:#DCFCE7;color:#16A34A;font-size:9px;font-weight:600;padding:2px 9px;border-radius:8px">Aktif</span>
+                  <button style="border:1px solid #DDE1E9;background:#fff;color:#DC2626;font-size:10px;font-weight:600;padding:4px 10px;border-radius:6px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif">Putuskan</button>
+                </div>
+                <div style="display:flex;align-items:center;padding:10px 18px 10px 48px;gap:12px">
+                  <div style="width:28px;height:28px;border-radius:6px;background:#FFF1EE;display:flex;align-items:center;justify-content:center;font-size:10px">🏪</div>
+                  <div style="flex:1">
+                    <div style="font-size:11px;font-weight:600;color:#323B4E">Hypospot Store 2</div>
+                    <div style="font-size:9.5px;color:#9AA3B5">ID: 98234710 · Aktif sejak 3 Mar 2025</div>
+                  </div>
+                  <span style="background:#DCFCE7;color:#16A34A;font-size:9px;font-weight:600;padding:2px 9px;border-radius:8px">Aktif</span>
+                  <button style="border:1px solid #DDE1E9;background:#fff;color:#DC2626;font-size:10px;font-weight:600;padding:4px 10px;border-radius:6px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif">Putuskan</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tokopedia -->
+            <div style="background:#fff;border:1px solid #DDE1E9;border-radius:10px;overflow:hidden">
+              <div style="display:flex;align-items:center;padding:14px 18px;gap:14px">
+                <div style="width:100px;display:flex;align-items:center">
+                  <svg width="22" height="22" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="6" fill="#42B549"/><circle cx="16" cy="13" r="6" fill="white"/><rect x="10" y="20" width="12" height="8" rx="2" fill="white"/></svg>
+                  <span style="font-size:13px;font-weight:800;color:#42B549;margin-left:5px">Tokopedia</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:5px;flex:1">
+                  <div style="width:7px;height:7px;border-radius:50%;background:#16A34A"></div>
+                  <span style="font-size:11px;color:#16A34A;font-weight:600">Tersambung</span>
+                </div>
+                <span style="font-size:11px;color:#6B7589;margin-right:10px">1 Toko</span>
+                <button style="display:flex;align-items:center;gap:5px;background:#1A63D8;color:#fff;border:none;border-radius:7px;padding:7px 14px;font-size:11px;font-weight:600;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Tambah Toko
+                </button>
+                <div onclick="toggleExpand('exp-tokped')" style="cursor:pointer;padding:4px 8px;color:#9AA3B5">
+                  <svg id="arr-exp-tokped" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" style="transition:transform .2s"><polyline points="6 9 12 15 18 9"/></svg>
+                </div>
+              </div>
+              <div id="exp-tokped" style="display:none;border-top:1px solid #EEF0F4">
+                <div style="display:flex;align-items:center;padding:10px 18px 10px 48px;gap:12px">
+                  <div style="width:28px;height:28px;border-radius:6px;background:#E8F9EC;display:flex;align-items:center;justify-content:center;font-size:10px">🏪</div>
+                  <div style="flex:1">
+                    <div style="font-size:11px;font-weight:600;color:#323B4E">Hypospot Official</div>
+                    <div style="font-size:9.5px;color:#9AA3B5">ID: 55817293 · Aktif sejak 5 Feb 2024</div>
+                  </div>
+                  <span style="background:#DCFCE7;color:#16A34A;font-size:9px;font-weight:600;padding:2px 9px;border-radius:8px">Aktif</span>
+                  <button style="border:1px solid #DDE1E9;background:#fff;color:#DC2626;font-size:10px;font-weight:600;padding:4px 10px;border-radius:6px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif">Putuskan</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Lazada -->
+            <div style="background:#fff;border:1px solid #DDE1E9;border-radius:10px">
+              <div style="display:flex;align-items:center;padding:14px 18px;gap:14px">
+                <div style="width:100px;display:flex;align-items:center">
+                  <svg width="22" height="22" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="6" fill="#0F146D"/><text x="4" y="22" font-size="12" fill="white" font-weight="bold">Laz</text></svg>
+                  <span style="font-size:13px;font-weight:800;color:#0F146D;margin-left:5px">Lazada</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:5px;flex:1">
+                  <div style="width:7px;height:7px;border-radius:50%;background:#DDE1E9"></div>
+                  <span style="font-size:11px;color:#9AA3B5;font-weight:500">Belum Tersambung</span>
+                </div>
+                <span style="font-size:11px;color:#6B7589;margin-right:10px">0 Toko</span>
+                <button style="display:flex;align-items:center;gap:5px;background:#1A63D8;color:#fff;border:none;border-radius:7px;padding:7px 14px;font-size:11px;font-weight:600;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Sambungkan
+                </button>
+                <div style="padding:4px 8px;color:#DDE1E9">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- TikTok Shop -->
+            <div style="background:#fff;border:1px solid #DDE1E9;border-radius:10px">
+              <div style="display:flex;align-items:center;padding:14px 18px;gap:14px">
+                <div style="width:100px;display:flex;align-items:center">
+                  <svg width="22" height="22" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="6" fill="#010101"/><path d="M20 8h-3v10.5a2.5 2.5 0 11-2.5-2.5c.17 0 .34.02.5.05V13a6 6 0 105.5 5.97V13.24A8.96 8.96 0 0024 14v-3a5.96 5.96 0 01-4-3z" fill="white"/></svg>
+                  <span style="font-size:13px;font-weight:800;color:#010101;margin-left:5px">TikTok Shop</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:5px;flex:1">
+                  <div style="width:7px;height:7px;border-radius:50%;background:#DDE1E9"></div>
+                  <span style="font-size:11px;color:#9AA3B5;font-weight:500">Belum Tersambung</span>
+                </div>
+                <span style="font-size:11px;color:#6B7589;margin-right:10px">0 Toko</span>
+                <button style="display:flex;align-items:center;gap:5px;background:#1A63D8;color:#fff;border:none;border-radius:7px;padding:7px 14px;font-size:11px;font-weight:600;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Sambungkan
+                </button>
+                <div style="padding:4px 8px;color:#DDE1E9">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Section: Social Commerce -->
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+            <div style="font-size:12px;font-weight:700;color:#111827;display:flex;align-items:center;gap:7px">
+              <span>💬</span> Social Commerce
+              <span style="background:#DCFCE7;color:#16A34A;font-size:9px;font-weight:700;padding:2px 8px;border-radius:10px">2 Tersambung</span>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:8px">
+
+            <!-- WhatsApp -->
+            <div style="background:#fff;border:1px solid #DDE1E9;border-radius:10px;overflow:hidden">
+              <div style="display:flex;align-items:center;padding:14px 18px;gap:14px">
+                <div style="width:100px;display:flex;align-items:center">
+                  <svg width="22" height="22" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="6" fill="#25D366"/><path d="M16 6C10.48 6 6 10.48 6 16c0 1.85.5 3.58 1.38 5.06L6 26l5.09-1.33A9.96 9.96 0 0016 26c5.52 0 10-4.48 10-10S21.52 6 16 6zm5 14.11c-.21.59-1.2 1.12-1.66 1.19-.43.07-.97.1-1.56-.1-.36-.12-.82-.28-1.4-.55-2.47-1.07-4.08-3.55-4.21-3.72-.13-.17-1.04-1.38-1.04-2.63s.66-1.87.9-2.12c.24-.25.52-.31.69-.31.17 0 .34.01.49.01.16 0 .37-.06.58.44.21.51.71 1.76.77 1.89.07.13.11.28.02.45-.09.17-.13.28-.26.43-.13.14-.27.32-.38.43-.13.13-.27.27-.11.53.15.25.69 1.13 1.47 1.83.99.88 1.84 1.16 2.1 1.29.25.13.4.11.55-.07.15-.17.64-.75.81-1.01.17-.25.34-.21.57-.13.24.08 1.5.71 1.76.84.25.13.42.19.48.3.06.1.06.59-.15 1.18z" fill="white"/></svg>
+                  <span style="font-size:13px;font-weight:800;color:#25D366;margin-left:5px">WhatsApp</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:5px;flex:1">
+                  <div style="width:7px;height:7px;border-radius:50%;background:#16A34A"></div>
+                  <span style="font-size:11px;color:#16A34A;font-weight:600">Tersambung</span>
+                </div>
+                <span style="font-size:11px;color:#6B7589;margin-right:10px">1 Nomor</span>
+                <button style="display:flex;align-items:center;gap:5px;background:#1A63D8;color:#fff;border:none;border-radius:7px;padding:7px 14px;font-size:11px;font-weight:600;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Tambah Nomor
+                </button>
+                <div onclick="toggleExpand('exp-wa')" style="cursor:pointer;padding:4px 8px;color:#9AA3B5">
+                  <svg id="arr-exp-wa" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" style="transition:transform .2s"><polyline points="6 9 12 15 18 9"/></svg>
+                </div>
+              </div>
+              <div id="exp-wa" style="display:none;border-top:1px solid #EEF0F4">
+                <div style="display:flex;align-items:center;padding:10px 18px 10px 48px;gap:12px">
+                  <div style="width:28px;height:28px;border-radius:6px;background:#E7FBF0;display:flex;align-items:center;justify-content:center;font-size:10px">📱</div>
+                  <div style="flex:1">
+                    <div style="font-size:11px;font-weight:600;color:#323B4E">+62 812-3456-7890</div>
+                    <div style="font-size:9.5px;color:#9AA3B5">WhatsApp Business · Terhubung 15 Jan 2025</div>
+                  </div>
+                  <span style="background:#DCFCE7;color:#16A34A;font-size:9px;font-weight:600;padding:2px 9px;border-radius:8px">Aktif</span>
+                  <button style="border:1px solid #DDE1E9;background:#fff;color:#DC2626;font-size:10px;font-weight:600;padding:4px 10px;border-radius:6px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif">Putuskan</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Instagram -->
+            <div style="background:#fff;border:1px solid #DDE1E9;border-radius:10px;overflow:hidden">
+              <div style="display:flex;align-items:center;padding:14px 18px;gap:14px">
+                <div style="width:100px;display:flex;align-items:center">
+                  <svg width="22" height="22" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="6" fill="url(#ig-grad)"/><defs><linearGradient id="ig-grad" x1="0" y1="32" x2="32" y2="0"><stop offset="0%" stop-color="#FFDC80"/><stop offset="30%" stop-color="#F56040"/><stop offset="60%" stop-color="#C13584"/><stop offset="100%" stop-color="#833AB4"/></linearGradient></defs><rect x="9" y="9" width="14" height="14" rx="4" stroke="white" stroke-width="1.8" fill="none"/><circle cx="16" cy="16" r="4" stroke="white" stroke-width="1.8" fill="none"/><circle cx="21.5" cy="10.5" r="1" fill="white"/></svg>
+                  <span style="font-size:13px;font-weight:800;background:linear-gradient(90deg,#F56040,#C13584);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-left:5px">Instagram</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:5px;flex:1">
+                  <div style="width:7px;height:7px;border-radius:50%;background:#16A34A"></div>
+                  <span style="font-size:11px;color:#16A34A;font-weight:600">Tersambung</span>
+                </div>
+                <span style="font-size:11px;color:#6B7589;margin-right:10px">1 Akun</span>
+                <button style="display:flex;align-items:center;gap:5px;background:#1A63D8;color:#fff;border:none;border-radius:7px;padding:7px 14px;font-size:11px;font-weight:600;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Tambah Akun
+                </button>
+                <div onclick="toggleExpand('exp-ig')" style="cursor:pointer;padding:4px 8px;color:#9AA3B5">
+                  <svg id="arr-exp-ig" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" style="transition:transform .2s"><polyline points="6 9 12 15 18 9"/></svg>
+                </div>
+              </div>
+              <div id="exp-ig" style="display:none;border-top:1px solid #EEF0F4">
+                <div style="display:flex;align-items:center;padding:10px 18px 10px 48px;gap:12px">
+                  <div style="width:28px;height:28px;border-radius:6px;background:#FEE2F8;display:flex;align-items:center;justify-content:center;font-size:10px">📸</div>
+                  <div style="flex:1">
+                    <div style="font-size:11px;font-weight:600;color:#323B4E">@hypospot.official</div>
+                    <div style="font-size:9.5px;color:#9AA3B5">Business Account · Terhubung 20 Feb 2025</div>
+                  </div>
+                  <span style="background:#DCFCE7;color:#16A34A;font-size:9px;font-weight:600;padding:2px 9px;border-radius:8px">Aktif</span>
+                  <button style="border:1px solid #DDE1E9;background:#fff;color:#DC2626;font-size:10px;font-weight:600;padding:4px 10px;border-radius:6px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif">Putuskan</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Facebook -->
+            <div style="background:#fff;border:1px solid #DDE1E9;border-radius:10px">
+              <div style="display:flex;align-items:center;padding:14px 18px;gap:14px">
+                <div style="width:100px;display:flex;align-items:center">
+                  <svg width="22" height="22" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="6" fill="#1877F2"/><path d="M18 10h-2c-.55 0-1 .45-1 1v2h3l-.5 3H15v8h-3v-8h-2v-3h2v-2c0-2.21 1.79-4 4-4h2v3z" fill="white"/></svg>
+                  <span style="font-size:13px;font-weight:800;color:#1877F2;margin-left:5px">Facebook</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:5px;flex:1">
+                  <div style="width:7px;height:7px;border-radius:50%;background:#DDE1E9"></div>
+                  <span style="font-size:11px;color:#9AA3B5;font-weight:500">Belum Tersambung</span>
+                </div>
+                <span style="font-size:11px;color:#6B7589;margin-right:10px">0 Akun</span>
+                <button style="display:flex;align-items:center;gap:5px;background:#1A63D8;color:#fff;border:none;border-radius:7px;padding:7px 14px;font-size:11px;font-weight:600;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Sambungkan
+                </button>
+                <div style="padding:4px 8px;color:#DDE1E9">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div><!-- /right content -->
+    </div><!-- /flex content -->
+  </div><!-- /main -->
+</div><!-- /fo -->
+</div><!-- /screen integrasi -->
+
+
+<div class="screen" id="s-sukses">
+<div class="fo" style="height:700px">
+  <div class="sb">
+    <div class="sb-brand"><div class="sb-icon">F1</div><div><div class="sb-name">FusiOne</div><div class="sb-sub">Omnichannel ERP</div></div></div>
+    <div class="sb-store"><div class="st-av">H</div><div style="min-width:0"><div class="st-name">Hypospot Official</div><div class="st-role">Owner · 4 channel</div></div></div>
+    <div style="flex:1"></div>
+    <div style="padding:8px;border-top:1px solid rgba(255,255,255,.08)">
+      <div class="ni"><div class="ni-ic"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></div><div style="min-width:0"><div class="ni-tx" style="line-height:1.2">David Septian</div><div style="font-size:8px;color:rgba(255,255,255,.35)">Owner</div></div></div>
+    </div>
+  </div>
+  <div class="main" style="overflow:hidden">
+    <div class="hdr">
+      <div class="hdr-ttl" style="font-size:13px;flex:1">Pembayaran Berhasil</div>
+      <div class="av">DS</div>
+    </div>
+    <div style="flex:1;overflow-y:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px">
+      <div class="success-wrap" style="width:100%;max-width:520px">
+        <div class="success-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div style="font-size:20px;font-weight:800;color:#111827;margin-bottom:6px">Pembayaran Berhasil! 🎉</div>
+        <div style="font-size:12px;color:#6B7589;margin-bottom:16px;text-align:center">Paket Enterprise PT Hypospot Amerta Sejahtera telah diaktifkan.</div>
+
+        <!-- Receipt -->
+        <div class="receipt">
+          <div style="font-size:10.5px;font-weight:700;color:#9AA3B5;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px">Bukti Pembayaran</div>
+          <div class="rc-row"><span class="rc-lbl">No. Transaksi</span><span class="rc-val">TRX-2026060400829</span></div>
+          <div class="rc-row"><span class="rc-lbl">Tanggal</span><span class="rc-val">4 Jun 2026, 23:41 WIB</span></div>
+          <div class="rc-row"><span class="rc-lbl">Paket</span><span class="rc-val" style="color:#7C3AED;font-weight:700">Enterprise ⭐</span></div>
+          <div class="rc-row"><span class="rc-lbl">Durasi</span><span class="rc-val">3 Bulan (4 Jun — 4 Sep 2026)</span></div>
+          <div class="rc-row"><span class="rc-lbl">Metode</span><span class="rc-val">Transfer BNI Virtual Account</span></div>
+          <div class="rc-row"><span class="rc-lbl">Subtotal</span><span class="rc-val">Rp 10.500.000</span></div>
+          <div class="rc-row"><span class="rc-lbl">Diskon (5%)</span><span class="rc-val" style="color:#16A34A">− Rp 525.000</span></div>
+          <div class="rc-row" style="border-bottom:none;padding-top:10px;border-top:1.5px solid #DDE1E9;margin-top:4px">
+            <span class="rc-lbl" style="font-weight:700;color:#1e293b;font-size:12px">Total Dibayar</span>
+            <span class="rc-val big">Rp 9.975.000</span>
+          </div>
+        </div>
+
+        <div style="background:#E8F0FE;border-radius:8px;padding:12px 16px;width:100%;margin-bottom:16px">
+          <div style="font-size:11px;font-weight:700;color:#1A63D8;margin-bottom:5px">✓ Yang sudah aktif sekarang:</div>
+          <div style="font-size:9px;color:#4A5366;display:flex;flex-direction:column;gap:2px">
+            <span>· Dashboard all</span>
+            <span>· Kelola pesanan</span>
+            <span>· Chat Marketplace &amp; Social Media</span>
+            <span>· User unlimited</span>
+            <span>· Finance</span>
+            <span>· WA Blast</span>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:9px;width:100%">
+          <button onclick="show('profil')" style="flex:1;background:#F3F4F6;color:#323B4E;border:none;border-radius:8px;padding:10px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif">← Kembali ke Profil</button>
+          <button style="flex:1;background:#1A63D8;color:#fff;border:none;border-radius:8px;padding:10px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif">Unduh Bukti PDF</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+</div><!-- /root -->
+
+<script>
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('act'));
+  document.querySelectorAll('.dnb').forEach(b=>b.classList.remove('act'));
+  document.getElementById('s-'+id).classList.add('act');
+  const map={profil:0,bayar:1,sukses:2,integrasi:3};
+  document.querySelectorAll('.dnb')[map[id]].classList.add('act');
+}
+
+function toggleExpand(id){
+  const el=document.getElementById(id);
+  const arrow=document.getElementById('arr-'+id);
+  if(el.style.display==='none'||el.style.display===''){
+    el.style.display='block';
+    arrow.style.transform='rotate(180deg)';
+  } else {
+    el.style.display='none';
+    arrow.style.transform='rotate(0deg)';
+  }
+}
+</script>

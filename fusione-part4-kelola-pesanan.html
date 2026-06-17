@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FusiOne — Kelola Pesanan</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --blue-900:#0C2D6B; --blue-800:#1040A0; --blue-700:#1550C0;
+  --blue-600:#1A63D8; --blue-500:#2176F5; --blue-400:#4D94FF;
+  --blue-200:#93C5FD; --blue-100:#E8F0FE; --blue-50:#F0F4FF;
+  --white:#FFFFFF; --gray-50:#F7F8FA; --gray-100:#EEF0F4;
+  --gray-200:#DDE1E9; --gray-300:#C4CAD6; --gray-400:#9AA3B5;
+  --gray-500:#6B7589; --gray-600:#4A5366; --gray-700:#323B4E;
+  --gray-800:#1e293b; --gray-900:#111827;
+  --green:#16A34A; --green-bg:#DCFCE7;
+  --red:#DC2626; --red-bg:#FEE2E2;
+  --orange:#D97706; --orange-bg:#FEF3C7;
+  --purple:#7C3AED; --purple-bg:#EDE9FE;
+  --sidebar-w:228px; --header-h:56px;
+  --font:'Plus Jakarta Sans',sans-serif;
+  --radius:10px; --radius-sm:6px;
+  --shadow-sm:0 1px 3px rgba(0,0,0,.07),0 1px 2px rgba(0,0,0,.05);
+  --shadow:0 4px 12px rgba(0,0,0,.08);
+  --shadow-lg:0 12px 32px rgba(0,0,0,.14);
+}
+html,body{height:100%;font-family:var(--font);background:var(--gray-50);color:var(--gray-900);font-size:13px;}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-thumb{background:var(--gray-300);border-radius:10px}
+
+/* LAYOUT */
+.app{display:flex;height:100vh;overflow:hidden}
+
+/* SIDEBAR */
+.sidebar{width:var(--sidebar-w);background:var(--blue-900);display:flex;flex-direction:column;flex-shrink:0;overflow-y:auto;overflow-x:hidden;z-index:100}
+.sidebar-brand{display:flex;align-items:center;gap:10px;padding:0 18px;height:var(--header-h);border-bottom:1px solid rgba(255,255,255,.08);flex-shrink:0}
+.brand-icon{width:30px;height:30px;background:var(--blue-500);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#fff;letter-spacing:-1px}
+.brand-name{font-size:15px;font-weight:800;color:#fff;letter-spacing:-.3px}
+.brand-sub{font-size:9px;color:rgba(255,255,255,.4);letter-spacing:.08em;text-transform:uppercase;margin-top:1px}
+.sidebar-store{margin:12px 12px 8px;background:rgba(255,255,255,.07);border-radius:var(--radius-sm);padding:9px 10px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.store-avatar{width:26px;height:26px;border-radius:6px;background:var(--blue-500);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0}
+.store-name{font-size:11px;font-weight:600;color:#fff}
+.store-role{font-size:10px;color:rgba(255,255,255,.45)}
+.nav-label{font-size:9.5px;font-weight:600;color:rgba(255,255,255,.3);letter-spacing:.1em;text-transform:uppercase;padding:14px 18px 6px}
+.nav-item{display:flex;align-items:center;gap:9px;padding:8px 18px 8px 16px;cursor:pointer;border-left:3px solid transparent;transition:all .15s}
+.nav-item:hover{background:rgba(255,255,255,.06)}
+.nav-item.active{background:rgba(33,118,245,.25);border-left-color:var(--blue-400)}
+.nav-icon{width:18px;height:18px;display:flex;align-items:center;justify-content:center;flex-shrink:0;opacity:.65;color:#fff}
+.nav-item.active .nav-icon{opacity:1}
+.nav-text{font-size:12.5px;font-weight:500;color:rgba(255,255,255,.75);flex:1}
+.nav-item.active .nav-text{color:#fff;font-weight:600}
+.nav-badge{background:var(--red);color:#fff;font-size:9px;font-weight:700;padding:2px 5px;border-radius:10px;min-width:18px;text-align:center}
+
+/* HEADER */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.header{height:var(--header-h);background:var(--white);border-bottom:1px solid var(--gray-200);display:flex;align-items:center;gap:12px;padding:0 20px;flex-shrink:0;z-index:50;box-shadow:var(--shadow-sm)}
+.header-title{font-size:15px;font-weight:700;color:var(--gray-900);flex:1}
+.hbtn{display:flex;align-items:center;gap:5px;padding:6px 12px;border-radius:var(--radius-sm);font-size:12px;font-weight:600;cursor:pointer;border:none;transition:all .15s;font-family:var(--font)}
+.hbtn-ghost{background:transparent;color:var(--gray-600);border:1px solid var(--gray-200)}
+.hbtn-ghost:hover{background:var(--gray-50)}
+.hbtn-primary{background:var(--blue-600);color:#fff}
+.hbtn-primary:hover{background:var(--blue-700)}
+.hbtn-danger{background:var(--red);color:#fff}
+.hbtn-danger:hover{background:#b91c1c}
+.icon-btn{width:32px;height:32px;border-radius:var(--radius-sm);background:transparent;border:1px solid var(--gray-200);display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;color:var(--gray-500)}
+.notif-dot{position:absolute;top:5px;right:5px;width:6px;height:6px;background:var(--red);border-radius:50%;border:1.5px solid #fff}
+.user-avatar{width:30px;height:30px;border-radius:50%;background:var(--blue-600);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;cursor:pointer;margin-left:4px}
+.divider-v{width:1px;height:20px;background:var(--gray-200)}
+
+/* SHARED */
+.card{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius);box-shadow:var(--shadow-sm)}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:20px;font-size:10.5px;font-weight:600}
+.badge-blue{background:var(--blue-100);color:var(--blue-700)}
+.badge-green{background:var(--green-bg);color:var(--green)}
+.badge-red{background:var(--red-bg);color:var(--red)}
+.badge-orange{background:var(--orange-bg);color:var(--orange)}
+.badge-gray{background:var(--gray-100);color:var(--gray-600)}
+.badge-purple{background:var(--purple-bg);color:var(--purple)}
+.plat-icon{width:18px;height:18px;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;color:#fff;flex-shrink:0}
+.plat-shopee{background:#EE4D2D}.plat-tokped{background:#00AA5B}.plat-tiktok{background:#111}
+.plat-lazada{background:#0F2AB0}.plat-wa{background:#25D366}
+.plat-ig{background:linear-gradient(135deg,#E1306C,#833AB4)}.plat-fb{background:#1877F2}
+table{width:100%;border-collapse:collapse}
+thead th{padding:10px 12px;background:var(--gray-50);font-size:11px;font-weight:600;color:var(--gray-500);text-align:left;white-space:nowrap;border-bottom:1px solid var(--gray-200);position:sticky;top:0;z-index:2}
+tbody td{padding:10px 12px;border-bottom:1px solid var(--gray-100);vertical-align:middle;font-size:12px;color:var(--gray-700)}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:var(--gray-50)}
+tbody tr.selected-row{background:var(--blue-50)}
+.sel{padding:7px 10px;border:1px solid var(--gray-200);border-radius:var(--radius-sm);font-size:12px;font-family:var(--font);color:var(--gray-700);background:var(--white);outline:none;cursor:pointer}
+
+/* PAGE TABS */
+.page-tabs{display:flex;gap:0;border-bottom:1px solid var(--gray-200);background:var(--white);padding:0 16px;flex-shrink:0}
+.page-tab{padding:12px 16px;font-size:12.5px;font-weight:500;color:var(--gray-500);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .15s;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.page-tab:hover{color:var(--gray-700)}
+.page-tab.active{color:var(--blue-600);font-weight:600;border-bottom-color:var(--blue-600)}
+
+/* ========== ORDER PAGE ========== */
+.order-wrapper{flex:1;display:flex;overflow:hidden}
+.order-main{flex:1;display:flex;flex-direction:column;overflow:hidden;transition:all .25s}
+.order-layout{display:flex;flex-direction:column;flex:1;overflow:hidden;padding:14px;gap:11px}
+.order-sum-row{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;flex-shrink:0}
+.osc{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius);padding:12px 14px;box-shadow:var(--shadow-sm);cursor:pointer;transition:all .15s}
+.osc:hover{border-color:var(--blue-400);transform:translateY(-1px)}
+.osc.active{border-color:var(--blue-500);background:var(--blue-50)}
+.osc-lbl{font-size:11px;color:var(--gray-500);margin-bottom:3px;display:flex;align-items:center;gap:5px}
+.osc-val{font-size:22px;font-weight:700;color:var(--gray-900)}
+.osc.active .osc-val{color:var(--blue-600)}
+.osc-sub{font-size:10.5px;color:var(--gray-400);margin-top:2px}
+.osc-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+
+/* toolbar */
+.order-toolbar{display:flex;align-items:center;gap:8px;flex-shrink:0;flex-wrap:wrap}
+.order-search{display:flex;align-items:center;gap:6px;padding:7px 11px;border:1px solid var(--gray-200);border-radius:var(--radius-sm);background:var(--white);flex:1;max-width:280px}
+.order-search input{border:none;outline:none;font-size:12px;font-family:var(--font);color:var(--gray-700);background:transparent;width:100%}
+.date-range{display:flex;align-items:center;gap:5px;padding:7px 11px;border:1px solid var(--gray-200);border-radius:var(--radius-sm);background:var(--white);font-size:12px;color:var(--gray-600);cursor:pointer}
+
+/* bulk action bar */
+.bulk-bar{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--blue-900);border-radius:var(--radius-sm);flex-shrink:0;animation:slideDown .2s ease}
+@keyframes slideDown{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.bulk-bar-count{font-size:12px;font-weight:600;color:#fff;flex:1}
+.bulk-btn{display:flex;align-items:center;gap:5px;padding:5px 11px;border-radius:var(--radius-sm);font-size:11.5px;font-weight:600;cursor:pointer;border:1.5px solid rgba(255,255,255,.3);color:#fff;background:transparent;font-family:var(--font);transition:all .15s}
+.bulk-btn:hover{background:rgba(255,255,255,.12)}
+.bulk-btn-danger{border-color:rgba(220,38,38,.5);color:#fca5a5}
+
+/* table wrap */
+.order-table-wrap{flex:1;overflow:auto;background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius);box-shadow:var(--shadow-sm)}
+
+/* order no */
+.order-no{color:var(--blue-600);font-weight:700;font-size:11.5px;font-family:monospace;letter-spacing:.3px}
+
+/* action cells */
+.row-actions{display:flex;gap:4px}
+
+/* pagination */
+.pagination{padding:10px 16px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--gray-100);flex-shrink:0}
+.pag-info{font-size:11.5px;color:var(--gray-500)}
+.pag-btns{display:flex;gap:3px}
+.pag-btn{min-width:28px;height:26px;border-radius:5px;font-size:11.5px;font-weight:600;cursor:pointer;border:1px solid var(--gray-200);background:var(--white);color:var(--gray-600);font-family:var(--font);display:flex;align-items:center;justify-content:center;padding:0 6px;transition:all .12s}
+.pag-btn:hover{border-color:var(--blue-400);color:var(--blue-600)}
+.pag-btn.active{background:var(--blue-600);border-color:var(--blue-600);color:#fff}
+
+/* ========== DETAIL PANEL ========== */
+.detail-panel{width:0;overflow:hidden;flex-shrink:0;background:var(--white);border-left:1px solid var(--gray-200);display:flex;flex-direction:column;transition:width .25s cubic-bezier(.4,0,.2,1)}
+.detail-panel.open{width:360px}
+.dp-inner{width:360px;display:flex;flex-direction:column;height:100%;overflow-y:auto}
+.dp-header{padding:14px 16px;border-bottom:1px solid var(--gray-200);display:flex;align-items:center;gap:10px;flex-shrink:0;position:sticky;top:0;background:var(--white);z-index:10}
+.dp-close{width:26px;height:26px;border-radius:5px;background:var(--gray-100);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--gray-500);flex-shrink:0}
+.dp-title{font-size:13px;font-weight:700;color:var(--gray-900);flex:1}
+.dp-sec{padding:14px 16px;border-bottom:1px solid var(--gray-100)}
+.dp-sec-lbl{font-size:10px;font-weight:700;color:var(--gray-400);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+.dp-row{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:7px;gap:8px;font-size:11.5px}
+.dp-key{color:var(--gray-500);flex-shrink:0}
+.dp-val{color:var(--gray-800);font-weight:500;text-align:right;word-break:break-word}
+
+/* timeline */
+.timeline{display:flex;flex-direction:column;gap:0}
+.tl-item{display:flex;gap:10px;position:relative}
+.tl-item:not(:last-child)::before{content:'';position:absolute;left:11px;top:22px;bottom:-8px;width:1.5px;background:var(--gray-200)}
+.tl-dot{width:22px;height:22px;border-radius:50%;border:2.5px solid var(--gray-200);background:var(--white);display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative;z-index:1}
+.tl-dot.done{border-color:var(--green);background:var(--green-bg)}
+.tl-dot.current{border-color:var(--blue-500);background:var(--blue-100)}
+.tl-body{padding-bottom:12px;flex:1}
+.tl-name{font-size:12px;font-weight:600;color:var(--gray-800)}
+.tl-time{font-size:10.5px;color:var(--gray-400);margin-top:1px}
+.tl-note{font-size:11px;color:var(--gray-500);margin-top:3px;background:var(--gray-50);padding:5px 8px;border-radius:5px}
+
+/* product items in panel */
+.dp-product{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid var(--gray-100)}
+.dp-product:last-child{border-bottom:none}
+.dp-prod-img{width:36px;height:36px;border-radius:6px;background:var(--blue-50);border:1px solid var(--blue-100);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--blue-600);flex-shrink:0}
+.dp-prod-name{font-size:12px;font-weight:500;color:var(--gray-800);flex:1;line-height:1.35}
+.dp-prod-qty{font-size:11px;color:var(--gray-500)}
+.dp-prod-price{font-size:12px;font-weight:600;color:var(--gray-900);white-space:nowrap}
+
+/* dp actions */
+.dp-actions{padding:14px 16px;display:flex;flex-direction:column;gap:7px;flex-shrink:0;background:var(--white);border-top:1px solid var(--gray-200);position:sticky;bottom:0}
+
+/* ========== RETUR MODAL ========== */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:1000;display:none;align-items:center;justify-content:center;animation:fadeIn .18s ease}
+.modal-overlay.open{display:flex}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal{background:var(--white);border-radius:12px;box-shadow:var(--shadow-lg);width:480px;max-width:94vw;animation:modalUp .2s ease}
+@keyframes modalUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.modal-header{padding:16px 20px;border-bottom:1px solid var(--gray-200);display:flex;align-items:center;gap:10px}
+.modal-title{font-size:14px;font-weight:700;color:var(--gray-900);flex:1}
+.modal-close-btn{width:26px;height:26px;border-radius:5px;background:var(--gray-100);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--gray-500)}
+.modal-body{padding:18px 20px;display:flex;flex-direction:column;gap:13px}
+.form-row{display:flex;flex-direction:column;gap:5px}
+.form-lbl{font-size:11.5px;font-weight:600;color:var(--gray-700)}
+.form-input{padding:8px 11px;border:1px solid var(--gray-200);border-radius:var(--radius-sm);font-size:12.5px;font-family:var(--font);color:var(--gray-800);outline:none;transition:border-color .15s;background:var(--white)}
+.form-input:focus{border-color:var(--blue-400)}
+.form-textarea{resize:vertical;min-height:70px;padding:8px 11px;border:1px solid var(--gray-200);border-radius:var(--radius-sm);font-size:12.5px;font-family:var(--font);color:var(--gray-800);outline:none;transition:border-color .15s;width:100%}
+.form-textarea:focus{border-color:var(--blue-400)}
+.modal-footer{padding:14px 20px;border-top:1px solid var(--gray-200);display:flex;gap:8px;justify-content:flex-end}
+
+/* ========== TOAST ========== */
+.toast-wrap{position:fixed;bottom:20px;right:20px;z-index:2000;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.toast{background:var(--gray-900);color:#fff;padding:10px 16px;border-radius:8px;font-size:12.5px;font-weight:500;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:8px;pointer-events:auto;animation:toastIn .25s ease;max-width:300px}
+@keyframes toastIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.toast.toast-success{background:var(--green)}
+.toast.toast-error{background:var(--red)}
+
+/* retur badge row */
+.retur-reason{background:var(--red-bg);border:1px solid #fca5a5;border-radius:6px;padding:8px 10px;font-size:11.5px;color:var(--red);display:flex;align-items:flex-start;gap:7px}
+
+/* checkbox */
+input[type=checkbox]{width:14px;height:14px;cursor:pointer;accent-color:var(--blue-600)}
+
+/* responsive content */
+.content{flex:1;overflow:hidden;display:flex;flex-direction:column}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- ===== SIDEBAR ===== -->
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon">F1</div>
+    <div>
+      <div class="brand-name">FusiOne</div>
+      <div class="brand-sub">Omnichannel ERP</div>
+    </div>
+  </div>
+  <div class="sidebar-store">
+    <div class="store-avatar">H</div>
+    <div>
+      <div class="store-name">Hypospot Official</div>
+      <div class="store-role">Owner · 4 channel aktif</div>
+    </div>
+    <div style="color:rgba(255,255,255,.4);font-size:10px;margin-left:auto">⌄</div>
+  </div>
+
+  <div class="nav-label">Utama</div>
+  <div class="nav-item">
+    <div class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+    <div class="nav-text">Dashboard</div>
+  </div>
+
+  <div class="nav-label">Omnichannel</div>
+  <div class="nav-item">
+    <div class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+    <div class="nav-text">Chat Terpadu</div>
+    <div class="nav-badge">12</div>
+  </div>
+  <div class="nav-item active">
+    <div class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg></div>
+    <div class="nav-text">Kelola Pesanan</div>
+    <div class="nav-badge">39</div>
+  </div>
+  <div class="nav-item">
+    <div class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
+    <div class="nav-text">Produk &amp; Promo</div>
+  </div>
+
+  <div class="nav-label">Keuangan</div>
+  <div class="nav-item">
+    <div class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+    <div class="nav-text">Finance</div>
+  </div>
+  <div class="nav-label">Gudang</div>
+  <div class="nav-item">
+    <div class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></div>
+    <div class="nav-text">Inventory</div>
+  </div>
+  <div class="nav-label">Marketing</div>
+  <div class="nav-item">
+    <div class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></svg></div>
+    <div class="nav-text">WA Blast</div>
+  </div>
+
+  <div style="flex:1"></div>
+  <div style="padding:12px;border-top:1px solid rgba(255,255,255,.08)">
+    <div class="nav-item" style="border-radius:var(--radius-sm)">
+      <div class="nav-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
+      <div>
+        <div class="nav-text" style="line-height:1.2">David Septian</div>
+        <div style="font-size:10px;color:rgba(255,255,255,.35)">Owner</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- ===== MAIN ===== -->
+<div class="main">
+  <header class="header">
+    <div class="header-title">
+      Kelola Pesanan <span style="font-size:11px;color:var(--gray-400);font-weight:400;margin-left:6px">Semua channel · Hari ini</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px">
+      <button class="hbtn hbtn-ghost" style="font-size:12px" onclick="openRetur()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.5"/></svg>
+        Ajukan Retur
+      </button>
+      <button class="hbtn hbtn-ghost" style="font-size:12px" onclick="showToast('File Excel sedang diunduh...','success')">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Export
+      </button>
+      <div class="icon-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><div class="notif-dot"></div></div>
+      <div class="icon-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
+      <div class="divider-v"></div>
+      <div class="user-avatar">DS</div>
+    </div>
+  </header>
+
+  <div class="content">
+    <!-- PAGE TABS -->
+    <div class="page-tabs">
+      <div class="page-tab active" onclick="switchTab('baru',this)">Pesanan Baru <span class="badge badge-red" id="tab-badge-baru">39</span></div>
+      <div class="page-tab" onclick="switchTab('diproses',this)">Diproses <span class="badge badge-orange">28</span></div>
+      <div class="page-tab" onclick="switchTab('dikirim',this)">Dikirim <span class="badge badge-blue">98</span></div>
+      <div class="page-tab" onclick="switchTab('selesai',this)">Selesai <span class="badge badge-green">22</span></div>
+      <div class="page-tab" onclick="switchTab('retur',this)">Pembatalan / Retur <span class="badge badge-red">5</span></div>
+    </div>
+
+    <!-- ORDER WRAPPER: table + side panel -->
+    <div class="order-wrapper">
+      <div class="order-main" id="order-main">
+        <div class="order-layout">
+
+          <!-- SUMMARY CARDS -->
+          <div class="order-sum-row">
+            <div class="osc active" onclick="switchStat(this,'baru')">
+              <div class="osc-lbl"><span class="osc-dot" style="background:var(--red)"></span>Pesanan Baru</div>
+              <div class="osc-val" id="stat-baru">39</div>
+              <div class="osc-sub">Butuh tindakan segera</div>
+            </div>
+            <div class="osc" onclick="switchStat(this,'diproses')">
+              <div class="osc-lbl"><span class="osc-dot" style="background:var(--orange)"></span>Diproses</div>
+              <div class="osc-val">28</div>
+              <div class="osc-sub">Dalam packing</div>
+            </div>
+            <div class="osc" onclick="switchStat(this,'dikirim')">
+              <div class="osc-lbl"><span class="osc-dot" style="background:var(--blue-500)"></span>Dalam Pengiriman</div>
+              <div class="osc-val">98</div>
+              <div class="osc-sub">Di kurir</div>
+            </div>
+            <div class="osc" onclick="switchStat(this,'selesai')">
+              <div class="osc-lbl"><span class="osc-dot" style="background:var(--green)"></span>Selesai Hari Ini</div>
+              <div class="osc-val">22</div>
+              <div class="osc-sub" style="color:var(--green)">+12 vs kemarin</div>
+            </div>
+            <div class="osc" onclick="switchStat(this,'retur')">
+              <div class="osc-lbl"><span class="osc-dot" style="background:var(--gray-400)"></span>Retur / Batal</div>
+              <div class="osc-val" style="color:var(--red)">5</div>
+              <div class="osc-sub">Perlu review</div>
+            </div>
+          </div>
+
+          <!-- TOOLBAR -->
+          <div class="order-toolbar">
+            <div class="order-search">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="flex-shrink:0;color:var(--gray-400)"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+              <input type="text" placeholder="Cari no. pesanan / nama pembeli...">
+            </div>
+            <div class="date-range">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              4 Jun – 5 Jun 2026
+            </div>
+            <select class="sel" onchange="filterTable()">
+              <option>Semua Channel</option>
+              <option>Shopee</option>
+              <option>Tokopedia</option>
+              <option>TikTok Shop</option>
+              <option>Lazada</option>
+            </select>
+            <select class="sel">
+              <option>Semua Kurir</option>
+              <option>JNE</option>
+              <option>J&T Express</option>
+              <option>SiCepat</option>
+              <option>Lazada Express</option>
+              <option>AnterAja</option>
+            </select>
+            <div style="margin-left:auto;display:flex;gap:6px">
+              <button class="hbtn hbtn-primary" style="font-size:12px" id="proses-all-btn" onclick="prosesAll()">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Proses Semua (39)
+              </button>
+            </div>
+          </div>
+
+          <!-- BULK ACTION BAR (hidden by default) -->
+          <div class="bulk-bar" id="bulk-bar" style="display:none">
+            <div class="bulk-bar-count" id="bulk-count">0 pesanan dipilih</div>
+            <button class="bulk-btn" onclick="bulkProses()">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Proses
+            </button>
+            <button class="bulk-btn" onclick="bulkPrint()">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+              Cetak Label
+            </button>
+            <button class="bulk-btn bulk-btn-danger" onclick="bulkBatal()">Batalkan</button>
+          </div>
+
+          <!-- TABLE -->
+          <div class="order-table-wrap">
+            <table id="order-table">
+              <thead>
+                <tr>
+                  <th style="width:36px"><input type="checkbox" id="check-all" onchange="toggleAll(this)"></th>
+                  <th>No. Pesanan</th>
+                  <th>Pembeli</th>
+                  <th>Produk</th>
+                  <th>Channel</th>
+                  <th>Total</th>
+                  <th>Kurir</th>
+                  <th>Tgl Order</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="order-tbody">
+                <!-- filled by JS -->
+              </tbody>
+            </table>
+            <div class="pagination">
+              <span class="pag-info" id="pag-info">Menampilkan 1–8 dari 39 pesanan</span>
+              <div class="pag-btns">
+                <button class="pag-btn">← Prev</button>
+                <button class="pag-btn active">1</button>
+                <button class="pag-btn">2</button>
+                <button class="pag-btn">3</button>
+                <button class="pag-btn">4</button>
+                <button class="pag-btn">5</button>
+                <button class="pag-btn">Next →</button>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /order-layout -->
+      </div><!-- /order-main -->
+
+      <!-- DETAIL PANEL -->
+      <div class="detail-panel" id="detail-panel">
+        <div class="dp-inner" id="dp-inner">
+          <!-- filled by JS -->
+        </div>
+      </div>
+    </div><!-- /order-wrapper -->
+  </div><!-- /content -->
+</div><!-- /main -->
+</div><!-- /app -->
+
+<!-- ========== RETUR MODAL ========== -->
+<div class="modal-overlay" id="retur-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div style="width:30px;height:30px;border-radius:8px;background:var(--red-bg);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2.2" stroke-linecap="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.5"/></svg>
+      </div>
+      <div class="modal-title">Ajukan Retur / Pembatalan</div>
+      <button class="modal-close-btn" onclick="closeRetur()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <label class="form-lbl">No. Pesanan</label>
+        <input type="text" class="form-input" placeholder="Cth: #SP-8845" id="retur-order-no">
+      </div>
+      <div class="form-row">
+        <label class="form-lbl">Jenis Pengajuan</label>
+        <select class="form-input sel" id="retur-type">
+          <option>Retur Produk</option>
+          <option>Pembatalan Pesanan</option>
+          <option>Komplain Kualitas</option>
+          <option>Pesanan Tidak Diterima</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label class="form-lbl">Alasan</label>
+        <select class="form-input sel" id="retur-reason">
+          <option>Produk rusak/cacat</option>
+          <option>Produk tidak sesuai deskripsi</option>
+          <option>Salah kirim produk</option>
+          <option>Pembeli ingin cancel</option>
+          <option>Lainnya</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label class="form-lbl">Keterangan Tambahan</label>
+        <textarea class="form-textarea" placeholder="Deskripsikan masalah secara detail..." id="retur-note"></textarea>
+      </div>
+      <div style="background:var(--orange-bg);border:1px solid #fcd34d;border-radius:6px;padding:9px 12px;font-size:11.5px;color:var(--orange);display:flex;gap:8px;align-items:flex-start">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="flex-shrink:0;margin-top:1px"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        Pengajuan retur akan diproses dalam 1×24 jam oleh tim kami dan diteruskan ke marketplace terkait.
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="hbtn hbtn-ghost" onclick="closeRetur()">Batal</button>
+      <button class="hbtn hbtn-danger" onclick="submitRetur()">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.5"/></svg>
+        Ajukan Retur
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-wrap" id="toast-wrap"></div>
+
+<script>
+// ============ DATA ============
+const orders = [
+  {id:'#SP-8845',buyer:'Anisa Rahayu',city:'Jakarta Selatan',products:[{name:'HypoGlue 30ml',qty:3,price:45000},{name:'Silica Gel 50g',qty:1,price:15000}],channel:'shopee',total:150000,kurir:'J&T Express',date:'04 Jun, 10:28',status:'baru',phone:'+62 812-3456-7890',totalOrders:7,totalSpend:'Rp 642.000',lastOrder:'12 Mei 2026',tracking:''},
+  {id:'#TT-5521',buyer:'Budi Wibowo',city:'Surabaya',products:[{name:'Starterkit Premium',qty:1,price:185000}],channel:'tiktok',total:185000,kurir:'SiCepat',date:'04 Jun, 09:45',status:'baru',phone:'+62 878-5555-1234',totalOrders:2,totalSpend:'Rp 245.000',lastOrder:'04 Jun 2026',tracking:''},
+  {id:'#TK-2290',buyer:'Dewi Maharani',city:'Bandung',products:[{name:'Alat Press Penjepit',qty:2,price:124000}],channel:'tokped',total:248000,kurir:'JNE REG',date:'04 Jun, 09:12',status:'baru',phone:'+62 856-9988-0011',totalOrders:4,totalSpend:'Rp 512.000',lastOrder:'04 Jun 2026',tracking:''},
+  {id:'#SP-8844',buyer:'Rizky Prabowo',city:'Jakarta Barat',products:[{name:'Amplas Bulat 4" Grid 400',qty:5,price:12500}],channel:'shopee',total:62500,kurir:'J&T Express',date:'04 Jun, 08:33',status:'baru',phone:'+62 821-7766-5544',totalOrders:9,totalSpend:'Rp 384.000',lastOrder:'04 Jun 2026',tracking:''},
+  {id:'#LZ-0118',buyer:'Hendra Agus',city:'Bekasi',products:[{name:'Silica Gel 200g',qty:10,price:42000}],channel:'lazada',total:420000,kurir:'Lazada Express',date:'03 Jun, 22:14',status:'baru',phone:'+62 815-3322-9900',totalOrders:3,totalSpend:'Rp 756.000',lastOrder:'03 Jun 2026',tracking:''},
+  {id:'#SP-8843',buyer:'Siti Munawaroh',city:'Tangerang',products:[{name:'HypoGlue 15ml',qty:2,price:25000}],channel:'shopee',total:50000,kurir:'J&T Express',date:'03 Jun, 19:05',status:'baru',phone:'+62 812-0011-2233',totalOrders:1,totalSpend:'Rp 50.000',lastOrder:'03 Jun 2026',tracking:''},
+  {id:'#TK-2288',buyer:'Nadia Fitriani',city:'Depok',products:[{name:'Silica Gel Jumbo 500g',qty:3,price:85000},{name:'Lem Epoxy 2 Komponen',qty:1,price:32000}],channel:'tokped',total:287000,kurir:'JNE YES',date:'03 Jun, 17:40',status:'baru',phone:'+62 877-4433-2211',totalOrders:5,totalSpend:'Rp 920.000',lastOrder:'03 Jun 2026',tracking:''},
+  {id:'#TT-5518',buyer:'Ahmad Fauzi',city:'Malang',products:[{name:'Starterkit Basic',qty:2,price:75000}],channel:'tiktok',total:150000,kurir:'SiCepat',date:'03 Jun, 15:22',status:'baru',phone:'+62 856-1122-3344',totalOrders:6,totalSpend:'Rp 580.000',lastOrder:'03 Jun 2026',tracking:''},
+  {id:'#SP-8840',buyer:'Budi Santoso',city:'Bogor',products:[{name:'HypoGlue 30ml',qty:1,price:45000}],channel:'shopee',total:45000,kurir:'AnterAja',date:'03 Jun, 12:11',status:'diproses',phone:'',totalOrders:2,totalSpend:'Rp 90.000',lastOrder:'03 Jun 2026',tracking:'JT-XXXXX'},
+  {id:'#TK-2281',buyer:'Rina Kusuma',city:'Solo',products:[{name:'Amplas Set Grit Mix',qty:1,price:78000}],channel:'tokped',total:78000,kurir:'JNE REG',date:'02 Jun, 20:30',status:'dikirim',phone:'',totalOrders:3,totalSpend:'Rp 210.000',lastOrder:'02 Jun 2026',tracking:'JN-1234567890'},
+  {id:'#LZ-0110',buyer:'Agung Prasetyo',city:'Semarang',products:[{name:'Silica Gel 100g',qty:5,price:28000}],channel:'lazada',total:140000,kurir:'Lazada Express',date:'01 Jun, 09:00',status:'selesai',phone:'',totalOrders:4,totalSpend:'Rp 380.000',lastOrder:'01 Jun 2026',tracking:'LE-9988776655'},
+  {id:'#SP-8820',buyer:'Maya Wulandari',city:'Yogyakarta',products:[{name:'HypoGlue 30ml',qty:2,price:45000},{name:'Silica Gel 50g',qty:3,price:15000}],channel:'shopee',total:135000,kurir:'J&T Express',date:'30 Mei, 11:20',status:'retur',phone:'',totalOrders:8,totalSpend:'Rp 720.000',lastOrder:'30 Mei 2026',tracking:'',returReason:'Produk rusak saat diterima – kemasan penyok dan isi bocor'},
+];
+
+const channelMeta = {
+  shopee:{cls:'plat-shopee',lbl:'S',name:'Shopee'},
+  tokped:{cls:'plat-tokped',lbl:'T',name:'Tokopedia'},
+  tiktok:{cls:'plat-tiktok',lbl:'TT',name:'TikTok Shop'},
+  lazada:{cls:'plat-lazada',lbl:'L',name:'Lazada'},
+  wa:{cls:'plat-wa',lbl:'W',name:'WhatsApp'},
+};
+const statusMeta = {
+  baru:{cls:'badge-red',lbl:'Baru'},
+  diproses:{cls:'badge-orange',lbl:'Diproses'},
+  dikirim:{cls:'badge-blue',lbl:'Dikirim'},
+  selesai:{cls:'badge-green',lbl:'Selesai'},
+  retur:{cls:'badge-gray',lbl:'Retur/Batal'},
+  pending:{cls:'badge-orange',lbl:'Pending'},
+};
+
+let currentTab = 'baru';
+let selectedIds = new Set();
+let openDetailId = null;
+
+function formatRp(n){return'Rp '+n.toLocaleString('id-ID')}
+function platIcon(ch,size=18){const m=channelMeta[ch]||{cls:'plat-shopee',lbl:'?'};return`<span class="plat-icon ${m.cls}" style="width:${size}px;height:${size}px;font-size:${Math.round(size*0.5)}px">${m.lbl}</span>`}
+
+function renderTable(){
+  const tbody = document.getElementById('order-tbody');
+  const filtered = orders.filter(o=>o.status===currentTab);
+  if(!filtered.length){
+    tbody.innerHTML=`<tr><td colspan="10" style="text-align:center;padding:40px;color:var(--gray-400);font-size:12.5px">Tidak ada pesanan di status ini</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = filtered.map(o=>{
+    const sm = statusMeta[o.status]||{cls:'badge-gray',lbl:o.status};
+    const chm = channelMeta[o.channel]||{};
+    const prodStr = o.products.map((p,i)=>`<div style="font-size:12px${i>0?';color:var(--gray-400)':''}">${p.name} × ${p.qty}${i===0&&o.products.length>1?'':''}</div>`).join('');
+    const isSelected = selectedIds.has(o.id);
+    const isOpen = openDetailId===o.id;
+    return `<tr class="${isSelected?'selected-row':''}" id="row-${o.id.replace('#','')}">
+      <td><input type="checkbox" ${isSelected?'checked':''} onchange="toggleRow('${o.id}',this)"></td>
+      <td>
+        <div class="order-no">${o.id}</div>
+        ${o.returReason?`<div style="font-size:10px;color:var(--red);margin-top:2px">⚠ Retur diajukan</div>`:''}
+      </td>
+      <td>
+        <div style="font-size:12px;font-weight:500;color:var(--gray-800)">${o.buyer}</div>
+        <div style="font-size:10px;color:var(--gray-400)">${o.city}</div>
+      </td>
+      <td style="max-width:160px">${prodStr}</td>
+      <td>${platIcon(o.channel)}</td>
+      <td style="font-weight:600;white-space:nowrap">${formatRp(o.total)}</td>
+      <td><span class="badge badge-gray" style="font-size:10px">${o.kurir}</span></td>
+      <td style="font-size:11px;color:var(--gray-500);white-space:nowrap">${o.date}</td>
+      <td><span class="badge ${sm.cls}">${sm.lbl}</span></td>
+      <td>
+        <div class="row-actions">
+          ${o.status==='baru'?`<button class="hbtn hbtn-primary" style="font-size:10.5px;padding:4px 8px" onclick="prosesOrder('${o.id}')">Proses</button>`:''}
+          ${o.status==='dikirim'?`<button class="hbtn hbtn-ghost" style="font-size:10.5px;padding:4px 8px" onclick="trackOrder('${o.id}')">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8z"/></svg>
+            Lacak</button>`:''}
+          ${o.status==='retur'?`<button class="hbtn hbtn-ghost" style="font-size:10.5px;padding:4px 8px;border-color:var(--red);color:var(--red)" onclick="openDetail('${o.id}')">Review</button>`:''}
+          <button class="hbtn hbtn-ghost" style="font-size:10.5px;padding:4px 8px;${isOpen?'background:var(--blue-50);border-color:var(--blue-400);color:var(--blue-600)':''}" onclick="openDetail('${o.id}')">Detail</button>
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+function switchTab(tab, el){
+  currentTab = tab;
+  selectedIds.clear();
+  openDetailId = null;
+  closePanel();
+  document.querySelectorAll('.page-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.osc').forEach(c=>c.classList.remove('active'));
+  renderTable();
+  updateBulkBar();
+}
+
+function switchStat(el,tab){
+  document.querySelectorAll('.osc').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  currentTab=tab;
+  selectedIds.clear();
+  closePanel();
+  renderTable();
+  updateBulkBar();
+}
+
+// ====== DETAIL PANEL ======
+function openDetail(id){
+  const o = orders.find(x=>x.id===id);
+  if(!o) return;
+  openDetailId = id;
+  const panel = document.getElementById('detail-panel');
+  panel.classList.add('open');
+
+  const chm = channelMeta[o.channel]||{};
+  const sm = statusMeta[o.status]||{};
+
+  // timeline steps
+  const steps = buildTimeline(o.status);
+
+  const inner = document.getElementById('dp-inner');
+  inner.innerHTML = `
+    <div class="dp-header">
+      <button class="dp-close" onclick="closePanel()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div>
+        <div class="dp-title">${o.id}</div>
+        <div style="font-size:11px;color:var(--gray-400);margin-top:1px">${o.date}</div>
+      </div>
+      <span class="badge ${sm.cls}" style="margin-left:auto">${sm.lbl}</span>
+    </div>
+
+    <!-- Pembeli -->
+    <div class="dp-sec">
+      <div class="dp-sec-lbl">Informasi Pembeli</div>
+      <div style="display:flex;align-items:center;gap:9px;margin-bottom:10px">
+        <div style="width:36px;height:36px;border-radius:50%;background:var(--blue-100);color:var(--blue-700);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0">${o.buyer.split(' ').map(w=>w[0]).slice(0,2).join('')}</div>
+        <div>
+          <div style="font-size:12.5px;font-weight:600;color:var(--gray-900)">${o.buyer}</div>
+          <div style="font-size:11px;color:var(--gray-400)">${o.city}${o.phone?` · ${o.phone}`:''}</div>
+        </div>
+      </div>
+      <div class="dp-row"><span class="dp-key">Channel</span><span class="dp-val" style="display:flex;align-items:center;gap:4px">${platIcon(o.channel,14)}<span>${chm.name||'—'}</span></span></div>
+      <div class="dp-row"><span class="dp-key">Total Order</span><span class="dp-val">${o.totalOrders} pesanan</span></div>
+      <div class="dp-row"><span class="dp-key">Total Belanja</span><span class="dp-val" style="color:var(--green);font-weight:700">${o.totalSpend}</span></div>
+      <div class="dp-row"><span class="dp-key">Order Terakhir</span><span class="dp-val">${o.lastOrder}</span></div>
+    </div>
+
+    <!-- Produk -->
+    <div class="dp-sec">
+      <div class="dp-sec-lbl">Produk Dipesan</div>
+      ${o.products.map(p=>`
+        <div class="dp-product">
+          <div class="dp-prod-img">${p.name.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase()}</div>
+          <div style="flex:1">
+            <div class="dp-prod-name">${p.name}</div>
+            <div class="dp-prod-qty">${p.qty} pcs × ${formatRp(p.price)}</div>
+          </div>
+          <div class="dp-prod-price">${formatRp(p.qty*p.price)}</div>
+        </div>
+      `).join('')}
+      <div style="display:flex;justify-content:space-between;align-items:center;padding-top:10px;margin-top:2px;border-top:1px dashed var(--gray-200)">
+        <span style="font-size:11.5px;font-weight:600;color:var(--gray-600)">Total Pesanan</span>
+        <span style="font-size:14px;font-weight:700;color:var(--gray-900)">${formatRp(o.total)}</span>
+      </div>
+    </div>
+
+    <!-- Pengiriman -->
+    <div class="dp-sec">
+      <div class="dp-sec-lbl">Pengiriman</div>
+      <div class="dp-row"><span class="dp-key">Kurir</span><span class="dp-val">${o.kurir}</span></div>
+      <div class="dp-row"><span class="dp-key">Layanan</span><span class="dp-val">${o.kurir==='JNE REG'?'Reguler':o.kurir==='JNE YES'?'Yes (1 hari)':o.kurir==='SiCepat'?'Reguler':o.kurir==='Lazada Express'?'Lazada Exp':'Reguler'}</span></div>
+      ${o.tracking?`<div class="dp-row"><span class="dp-key">No. Resi</span><span class="dp-val" style="color:var(--blue-600);font-family:monospace;font-size:11px">${o.tracking}</span></div>`:'<div style="font-size:11.5px;color:var(--gray-400);background:var(--gray-50);padding:8px;border-radius:6px;text-align:center">Resi belum tersedia</div>'}
+    </div>
+
+    ${o.returReason?`
+    <div class="dp-sec">
+      <div class="dp-sec-lbl">Informasi Retur</div>
+      <div class="retur-reason">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="flex-shrink:0;margin-top:1px"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <div>${o.returReason}</div>
+      </div>
+    </div>`:''}
+
+    <!-- Timeline -->
+    <div class="dp-sec">
+      <div class="dp-sec-lbl">Riwayat Status</div>
+      <div class="timeline">
+        ${steps}
+      </div>
+    </div>
+
+    <div style="height:80px"></div>
+  `;
+
+  // sticky actions
+  const actDiv = document.createElement('div');
+  actDiv.className = 'dp-actions';
+  if(o.status==='baru'){
+    actDiv.innerHTML=`
+      <button class="hbtn hbtn-primary" style="justify-content:center;font-size:12.5px" onclick="prosesOrder('${o.id}');closePanel()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+        Proses Pesanan Ini
+      </button>
+      <button class="hbtn hbtn-ghost" style="justify-content:center;font-size:12px" onclick="openRetur()">Ajukan Pembatalan</button>
+    `;
+  } else if(o.status==='diproses'){
+    actDiv.innerHTML=`
+      <button class="hbtn hbtn-primary" style="justify-content:center;font-size:12.5px" onclick="showToast('Label sedang dicetak...','success');closePanel()">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        Cetak Label Pengiriman
+      </button>
+    `;
+  } else if(o.status==='dikirim'){
+    actDiv.innerHTML=`
+      <button class="hbtn hbtn-ghost" style="justify-content:center;font-size:12px" onclick="trackOrder('${o.id}')">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8z"/></svg>
+        Lacak Pengiriman
+      </button>
+    `;
+  } else if(o.status==='retur'){
+    actDiv.innerHTML=`
+      <button class="hbtn hbtn-ghost" style="justify-content:center;font-size:12px;border-color:var(--red);color:var(--red)" onclick="showToast('Retur disetujui, refund sedang diproses','success');closePanel()">Setujui Retur</button>
+      <button class="hbtn hbtn-ghost" style="justify-content:center;font-size:12px" onclick="showToast('Retur ditolak','');closePanel()">Tolak Retur</button>
+    `;
+  } else {
+    actDiv.innerHTML = `<div style="font-size:11.5px;color:var(--gray-500);text-align:center;padding:4px 0">Pesanan telah selesai</div>`;
+  }
+  inner.appendChild(actDiv);
+  renderTable();
+}
+
+function buildTimeline(status){
+  const allSteps = [
+    {key:'baru',name:'Pesanan Masuk',time:'04 Jun 2026, 10:28'},
+    {key:'diproses',name:'Sedang Diproses',time:'04 Jun 2026, 10:45'},
+    {key:'dikirim',name:'Diserahkan ke Kurir',time:'04 Jun 2026, 14:00'},
+    {key:'selesai',name:'Pesanan Selesai',time:'05 Jun 2026, 15:30'},
+  ];
+  if(status==='retur'){
+    return `
+      <div class="tl-item"><div class="tl-dot done"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div><div class="tl-body"><div class="tl-name">Pesanan Masuk</div><div class="tl-time">30 Mei 2026, 11:20</div></div></div>
+      <div class="tl-item"><div class="tl-dot done"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div><div class="tl-body"><div class="tl-name">Dikirim ke Pembeli</div><div class="tl-time">31 Mei 2026, 09:00</div></div></div>
+      <div class="tl-item"><div class="tl-dot current" style="border-color:var(--red);background:var(--red-bg)"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="3" stroke-linecap="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.5"/></svg></div><div class="tl-body"><div class="tl-name" style="color:var(--red)">Retur Diajukan</div><div class="tl-time">01 Jun 2026, 14:22</div><div class="tl-note">Produk rusak saat diterima</div></div></div>
+    `;
+  }
+  const idx = ['baru','diproses','dikirim','selesai'].indexOf(status);
+  return allSteps.map((s,i)=>{
+    const done = i<idx;
+    const current = i===idx;
+    const dot = done
+      ? `<div class="tl-dot done"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>`
+      : current
+        ? `<div class="tl-dot current"></div>`
+        : `<div class="tl-dot" style="opacity:.4"></div>`;
+    return `<div class="tl-item">${dot}<div class="tl-body"><div class="tl-name" style="${done||current?'':'color:var(--gray-400)'}">${s.name}</div>${done||current?`<div class="tl-time">${s.time}</div>`:''}</div></div>`;
+  }).join('');
+}
+
+function closePanel(){
+  openDetailId=null;
+  document.getElementById('detail-panel').classList.remove('open');
+  renderTable();
+}
+
+// ====== SELECTION ======
+function toggleRow(id, cb){
+  if(cb.checked) selectedIds.add(id); else selectedIds.delete(id);
+  document.getElementById(`row-${id.replace('#','')}`).classList.toggle('selected-row',cb.checked);
+  updateBulkBar();
+}
+function toggleAll(masterCb){
+  const filtered = orders.filter(o=>o.status===currentTab);
+  filtered.forEach(o=>{
+    if(masterCb.checked) selectedIds.add(o.id); else selectedIds.delete(o.id);
+  });
+  renderTable();
+  document.getElementById('check-all').checked = masterCb.checked;
+  updateBulkBar();
+}
+function updateBulkBar(){
+  const bar = document.getElementById('bulk-bar');
+  const n = selectedIds.size;
+  if(n>0){
+    bar.style.display='flex';
+    document.getElementById('bulk-count').textContent = `${n} pesanan dipilih`;
+  } else {
+    bar.style.display='none';
+  }
+}
+
+// ====== ACTIONS ======
+function prosesOrder(id){
+  const o = orders.find(x=>x.id===id);
+  if(!o) return;
+  o.status='diproses';
+  selectedIds.delete(id);
+  if(currentTab==='baru') renderTable();
+  showToast(`Pesanan ${id} berhasil diproses`,'success');
+  updateBulkBar();
+}
+function prosesAll(){
+  const filtered = orders.filter(o=>o.status===currentTab&&currentTab==='baru');
+  filtered.forEach(o=>o.status='diproses');
+  showToast(`${filtered.length} pesanan berhasil diproses`,'success');
+  renderTable();
+}
+function trackOrder(id){
+  showToast(`Membuka tracking untuk ${id}...`,'');
+}
+function bulkProses(){
+  let n=0;
+  selectedIds.forEach(id=>{
+    const o=orders.find(x=>x.id===id);
+    if(o&&o.status==='baru'){o.status='diproses';n++;}
+  });
+  selectedIds.clear();
+  showToast(`${n} pesanan berhasil diproses`,'success');
+  renderTable();
+  updateBulkBar();
+}
+function bulkPrint(){showToast(`Label ${selectedIds.size} pesanan dicetak`,'success');}
+function bulkBatal(){
+  if(!confirm(`Batalkan ${selectedIds.size} pesanan ini?`)) return;
+  selectedIds.forEach(id=>{const o=orders.find(x=>x.id===id);if(o)o.status='retur';});
+  selectedIds.clear();
+  renderTable();
+  updateBulkBar();
+  showToast('Pesanan dibatalkan','');
+}
+function filterTable(){renderTable();}
+
+// ====== RETUR MODAL ======
+function openRetur(){document.getElementById('retur-modal').classList.add('open');}
+function closeRetur(){document.getElementById('retur-modal').classList.remove('open');}
+function submitRetur(){
+  closeRetur();
+  showToast('Pengajuan retur berhasil dikirim','success');
+}
+
+// ====== TOAST ======
+function showToast(msg, type){
+  const wrap=document.getElementById('toast-wrap');
+  const t=document.createElement('div');
+  t.className=`toast${type==='success'?' toast-success':type==='error'?' toast-error':''}`;
+  t.innerHTML=`${type==='success'?'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>':''}<span>${msg}</span>`;
+  wrap.appendChild(t);
+  setTimeout(()=>{t.style.opacity='0';t.style.transform='translateY(6px)';t.style.transition='all .3s';setTimeout(()=>t.remove(),300)},2800);
+}
+
+// ====== INIT ======
+renderTable();
+</script>
+</body>
+</html>

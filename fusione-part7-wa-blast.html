@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FusiOne — WA Blast</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue-900:#0C2D6B;--blue-700:#1550C0;--blue-600:#1A63D8;--blue-500:#2176F5;
+  --blue-400:#4D94FF;--blue-100:#E8F0FE;--blue-50:#F0F4FF;
+  --white:#FFFFFF;--gray-50:#F7F8FA;--gray-100:#EEF0F4;--gray-200:#DDE1E9;
+  --gray-300:#C4CAD6;--gray-400:#9AA3B5;--gray-500:#6B7589;--gray-600:#4A5366;
+  --gray-700:#323B4E;--gray-800:#1e293b;--gray-900:#111827;
+  --green:#16A34A;--green-bg:#DCFCE7;
+  --red:#DC2626;--red-bg:#FEE2E2;
+  --orange:#D97706;--orange-bg:#FEF3C7;
+  --purple:#7C3AED;--purple-bg:#EDE9FE;
+  --wa:#25D366;--wa-dark:#128C7E;--wa-bg:#DCF8C6;--wa-light:#E7FFDB;
+  --sidebar-w:228px;--header-h:56px;
+  --font:'Plus Jakarta Sans',sans-serif;
+  --radius:10px;--radius-sm:6px;
+  --shadow-sm:0 1px 3px rgba(0,0,0,.07),0 1px 2px rgba(0,0,0,.05);
+  --shadow:0 4px 12px rgba(0,0,0,.08);
+  --shadow-lg:0 12px 32px rgba(0,0,0,.14);
+}
+html,body{height:100%;font-family:var(--font);background:var(--gray-50);color:var(--gray-900);font-size:13px}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-thumb{background:var(--gray-300);border-radius:10px}
+.app{display:flex;height:100vh;overflow:hidden}
+
+/* SIDEBAR */
+.sidebar{width:var(--sidebar-w);background:var(--blue-900);display:flex;flex-direction:column;flex-shrink:0;overflow-y:auto;overflow-x:hidden}
+.sidebar-brand{display:flex;align-items:center;gap:10px;padding:0 18px;height:var(--header-h);border-bottom:1px solid rgba(255,255,255,.08);flex-shrink:0}
+.brand-icon{width:30px;height:30px;background:var(--blue-500);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#fff;letter-spacing:-1px}
+.brand-name{font-size:15px;font-weight:800;color:#fff;letter-spacing:-.3px}
+.brand-sub{font-size:9px;color:rgba(255,255,255,.4);letter-spacing:.08em;text-transform:uppercase;margin-top:1px}
+.sidebar-store{margin:12px 12px 8px;background:rgba(255,255,255,.07);border-radius:var(--radius-sm);padding:9px 10px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.store-avatar{width:26px;height:26px;border-radius:6px;background:var(--blue-500);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0}
+.nav-label{font-size:9.5px;font-weight:600;color:rgba(255,255,255,.3);letter-spacing:.1em;text-transform:uppercase;padding:14px 18px 6px}
+.nav-item{display:flex;align-items:center;gap:9px;padding:8px 18px 8px 16px;cursor:pointer;border-left:3px solid transparent;transition:all .15s}
+.nav-item:hover{background:rgba(255,255,255,.06)}
+.nav-item.active{background:rgba(33,118,245,.25);border-left-color:var(--blue-400)}
+.nav-icon{width:18px;height:18px;display:flex;align-items:center;justify-content:center;flex-shrink:0;opacity:.65;color:#fff}
+.nav-item.active .nav-icon{opacity:1}
+.nav-text{font-size:12.5px;font-weight:500;color:rgba(255,255,255,.75);flex:1}
+.nav-item.active .nav-text{color:#fff;font-weight:600}
+.nav-badge{background:var(--red);color:#fff;font-size:9px;font-weight:700;padding:2px 5px;border-radius:10px;min-width:18px;text-align:center}
+.nav-badge-wa{background:var(--wa);color:#fff;font-size:9px;font-weight:700;padding:2px 5px;border-radius:10px;min-width:18px;text-align:center}
+
+/* HEADER */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.header{height:var(--header-h);background:var(--white);border-bottom:1px solid var(--gray-200);display:flex;align-items:center;gap:12px;padding:0 20px;flex-shrink:0;z-index:50;box-shadow:var(--shadow-sm)}
+.header-title{font-size:15px;font-weight:700;color:var(--gray-900);flex:1}
+.hbtn{display:flex;align-items:center;gap:5px;padding:6px 12px;border-radius:var(--radius-sm);font-size:12px;font-weight:600;cursor:pointer;border:none;transition:all .15s;font-family:var(--font)}
+.hbtn-ghost{background:transparent;color:var(--gray-600);border:1px solid var(--gray-200)}
+.hbtn-ghost:hover{background:var(--gray-50)}
+.hbtn-primary{background:var(--blue-600);color:#fff}
+.hbtn-primary:hover{background:var(--blue-700)}
+.hbtn-wa{background:var(--wa);color:#fff}
+.hbtn-wa:hover{background:var(--wa-dark)}
+.hbtn-danger{background:var(--red);color:#fff}
+.icon-btn{width:32px;height:32px;border-radius:var(--radius-sm);background:transparent;border:1px solid var(--gray-200);display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;color:var(--gray-500)}
+.notif-dot{position:absolute;top:5px;right:5px;width:6px;height:6px;background:var(--red);border-radius:50%;border:1.5px solid #fff}
+.user-avatar{width:30px;height:30px;border-radius:50%;background:var(--blue-600);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;cursor:pointer;margin-left:4px}
+.divider-v{width:1px;height:20px;background:var(--gray-200)}
+.content{flex:1;overflow:hidden;display:flex;flex-direction:column}
+
+/* SHARED */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:20px;font-size:10.5px;font-weight:600}
+.badge-blue{background:var(--blue-100);color:var(--blue-700)}
+.badge-green{background:var(--green-bg);color:var(--green)}
+.badge-red{background:var(--red-bg);color:var(--red)}
+.badge-orange{background:var(--orange-bg);color:var(--orange)}
+.badge-gray{background:var(--gray-100);color:var(--gray-600)}
+.badge-purple{background:var(--purple-bg);color:var(--purple)}
+.badge-wa{background:var(--wa-bg);color:var(--wa-dark)}
+table{width:100%;border-collapse:collapse}
+thead th{padding:10px 12px;background:var(--gray-50);font-size:11px;font-weight:600;color:var(--gray-500);text-align:left;white-space:nowrap;border-bottom:1px solid var(--gray-200);position:sticky;top:0;z-index:2}
+tbody td{padding:10px 12px;border-bottom:1px solid var(--gray-100);vertical-align:middle;font-size:12px;color:var(--gray-700)}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:var(--gray-50)}
+.sel{padding:7px 10px;border:1px solid var(--gray-200);border-radius:var(--radius-sm);font-size:12px;font-family:var(--font);color:var(--gray-700);background:var(--white);outline:none;cursor:pointer}
+input[type=checkbox]{width:14px;height:14px;cursor:pointer;accent-color:var(--wa)}
+
+/* PAGE TABS */
+.page-tabs{display:flex;border-bottom:1px solid var(--gray-200);background:var(--white);padding:0 16px;flex-shrink:0}
+.page-tab{padding:12px 16px;font-size:12.5px;font-weight:500;color:var(--gray-500);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .15s;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.page-tab:hover{color:var(--gray-700)}
+.page-tab.active{color:var(--wa-dark);font-weight:600;border-bottom-color:var(--wa)}
+
+/* LAYOUT */
+.wa-wrapper{flex:1;display:flex;overflow:hidden}
+.wa-main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.wa-layout{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:12px}
+.tab-content{display:none;flex:1;overflow:hidden;flex-direction:column;gap:11px}
+.tab-content.active{display:flex}
+
+/* STAT CARDS */
+.stat-row{display:grid;gap:10px}
+.stat-4{grid-template-columns:repeat(4,1fr)}
+.stat-3{grid-template-columns:repeat(3,1fr)}
+.stat-card{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow-sm);position:relative;overflow:hidden}
+.stat-accent{position:absolute;top:0;left:0;right:0;height:3px;border-radius:var(--radius) var(--radius) 0 0}
+.stat-lbl{font-size:11px;color:var(--gray-500);margin-bottom:4px}
+.stat-val{font-size:22px;font-weight:800;color:var(--gray-900);letter-spacing:-.5px}
+.stat-sub{font-size:11px;margin-top:3px;color:var(--gray-400)}
+.stat-up{color:var(--green)}
+.stat-down{color:var(--red)}
+
+/* TOOLBAR */
+.toolbar{display:flex;align-items:center;gap:8px;flex-shrink:0;flex-wrap:wrap}
+.search-bar{display:flex;align-items:center;gap:6px;padding:7px 11px;border:1px solid var(--gray-200);border-radius:var(--radius-sm);background:var(--white);max-width:260px}
+.search-bar input{border:none;outline:none;font-size:12px;font-family:var(--font);color:var(--gray-700);background:transparent;width:100%}
+
+/* TABLE CARD */
+.table-card{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius);box-shadow:var(--shadow-sm);overflow:hidden;display:flex;flex-direction:column}
+.table-card-header{padding:12px 14px;border-bottom:1px solid var(--gray-100);display:flex;align-items:center;gap:8px;flex-shrink:0}
+.table-card-title{font-size:13px;font-weight:700;color:var(--gray-800);flex:1}
+.table-card-body{overflow:auto;flex:1}
+
+/* TWO-COL */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+/* WA PHONE PREVIEW */
+.wa-preview-wrap{flex-shrink:0;display:flex;flex-direction:column;align-items:center}
+.wa-phone{width:240px;background:#e5ddd5;border-radius:36px;overflow:hidden;border:2px solid var(--gray-200);box-shadow:var(--shadow-lg);position:relative}
+.wa-phone-bar{background:var(--wa-dark);padding:10px 14px;display:flex;align-items:center;gap:8px}
+.wa-phone-avatar{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:13px}
+.wa-phone-name{font-size:12px;font-weight:600;color:#fff}
+.wa-phone-status{font-size:10px;color:rgba(255,255,255,.7)}
+.wa-phone-body{padding:12px 10px;min-height:260px;display:flex;flex-direction:column;gap:8px;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23128C7E' fill-opacity='0.05'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.wa-bubble{background:#fff;border-radius:8px 8px 8px 2px;padding:8px 10px;font-size:11.5px;line-height:1.5;color:var(--gray-800);max-width:185px;box-shadow:0 1px 2px rgba(0,0,0,.1);position:relative}
+.wa-bubble-time{font-size:9.5px;color:var(--gray-400);text-align:right;margin-top:3px}
+.wa-bubble b{color:var(--gray-900)}
+.wa-bubble em{color:var(--wa-dark);font-style:normal}
+
+/* TEMPLATE CARD */
+.tpl-card{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow-sm);cursor:pointer;transition:all .15s;position:relative}
+.tpl-card:hover{border-color:var(--wa);box-shadow:var(--shadow);transform:translateY(-1px)}
+.tpl-card.selected{border-color:var(--wa);background:#f0fff8}
+.tpl-card-check{position:absolute;top:10px;right:10px;width:20px;height:20px;border-radius:50%;background:var(--wa);display:none;align-items:center;justify-content:center;color:#fff;font-size:11px}
+.tpl-card.selected .tpl-card-check{display:flex}
+.tpl-title{font-size:12.5px;font-weight:700;color:var(--gray-800);margin-bottom:4px}
+.tpl-cat{font-size:10.5px;color:var(--gray-400);margin-bottom:8px;display:flex;align-items:center;gap:5px}
+.tpl-preview{font-size:11.5px;color:var(--gray-600);line-height:1.5;background:var(--gray-50);padding:8px 10px;border-radius:6px;border-left:3px solid var(--wa)}
+.tpl-var{display:inline;background:var(--wa-bg);color:var(--wa-dark);padding:1px 5px;border-radius:3px;font-size:10.5px;font-weight:600}
+.tpl-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* KONTAK */
+.kontak-tag{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:600;cursor:pointer;border:1.5px solid var(--gray-200);color:var(--gray-500);background:var(--white);transition:all .15s}
+.kontak-tag.active{border-color:var(--wa);background:var(--wa-bg);color:var(--wa-dark)}
+
+/* BLAST CARD */
+.blast-card{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius);padding:15px;box-shadow:var(--shadow-sm);transition:all .15s}
+.blast-card:hover{border-color:var(--gray-300);box-shadow:var(--shadow)}
+.blast-card-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
+.blast-icon{width:38px;height:38px;border-radius:9px;background:var(--wa-bg);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.blast-title{font-size:13px;font-weight:700;color:var(--gray-900)}
+.blast-sub{font-size:11px;color:var(--gray-400);margin-top:2px}
+.blast-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.blast-stat{background:var(--gray-50);border-radius:6px;padding:8px;text-align:center}
+.blast-stat-lbl{font-size:9.5px;color:var(--gray-400);margin-bottom:2px}
+.blast-stat-val{font-size:15px;font-weight:700;color:var(--gray-900)}
+.blast-prog-bar{height:5px;border-radius:3px;background:var(--gray-100);overflow:hidden;margin-bottom:4px}
+.blast-prog-fill{height:100%;border-radius:3px}
+.blast-foot{display:flex;gap:6px;border-top:1px solid var(--gray-100);padding-top:10px;margin-top:2px}
+.blast-foot .hbtn{flex:1;justify-content:center;font-size:11px}
+
+/* BLAST GRID */
+.blast-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+
+/* VARIABEL TAG */
+.var-tag{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:20px;font-size:11.5px;font-weight:600;cursor:pointer;background:var(--wa-bg);color:var(--wa-dark);border:1.5px solid rgba(37,211,102,.3);transition:all .12s;user-select:none}
+.var-tag:hover{background:rgba(37,211,102,.2);transform:translateY(-1px)}
+.var-row{display:flex;flex-wrap:wrap;gap:6px}
+
+/* PESAN EDITOR */
+.msg-editor{width:100%;min-height:130px;padding:10px 12px;border:1.5px solid var(--gray-200);border-radius:var(--radius-sm);font-size:12.5px;font-family:var(--font);color:var(--gray-800);outline:none;resize:vertical;transition:border-color .15s;line-height:1.55}
+.msg-editor:focus{border-color:var(--wa)}
+.char-count{font-size:10.5px;color:var(--gray-400);text-align:right;margin-top:3px}
+
+/* STEP INDICATOR */
+.steps{display:flex;gap:0;margin-bottom:4px;flex-shrink:0}
+.step{flex:1;display:flex;align-items:center;gap:0;position:relative}
+.step-circle{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;z-index:1}
+.step-circle.done{background:var(--wa);color:#fff}
+.step-circle.active{background:var(--wa);color:#fff;box-shadow:0 0 0 4px rgba(37,211,102,.2)}
+.step-circle.pending{background:var(--gray-100);color:var(--gray-400)}
+.step-label{font-size:10.5px;font-weight:600;margin-left:6px;color:var(--gray-500)}
+.step.active .step-label{color:var(--wa-dark)}
+.step.done .step-label{color:var(--gray-600)}
+.step-line{flex:1;height:2px;background:var(--gray-200);margin:0 4px}
+.step-line.done{background:var(--wa)}
+
+/* SCHEDULE ROW */
+.schedule-row{display:flex;align-items:center;gap:8px;padding:9px 14px;border-bottom:1px solid var(--gray-100)}
+.schedule-row:last-child{border-bottom:none}
+.schedule-row:hover{background:var(--gray-50)}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:1000;display:none;align-items:center;justify-content:center}
+.modal-overlay.open{display:flex}
+.modal{background:var(--white);border-radius:12px;box-shadow:var(--shadow-lg);width:520px;max-width:94vw;max-height:90vh;display:flex;flex-direction:column;animation:modalUp .2s ease}
+@keyframes modalUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.modal-header{padding:16px 20px;border-bottom:1px solid var(--gray-200);display:flex;align-items:center;gap:10px;flex-shrink:0}
+.modal-title{font-size:14px;font-weight:700;color:var(--gray-900);flex:1}
+.modal-close-btn{width:26px;height:26px;border-radius:5px;background:var(--gray-100);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--gray-500)}
+.modal-body{padding:18px 20px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:12px}
+.modal-footer{padding:14px 20px;border-top:1px solid var(--gray-200);display:flex;gap:8px;justify-content:flex-end;flex-shrink:0}
+.form-row{display:flex;flex-direction:column;gap:5px}
+.form-lbl{font-size:11.5px;font-weight:600;color:var(--gray-700)}
+.form-input{padding:8px 11px;border:1px solid var(--gray-200);border-radius:var(--radius-sm);font-size:12.5px;font-family:var(--font);color:var(--gray-800);outline:none;transition:border-color .15s;width:100%}
+.form-input:focus{border-color:var(--wa)}
+.form-2col{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form-sec{font-size:10px;font-weight:700;color:var(--gray-400);letter-spacing:.09em;text-transform:uppercase;padding-bottom:7px;border-bottom:1px solid var(--gray-100);margin-top:4px}
+
+/* ALERT */
+.alert-info{background:var(--wa-bg);border:1px solid rgba(37,211,102,.3);border-radius:var(--radius-sm);padding:9px 13px;display:flex;align-items:flex-start;gap:9px;font-size:12px;color:var(--wa-dark);flex-shrink:0}
+.alert-warn{background:var(--orange-bg);border:1px solid #fcd34d;border-radius:var(--radius-sm);padding:9px 13px;display:flex;align-items:flex-start;gap:9px;font-size:12px;color:var(--orange);flex-shrink:0}
+
+/* TOAST */
+.toast-wrap{position:fixed;bottom:20px;right:20px;z-index:2000;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.toast{background:var(--gray-900);color:#fff;padding:10px 16px;border-radius:8px;font-size:12.5px;font-weight:500;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:8px;pointer-events:auto;animation:toastIn .25s ease}
+@keyframes toastIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.toast.ts-success{background:var(--wa-dark)}
+.toast.ts-info{background:var(--blue-700)}
+.toast.ts-warn{background:var(--orange)}
+
+/* AUTOPILOT CARD */
+.auto-card{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow-sm);display:flex;align-items:center;gap:14px}
+.auto-icon{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.auto-body{flex:1}
+.auto-title{font-size:13px;font-weight:700;color:var(--gray-800);margin-bottom:2px}
+.auto-sub{font-size:11.5px;color:var(--gray-500);line-height:1.4}
+.toggle-wrap{display:flex;align-items:center;gap:8px}
+.toggle{width:38px;height:21px;border-radius:20px;background:var(--gray-200);cursor:pointer;position:relative;transition:background .2s;flex-shrink:0}
+.toggle.on{background:var(--wa)}
+.toggle-knob{position:absolute;top:3px;left:3px;width:15px;height:15px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.toggle.on .toggle-knob{left:20px}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon">F1</div>
+    <div><div class="brand-name">FusiOne</div><div class="brand-sub">Omnichannel ERP</div></div>
+  </div>
+  <div class="sidebar-store">
+    <div class="store-avatar">H</div>
+    <div><div style="font-size:11px;font-weight:600;color:#fff">Hypospot Official</div><div style="font-size:10px;color:rgba(255,255,255,.45)">Owner · 4 channel aktif</div></div>
+    <div style="color:rgba(255,255,255,.4);font-size:10px;margin-left:auto">⌄</div>
+  </div>
+  <div class="nav-label">Utama</div>
+  <div class="nav-item"><div class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div><div class="nav-text">Dashboard</div></div>
+  <div class="nav-label">Omnichannel</div>
+  <div class="nav-item"><div class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><div class="nav-text">Chat Terpadu</div><div class="nav-badge">12</div></div>
+  <div class="nav-item"><div class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg></div><div class="nav-text">Kelola Pesanan</div><div class="nav-badge">39</div></div>
+  <div class="nav-item"><div class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div><div class="nav-text">Produk &amp; Promo</div></div>
+  <div class="nav-label">Keuangan</div>
+  <div class="nav-item"><div class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div class="nav-text">Finance</div></div>
+  <div class="nav-label">Gudang</div>
+  <div class="nav-item"><div class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></div><div class="nav-text">Inventory</div></div>
+  <div class="nav-label">Marketing</div>
+  <div class="nav-item active"><div class="nav-icon" style="opacity:1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div><div class="nav-text">WA Blast</div><div class="nav-badge-wa">3</div></div>
+  <div style="flex:1"></div>
+  <div style="padding:12px;border-top:1px solid rgba(255,255,255,.08)">
+    <div class="nav-item" style="border-radius:var(--radius-sm)">
+      <div class="nav-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
+      <div><div class="nav-text" style="line-height:1.2">David Septian</div><div style="font-size:10px;color:rgba(255,255,255,.35)">Owner</div></div>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+  <header class="header">
+    <div class="header-title">
+      <span style="color:var(--wa)">●</span> WA Blast
+      <span style="font-size:11px;color:var(--gray-400);font-weight:400;margin-left:6px">Kirim pesan massal WhatsApp ke pelanggan</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px">
+      <div style="display:flex;align-items:center;gap:6px;padding:5px 11px;background:var(--wa-bg);border:1px solid rgba(37,211,102,.3);border-radius:20px">
+        <div style="width:7px;height:7px;border-radius:50%;background:var(--wa)"></div>
+        <span style="font-size:11.5px;font-weight:600;color:var(--wa-dark)">WA Terhubung · +62 821-xxxx-xxxx</span>
+      </div>
+      <button class="hbtn hbtn-wa" style="font-size:12px" onclick="openBuatBlast()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        Buat Blast Baru
+      </button>
+      <div class="icon-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><div class="notif-dot"></div></div>
+      <div class="divider-v"></div>
+      <div class="user-avatar">DS</div>
+    </div>
+  </header>
+
+  <div class="content">
+    <div class="page-tabs">
+      <div class="page-tab active" onclick="switchTab('blast',this)">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        Riwayat Blast <span class="badge badge-wa">3 aktif</span>
+      </div>
+      <div class="page-tab" onclick="switchTab('buat',this)">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Buat Blast
+      </div>
+      <div class="page-tab" onclick="switchTab('template',this)">📝 Template Pesan</div>
+      <div class="page-tab" onclick="switchTab('kontak',this)">
+        👥 Daftar Kontak <span class="badge badge-gray" style="font-size:10px">1.284</span>
+      </div>
+      <div class="page-tab" onclick="switchTab('autopilot',this)">
+        🤖 Autopilot
+      </div>
+      <div class="page-tab" onclick="switchTab('analitik',this)">📊 Analitik</div>
+    </div>
+
+    <div class="wa-wrapper">
+      <div class="wa-main">
+
+        <!-- ===== TAB: RIWAYAT BLAST ===== -->
+        <div class="wa-layout tab-content active" id="tab-blast">
+          <div class="stat-row stat-4" style="flex-shrink:0">
+            <div class="stat-card"><div class="stat-accent" style="background:var(--wa)"></div><div class="stat-lbl">Total Terkirim (bulan ini)</div><div class="stat-val">8.492</div><div class="stat-sub stat-up">↑ 23% vs bulan lalu</div></div>
+            <div class="stat-card"><div class="stat-accent" style="background:var(--blue-500)"></div><div class="stat-lbl">Rata-rata Open Rate</div><div class="stat-val">78%</div><div class="stat-sub stat-up">↑ 5% vs bulan lalu</div></div>
+            <div class="stat-card"><div class="stat-accent" style="background:var(--green)"></div><div class="stat-lbl">Konversi ke Order</div><div class="stat-val">12,4%</div><div class="stat-sub stat-up">↑ 2.1 ppt</div></div>
+            <div class="stat-card"><div class="stat-accent" style="background:var(--orange)"></div><div class="stat-lbl">Unsubscribe</div><div class="stat-val" style="font-size:18px">0,8%</div><div class="stat-sub" style="color:var(--green)">Di bawah batas aman</div></div>
+          </div>
+
+          <div class="toolbar" style="flex-shrink:0">
+            <div class="search-bar"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="flex-shrink:0;color:var(--gray-400)"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><input type="text" placeholder="Cari nama blast..."></div>
+            <select class="sel"><option>Semua Status</option><option>Sedang Dikirim</option><option>Selesai</option><option>Terjadwal</option><option>Draft</option></select>
+            <select class="sel"><option>Semua Template</option><option>Promo &amp; Diskon</option><option>Follow-up Order</option><option>Re-engagement</option></select>
+            <div style="margin-left:auto">
+              <button class="hbtn hbtn-wa" onclick="openBuatBlast()">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                + Buat Blast Baru
+              </button>
+            </div>
+          </div>
+
+          <div class="blast-grid" id="blast-grid"></div>
+        </div>
+
+        <!-- ===== TAB: BUAT BLAST ===== -->
+        <div class="wa-layout tab-content" id="tab-buat" style="overflow:auto">
+          <!-- STEPS -->
+          <div class="steps" style="flex-shrink:0">
+            <div class="step active" id="step-1">
+              <div class="step-circle active">1</div>
+              <div class="step-label">Pilih Kontak</div>
+              <div class="step-line" id="line-1"></div>
+            </div>
+            <div class="step" id="step-2">
+              <div class="step-circle pending">2</div>
+              <div class="step-label">Tulis Pesan</div>
+              <div class="step-line" id="line-2"></div>
+            </div>
+            <div class="step" id="step-3">
+              <div class="step-circle pending">3</div>
+              <div class="step-label">Jadwalkan</div>
+              <div class="step-line" id="line-3"></div>
+            </div>
+            <div class="step" id="step-4">
+              <div class="step-circle pending">4</div>
+              <div class="step-label">Kirim</div>
+            </div>
+          </div>
+
+          <div class="two-col" style="flex:1">
+            <!-- LEFT: form -->
+            <div style="display:flex;flex-direction:column;gap:11px">
+
+              <!-- Step 1: Kontak -->
+              <div class="table-card">
+                <div class="table-card-header">
+                  <div class="step-circle done" style="width:22px;height:22px;font-size:10px;flex-shrink:0">1</div>
+                  <div class="table-card-title">Pilih Segmen Kontak</div>
+                  <span class="badge badge-wa" id="kontak-count">0 kontak</span>
+                </div>
+                <div style="padding:12px 14px;display:flex;flex-direction:column;gap:10px">
+                  <div class="alert-info">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="flex-shrink:0"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                    Pilih satu atau lebih segmen. Kontak duplikat akan otomatis dihapus.
+                  </div>
+                  <div id="segmen-pills" style="display:flex;flex-wrap:wrap;gap:7px"></div>
+                  <div style="font-size:11.5px;font-weight:600;color:var(--gray-600);margin-top:4px">Filter Tambahan</div>
+                  <div class="form-2col">
+                    <div class="form-row"><label class="form-lbl">Channel Pembelian</label>
+                      <select class="form-input sel"><option>Semua Channel</option><option>Shopee</option><option>Tokopedia</option><option>TikTok</option></select>
+                    </div>
+                    <div class="form-row"><label class="form-lbl">Terakhir Order</label>
+                      <select class="form-input sel"><option>Kapan saja</option><option>7 hari terakhir</option><option>30 hari terakhir</option><option>3 bulan lalu</option></select>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Step 2: Pesan -->
+              <div class="table-card">
+                <div class="table-card-header">
+                  <div class="step-circle active" style="width:22px;height:22px;font-size:10px;flex-shrink:0">2</div>
+                  <div class="table-card-title">Tulis Pesan</div>
+                  <button class="hbtn hbtn-ghost" style="font-size:11px;padding:4px 9px" onclick="openTemplatePickerModal()">Pakai Template</button>
+                </div>
+                <div style="padding:12px 14px;display:flex;flex-direction:column;gap:9px">
+                  <div class="form-row"><label class="form-lbl">Nama Blast</label><input class="form-input" id="blast-name-input" placeholder="Cth: Promo Flash Sale Juni"></div>
+                  <div>
+                    <div class="form-lbl" style="margin-bottom:6px">Variabel Cepat</div>
+                    <div class="var-row" id="var-row"></div>
+                  </div>
+                  <div class="form-row">
+                    <label class="form-lbl">Isi Pesan</label>
+                    <textarea class="msg-editor" id="msg-editor" oninput="updatePreview()" placeholder="Halo {{nama}}, ada penawaran spesial untuk kamu! 🎉"></textarea>
+                    <div class="char-count"><span id="char-count">0</span> / 1000 karakter</div>
+                  </div>
+                  <div class="form-row">
+                    <label class="form-lbl">Lampiran (opsional)</label>
+                    <div style="border:2px dashed var(--gray-200);border-radius:var(--radius-sm);height:60px;display:flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;color:var(--gray-400);font-size:12px;background:var(--gray-50)" onclick="showToast('Pilih file gambar/PDF','info')">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                      Upload gambar / PDF promo
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Step 3: Jadwal -->
+              <div class="table-card">
+                <div class="table-card-header">
+                  <div class="step-circle pending" style="width:22px;height:22px;font-size:10px;flex-shrink:0">3</div>
+                  <div class="table-card-title">Jadwal Pengiriman</div>
+                </div>
+                <div style="padding:12px 14px;display:flex;flex-direction:column;gap:9px">
+                  <div style="display:flex;gap:8px">
+                    <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;cursor:pointer"><input type="radio" name="jadwal" value="now" checked onchange="toggleJadwal(this)" style="accent-color:var(--wa)"> Kirim Sekarang</label>
+                    <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;cursor:pointer"><input type="radio" name="jadwal" value="later" onchange="toggleJadwal(this)" style="accent-color:var(--wa)"> Jadwalkan</label>
+                  </div>
+                  <div id="jadwal-picker" style="display:none" class="form-2col">
+                    <div class="form-row"><label class="form-lbl">Tanggal</label><input class="form-input" type="date" value="2026-06-06"></div>
+                    <div class="form-row"><label class="form-lbl">Jam</label><input class="form-input" type="time" value="09:00"></div>
+                  </div>
+                  <div class="alert-warn">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="flex-shrink:0"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    Untuk menghindari spam, interval antar pesan minimal 3 detik. Pengiriman ke 1.000 kontak ≈ 50 menit.
+                  </div>
+                </div>
+              </div>
+
+              <button class="hbtn hbtn-wa" style="justify-content:center;padding:10px;font-size:13px" onclick="kirimBlast()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                Kirim Blast Sekarang
+              </button>
+            </div>
+
+            <!-- RIGHT: preview -->
+            <div style="display:flex;flex-direction:column;gap:11px">
+              <div class="table-card">
+                <div class="table-card-header"><div class="table-card-title">Preview Pesan</div><span class="badge badge-wa" style="font-size:10px">Live Preview</span></div>
+                <div style="padding:16px;display:flex;justify-content:center">
+                  <div class="wa-preview-wrap">
+                    <div class="wa-phone">
+                      <div class="wa-phone-bar">
+                        <div class="wa-phone-avatar">👤</div>
+                        <div><div class="wa-phone-name">Anisa Rahayu</div><div class="wa-phone-status">online</div></div>
+                      </div>
+                      <div class="wa-phone-body">
+                        <div class="wa-bubble">
+                          <div id="preview-text">Halo <em>Anisa</em>, ada penawaran spesial untuk kamu! 🎉<br><br>Tulis pesan di sebelah kiri untuk melihat preview.</div>
+                          <div class="wa-bubble-time">10:30 ✓✓</div>
+                        </div>
+                      </div>
+                    </div>
+                    <div style="font-size:11px;color:var(--gray-400);text-align:center;margin-top:8px">Preview menggunakan data kontak pertama</div>
+                  </div>
+                </div>
+              </div>
+              <!-- Ringkasan -->
+              <div class="table-card">
+                <div class="table-card-header"><div class="table-card-title">Ringkasan Blast</div></div>
+                <div style="padding:12px 14px;display:flex;flex-direction:column;gap:7px">
+                  <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--gray-500)">Jumlah Penerima</span><span style="font-weight:700;color:var(--wa-dark)" id="summary-count">—</span></div>
+                  <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--gray-500)">Estimasi Waktu</span><span style="font-weight:600" id="summary-eta">—</span></div>
+                  <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--gray-500)">Template</span><span style="font-weight:600" id="summary-tpl">—</span></div>
+                  <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--gray-500)">Jadwal</span><span style="font-weight:600" id="summary-jadwal">Kirim Sekarang</span></div>
+                  <div style="height:1px;background:var(--gray-100);margin:4px 0"></div>
+                  <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--gray-500)">Estimasi Biaya</span><span style="font-weight:700;color:var(--blue-600)" id="summary-cost">—</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== TAB: TEMPLATE ===== -->
+        <div class="wa-layout tab-content" id="tab-template">
+          <div class="toolbar" style="flex-shrink:0">
+            <div class="search-bar"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="flex-shrink:0;color:var(--gray-400)"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><input type="text" placeholder="Cari template..."></div>
+            <select class="sel"><option>Semua Kategori</option><option>Promo &amp; Diskon</option><option>Follow-up</option><option>Re-engagement</option><option>Broadcast Info</option></select>
+            <div style="margin-left:auto">
+              <button class="hbtn hbtn-wa" onclick="openBuatTemplate()">+ Buat Template</button>
+            </div>
+          </div>
+          <div class="tpl-grid" id="tpl-grid"></div>
+        </div>
+
+        <!-- ===== TAB: KONTAK ===== -->
+        <div class="wa-layout tab-content" id="tab-kontak">
+          <div class="stat-row stat-3" style="flex-shrink:0">
+            <div class="stat-card"><div class="stat-accent" style="background:var(--wa)"></div><div class="stat-lbl">Total Kontak</div><div class="stat-val">1.284</div><div class="stat-sub stat-up">↑ 84 bulan ini</div></div>
+            <div class="stat-card"><div class="stat-accent" style="background:var(--blue-500)"></div><div class="stat-lbl">Kontak Aktif (30 hari)</div><div class="stat-val">892</div><div class="stat-sub stat-neu">69,5% dari total</div></div>
+            <div class="stat-card"><div class="stat-accent" style="background:var(--red)"></div><div class="stat-lbl">Unsubscribe</div><div class="stat-val" style="font-size:18px">32</div><div class="stat-sub" style="color:var(--gray-400)">2,5% dari total</div></div>
+          </div>
+          <div class="toolbar" style="flex-shrink:0">
+            <div class="search-bar"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="flex-shrink:0;color:var(--gray-400)"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><input type="text" placeholder="Cari nama / nomor HP..."></div>
+            <select class="sel"><option>Semua Segmen</option><option>Pelanggan Aktif</option><option>Pelanggan Baru</option><option>Tidak Aktif 90 hari</option><option>Pembeli VIP</option></select>
+            <select class="sel"><option>Semua Channel</option><option>Shopee</option><option>Tokopedia</option><option>TikTok</option><option>Lazada</option></select>
+            <div style="margin-left:auto;display:flex;gap:6px">
+              <button class="hbtn hbtn-ghost" onclick="showToast('Import kontak CSV','info')">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Import CSV
+              </button>
+              <button class="hbtn hbtn-wa" onclick="showToast('Kontak dari marketplace disinkronkan','success')">Sinkron dari Marketplace</button>
+            </div>
+          </div>
+          <div class="table-card" style="flex:1">
+            <div class="table-card-body"><table><thead><tr><th><input type="checkbox"></th><th>Nama</th><th>No. HP</th><th>Segmen</th><th>Channel</th><th>Total Order</th><th>Total Belanja</th><th>Terakhir Order</th><th>Status</th></tr></thead>
+            <tbody id="kontak-tbody"></tbody></table></div>
+          </div>
+        </div>
+
+        <!-- ===== TAB: AUTOPILOT ===== -->
+        <div class="wa-layout tab-content" id="tab-autopilot">
+          <div class="alert-info" style="flex-shrink:0">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="flex-shrink:0;margin-top:1px"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            <span>Autopilot mengirim pesan WA secara otomatis berdasarkan trigger tertentu. Aktifkan dan atur template pesan untuk setiap trigger.</span>
+          </div>
+          <div id="autopilot-list" style="display:flex;flex-direction:column;gap:10px;flex-shrink:0"></div>
+          <div class="table-card">
+            <div class="table-card-header"><div class="table-card-title">Riwayat Terkirim Autopilot (24 jam terakhir)</div><span class="badge badge-wa">127 pesan</span></div>
+            <div class="table-card-body"><table><thead><tr><th>Waktu</th><th>Trigger</th><th>Penerima</th><th>Template</th><th>Status</th></tr></thead>
+            <tbody id="autopilot-log"></tbody></table></div>
+          </div>
+        </div>
+
+        <!-- ===== TAB: ANALITIK ===== -->
+        <div class="wa-layout tab-content" id="tab-analitik">
+          <div class="stat-row stat-4" style="flex-shrink:0">
+            <div class="stat-card"><div class="stat-accent" style="background:var(--wa)"></div><div class="stat-lbl">Blast Bulan Ini</div><div class="stat-val">14</div><div class="stat-sub stat-up">↑ 4 vs bulan lalu</div></div>
+            <div class="stat-card"><div class="stat-accent" style="background:var(--blue-500)"></div><div class="stat-lbl">Avg. Open Rate</div><div class="stat-val">78%</div><div class="stat-sub" style="color:var(--green)">Sangat Baik</div></div>
+            <div class="stat-card"><div class="stat-accent" style="background:var(--green)"></div><div class="stat-lbl">Revenue dari Blast</div><div class="stat-val" style="font-size:16px">Rp 11,2 jt</div><div class="stat-sub stat-up">↑ 34%</div></div>
+            <div class="stat-card"><div class="stat-accent" style="background:var(--purple)"></div><div class="stat-lbl">ROI Blast</div><div class="stat-val">18×</div><div class="stat-sub stat-up">Cost: Rp 620 rb</div></div>
+          </div>
+          <div class="two-col">
+            <div class="table-card">
+              <div class="table-card-header"><div class="table-card-title">Performa per Blast</div></div>
+              <div class="table-card-body"><table><thead><tr><th>Blast</th><th>Terkirim</th><th>Dibaca</th><th>Klik</th><th>Order</th><th>Revenue</th></tr></thead>
+              <tbody id="analitik-tbody"></tbody></table></div>
+            </div>
+            <div class="table-card">
+              <div class="table-card-header"><div class="table-card-title">Jam Terbaik Kirim Blast</div></div>
+              <div style="padding:14px;display:flex;flex-direction:column;gap:6px" id="jam-terbaik"></div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /wa-main -->
+    </div><!-- /wa-wrapper -->
+  </div><!-- /content -->
+</div><!-- /main -->
+</div><!-- /app -->
+
+<!-- TEMPLATE PICKER MODAL -->
+<div class="modal-overlay" id="tpl-picker-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div style="width:32px;height:32px;border-radius:8px;background:var(--wa-bg);display:flex;align-items:center;justify-content:center;font-size:16px">📝</div>
+      <div class="modal-title">Pilih Template</div>
+      <button class="modal-close-btn" onclick="closeTplPicker()">✕</button>
+    </div>
+    <div class="modal-body" id="tpl-picker-body"></div>
+    <div class="modal-footer">
+      <button class="hbtn hbtn-ghost" onclick="closeTplPicker()">Batal</button>
+      <button class="hbtn hbtn-wa" onclick="applyTemplate()">Gunakan Template Ini</button>
+    </div>
+  </div>
+</div>
+
+<!-- BUAT TEMPLATE MODAL -->
+<div class="modal-overlay" id="buat-tpl-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div style="width:32px;height:32px;border-radius:8px;background:var(--wa-bg);display:flex;align-items:center;justify-content:center;font-size:16px">✏️</div>
+      <div class="modal-title">Buat Template Baru</div>
+      <button class="modal-close-btn" onclick="document.getElementById('buat-tpl-modal').classList.remove('open')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row"><label class="form-lbl">Nama Template</label><input class="form-input" placeholder="Cth: Promo Akhir Bulan"></div>
+      <div class="form-row"><label class="form-lbl">Kategori</label>
+        <select class="form-input sel"><option>Promo &amp; Diskon</option><option>Follow-up Order</option><option>Re-engagement</option><option>Broadcast Info</option><option>Autopilot</option></select>
+      </div>
+      <div class="form-row">
+        <label class="form-lbl">Isi Template</label>
+        <textarea class="msg-editor" style="min-height:120px" placeholder="Halo {{nama}}, ada promo spesial..."></textarea>
+        <div style="font-size:10.5px;color:var(--gray-400);margin-top:4px">Gunakan {{nama}}, {{produk}}, {{kode_voucher}}, {{tgl_expired}} sebagai variabel dinamis</div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="hbtn hbtn-ghost" onclick="document.getElementById('buat-tpl-modal').classList.remove('open')">Batal</button>
+      <button class="hbtn hbtn-wa" onclick="saveTemplate()">Simpan Template</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toast-wrap"></div>
+
+<script>
+// ============================================================ DATA
+const blastData = [
+  {id:'b1',nama:'Flash Sale Siang Juni',tpl:'Promo Flash Sale',segmen:'Semua Pelanggan',kirim:1284,terkirim:1248,dibaca:978,klik:312,order:89,status:'selesai',tgl:'04 Jun 2026, 10:00'},
+  {id:'b2',nama:'Follow-up Pelanggan Tidak Aktif',tpl:'Re-engagement',segmen:'Tidak Aktif 90 Hari',kirim:342,terkirim:338,dibaca:201,klik:78,order:22,status:'selesai',tgl:'03 Jun 2026, 09:00'},
+  {id:'b3',nama:'Promo Starterkit Bundle',tpl:'Promo Bundle',segmen:'Pembeli VIP',kirim:87,terkirim:87,dibaca:72,klik:41,order:18,status:'selesai',tgl:'02 Jun 2026, 19:00'},
+  {id:'b4',nama:'Blast Harbolnas Persiapan',tpl:'Broadcast Info',segmen:'Semua Pelanggan',kirim:1284,terkirim:0,dibaca:0,klik:0,order:0,status:'scheduled',tgl:'10 Jun 2026, 08:00'},
+  {id:'b5',nama:'Follow-up Order Selesai',tpl:'Follow-up Review',segmen:'Beli 7 Hari Lalu',kirim:211,terkirim:144,dibaca:111,klik:33,order:9,status:'sending',tgl:'05 Jun 2026, 10:30'},
+  {id:'b6',nama:'Draft Promo Lebaran',tpl:'—',segmen:'Belum dipilih',kirim:0,terkirim:0,dibaca:0,klik:0,order:0,status:'draft',tgl:'Dibuat 01 Jun 2026'},
+];
+
+const templates = [
+  {id:'t1',nama:'Promo Flash Sale',cat:'Promo & Diskon',icon:'⚡',pesan:'Halo *{{nama}}* 👋\n\n⚡ *FLASH SALE* berlangsung sekarang!\n🔥 Diskon {{diskon}}% untuk *{{produk}}*\n⏰ Hanya sampai {{jam_selesai}} WIB\n\n🛒 Beli sekarang:\n{{link_produk}}\n\nGunakan kode: *{{kode_voucher}}*\n\n_Hypospot Official_',vars:['nama','diskon','produk','jam_selesai','kode_voucher']},
+  {id:'t2',nama:'Follow-up Review',cat:'Follow-up Order',icon:'⭐',pesan:'Halo *{{nama}}* 😊\n\nPesanan kamu *{{no_pesanan}}* sudah diterima ya!\n\nBoleh kasih ulasan di toko kami? Review kamu sangat membantu 🙏\n\n👉 Link ulasan: {{link_review}}\n\nAda pertanyaan? Balas pesan ini ya!',vars:['nama','no_pesanan','link_review']},
+  {id:'t3',nama:'Re-engagement',cat:'Re-engagement',icon:'🤝',pesan:'Halo *{{nama}}*, kamu sudah lama tidak belanja di Hypospot nih 😢\n\nKami punya *VOUCHER SPESIAL* untukmu:\n🎟 Kode: *{{kode_voucher}}*\n💰 Diskon {{nilai_diskon}}\n📅 Berlaku s/d {{tgl_expired}}\n\nYuk belanja lagi! 🛍',vars:['nama','kode_voucher','nilai_diskon','tgl_expired']},
+  {id:'t4',nama:'Broadcast Info Produk Baru',cat:'Broadcast Info',icon:'📦',pesan:'Halo *{{nama}}*! 🎉\n\nKami punya *PRODUK BARU* yang sudah kamu tunggu!\n\n✅ *{{nama_produk}}*\n💰 Harga: {{harga}}\n📌 Tersedia di: Shopee, Tokopedia & TikTok\n\nCek sekarang sebelum kehabisan! 👇\n{{link_produk}}',vars:['nama','nama_produk','harga','link_produk']},
+];
+
+const kontakData = [
+  {nama:'Anisa Rahayu',hp:'+62 812-3456-7890',segmen:'Pembeli VIP',channel:'shopee',order:7,belanja:642000,lastOrder:'04 Jun 2026',status:'aktif'},
+  {nama:'Budi Wibowo',hp:'+62 878-5555-1234',segmen:'Pelanggan Baru',channel:'tiktok',order:2,belanja:245000,lastOrder:'04 Jun 2026',status:'aktif'},
+  {nama:'Dewi Maharani',hp:'+62 856-9988-0011',segmen:'Pelanggan Aktif',channel:'tokped',order:4,belanja:512000,lastOrder:'04 Jun 2026',status:'aktif'},
+  {nama:'Rizky Prabowo',hp:'+62 821-7766-5544',segmen:'Pelanggan Aktif',channel:'shopee',order:9,belanja:384000,lastOrder:'03 Jun 2026',status:'aktif'},
+  {nama:'Hendra Agus',hp:'+62 815-3322-9900',segmen:'Pembeli VIP',channel:'lazada',order:3,belanja:756000,lastOrder:'03 Jun 2026',status:'aktif'},
+  {nama:'Maya Wulandari',hp:'+62 812-0011-2233',segmen:'Tidak Aktif',channel:'shopee',order:1,belanja:50000,lastOrder:'30 Mei 2026',status:'unsubscribe'},
+  {nama:'Nadia Fitriani',hp:'+62 877-4433-2211',segmen:'Pembeli VIP',channel:'tokped',order:5,belanja:920000,lastOrder:'03 Jun 2026',status:'aktif'},
+  {nama:'Ahmad Fauzi',hp:'+62 856-1122-3344',segmen:'Pelanggan Aktif',channel:'tiktok',order:6,belanja:580000,lastOrder:'03 Jun 2026',status:'aktif'},
+];
+
+const segmenData = [
+  {id:'s-semua',lbl:'Semua Pelanggan',count:1284},
+  {id:'s-aktif',lbl:'Pelanggan Aktif (30 hr)',count:892},
+  {id:'s-baru',lbl:'Pelanggan Baru',count:134},
+  {id:'s-vip',lbl:'Pembeli VIP',count:87},
+  {id:'s-inactive',lbl:'Tidak Aktif 90 Hari',count:342},
+  {id:'s-7hari',lbl:'Beli 7 Hari Lalu',count:211},
+];
+
+const autopilotData = [
+  {trigger:'Setelah order selesai',desc:'Kirim pesan terima kasih + minta ulasan 3 hari setelah pesanan selesai',icon:'⭐',tpl:'Follow-up Review',on:true,terkirim:892},
+  {trigger:'Ulang tahun pelanggan',desc:'Kirim ucapan + voucher spesial di hari ulang tahun',icon:'🎂',tpl:'Birthday Voucher',on:true,terkirim:44},
+  {trigger:'Pelanggan tidak aktif 30 hari',desc:'Kirim pesan re-engagement dengan penawaran khusus',icon:'🤝',tpl:'Re-engagement',on:false,terkirim:0},
+  {trigger:'Stok produk favorit tersedia',desc:'Notifikasi otomatis ketika produk yang pernah dibeli kembali ready',icon:'📦',tpl:'Back in Stock',on:true,terkirim:128},
+  {trigger:'Keranjang ditinggalkan',desc:'Ingatkan pelanggan yang chat tapi tidak jadi order dalam 24 jam',icon:'🛒',tpl:'Cart Reminder',on:false,terkirim:0},
+  {trigger:'Setelah chat tapi tidak order',desc:'Follow-up otomatis 6 jam setelah chat ditutup tanpa konversi',icon:'💬',tpl:'Chat Follow-up',on:true,terkirim:221},
+];
+
+const autopilotLog = [
+  {waktu:'10:28',trigger:'Setelah order selesai',penerima:'Anisa Rahayu',tpl:'Follow-up Review',status:'terkirim'},
+  {waktu:'10:15',trigger:'Keranjang Ditinggalkan',penerima:'Hendra Agus',tpl:'Cart Reminder',status:'gagal'},
+  {waktu:'09:55',trigger:'Stok ready',penerima:'Dewi Maharani',tpl:'Back in Stock',status:'terkirim'},
+  {waktu:'09:30',trigger:'Setelah order selesai',penerima:'Rizky Prabowo',tpl:'Follow-up Review',status:'terkirim'},
+  {waktu:'09:00',trigger:'Ulang Tahun',penerima:'Nadia Fitriani',tpl:'Birthday Voucher',status:'terkirim'},
+];
+
+const analitikData = [
+  {nama:'Flash Sale Siang',kirim:1284,dibaca:978,klik:312,order:89,revenue:4820000},
+  {nama:'Re-engagement',kirim:342,dibaca:201,klik:78,order:22,revenue:1340000},
+  {nama:'Promo Bundle',kirim:87,dibaca:72,klik:41,order:18,revenue:3150000},
+  {nama:'Follow-up Review',kirim:211,dibaca:144,klik:33,order:9,revenue:620000},
+];
+
+const jamData = [
+  {jam:'08:00–10:00',rate:72,label:'Pagi — Buka HP'},
+  {jam:'12:00–13:00',rate:65,label:'Istirahat siang'},
+  {jam:'19:00–21:00',rate:88,label:'Prime time malam'},
+  {jam:'21:00–22:00',rate:81,label:'Santai malam'},
+  {jam:'06:00–08:00',rate:54,label:'Pagi awal'},
+];
+
+const chMeta = {shopee:{cls:'plat-shopee',lbl:'S'},tokped:{cls:'plat-tokped',lbl:'T'},tiktok:{cls:'plat-tiktok',lbl:'TT'},lazada:{cls:'plat-lazada',lbl:'L'}};
+const fmtRp = n=>'Rp '+n.toLocaleString('id-ID');
+
+// ============================================================ TAB
+let currentTab='blast';
+function switchTab(tab,el){
+  currentTab=tab;
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.page-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tab-'+tab).classList.add('active');
+  if(el) el.classList.add('active');
+}
+
+// ============================================================ RENDER BLAST
+function renderBlast(){
+  const g=document.getElementById('blast-grid');
+  const statusMap={selesai:{cls:'badge-green',lbl:'Selesai'},scheduled:{cls:'badge-blue',lbl:'Terjadwal'},sending:{cls:'badge-wa',lbl:'⏳ Sedang Kirim'},draft:{cls:'badge-gray',lbl:'Draft'}};
+  g.innerHTML=blastData.map(b=>{
+    const s=statusMap[b.status];
+    const sent=b.kirim>0?Math.round(b.terkirim/b.kirim*100):0;
+    const read=b.terkirim>0?Math.round(b.dibaca/b.terkirim*100):0;
+    const click=b.dibaca>0?Math.round(b.klik/b.dibaca*100):0;
+    return `<div class="blast-card">
+      <div class="blast-card-head">
+        <div class="blast-icon">${b.status==='scheduled'?'📅':b.status==='draft'?'📝':b.status==='sending'?'📡':'📨'}</div>
+        <div style="flex:1">
+          <div class="blast-title">${b.nama}</div>
+          <div class="blast-sub">${b.segmen} · ${b.tpl}</div>
+          <div style="font-size:10.5px;color:var(--gray-400);margin-top:2px">${b.tgl}</div>
+        </div>
+        <span class="badge ${s.cls}">${s.lbl}</span>
+      </div>
+      ${b.status!=='draft'?`
+      <div class="blast-stats">
+        <div class="blast-stat"><div class="blast-stat-lbl">Terkirim</div><div class="blast-stat-val">${b.terkirim.toLocaleString('id-ID')}</div></div>
+        <div class="blast-stat"><div class="blast-stat-lbl">Dibaca</div><div class="blast-stat-val" style="color:var(--blue-600)">${read}%</div></div>
+        <div class="blast-stat"><div class="blast-stat-lbl">Klik</div><div class="blast-stat-val" style="color:var(--orange)">${click}%</div></div>
+        <div class="blast-stat"><div class="blast-stat-lbl">Order</div><div class="blast-stat-val" style="color:var(--green)">${b.order}</div></div>
+      </div>
+      ${b.status==='sending'?`
+      <div>
+        <div style="display:flex;justify-content:space-between;font-size:10.5px;color:var(--gray-400);margin-bottom:3px"><span>Progress pengiriman</span><span>${b.terkirim}/${b.kirim}</span></div>
+        <div class="blast-prog-bar"><div class="blast-prog-fill" style="width:${sent}%;background:var(--wa)"></div></div>
+      </div>`:''}
+      `:`<div style="text-align:center;padding:12px;font-size:11.5px;color:var(--gray-400)">Blast belum dikonfigurasi</div>`}
+      <div class="blast-foot">
+        ${b.status==='selesai'?`<button class="hbtn hbtn-ghost" onclick="showToast('Membuka detail analitik','info')">📊 Detail</button>
+        <button class="hbtn hbtn-wa" onclick="showToast('Blast duplikat dibuat','success')">Kirim Ulang</button>`:''}
+        ${b.status==='scheduled'?`<button class="hbtn hbtn-ghost" onclick="showToast('Edit jadwal blast','info')">Edit</button>
+        <button class="hbtn hbtn-danger" style="background:var(--red);color:#fff;border:none" onclick="showToast('Blast dibatalkan','')">Batalkan</button>`:''}
+        ${b.status==='draft'?`<button class="hbtn hbtn-ghost" onclick="switchTab('buat',null);document.querySelectorAll('.page-tab')[1].classList.add('active')">Lanjut Edit</button>
+        <button class="hbtn hbtn-ghost" style="color:var(--red)" onclick="showToast('Draft dihapus','')">Hapus</button>`:''}
+        ${b.status==='sending'?`<button class="hbtn hbtn-ghost" onclick="showToast('Pengiriman dijeda','')">⏸ Jeda</button>`:''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ============================================================ RENDER TEMPLATE
+function renderTemplates(){
+  const g=document.getElementById('tpl-grid');
+  g.innerHTML=templates.map(t=>`<div class="tpl-card" onclick="selectTpl('${t.id}',this)">
+    <div class="tpl-card-check">✓</div>
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+      <div style="width:32px;height:32px;border-radius:8px;background:var(--wa-bg);display:flex;align-items:center;justify-content:center;font-size:16px">${t.icon}</div>
+      <div>
+        <div class="tpl-title">${t.nama}</div>
+        <div class="tpl-cat"><span class="badge badge-wa" style="font-size:9.5px">${t.cat}</span></div>
+      </div>
+    </div>
+    <div class="tpl-preview">${t.pesan.replace(/{{(\w+)}}/g,'<span class="tpl-var">{{$1}}</span>').replace(/\n/g,'<br>').replace(/\*(.*?)\*/g,'<b>$1</b>').substring(0,200)}...</div>
+    <div style="display:flex;gap:6px;margin-top:10px">
+      <button class="hbtn hbtn-ghost" style="font-size:11px;flex:1;justify-content:center" onclick="event.stopPropagation();useTpl('${t.id}')">Gunakan</button>
+      <button class="hbtn hbtn-ghost" style="font-size:11px;padding:5px 8px" onclick="event.stopPropagation();showToast('Edit template '+t.nama,'info')">Edit</button>
+    </div>
+  </div>`).join('');
+
+  // Add new template card
+  g.innerHTML+=`<div class="tpl-card" style="border:2px dashed var(--gray-200);background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:180px;cursor:pointer" onclick="openBuatTemplate()">
+    <div style="font-size:28px;margin-bottom:8px">✏️</div>
+    <div style="font-size:12.5px;font-weight:600;color:var(--gray-500)">Buat Template Baru</div>
+  </div>`;
+}
+
+// ============================================================ RENDER KONTAK
+function renderKontak(){
+  const tbody=document.getElementById('kontak-tbody');
+  tbody.innerHTML=kontakData.map(k=>{
+    const ch=chMeta[k.channel];
+    return `<tr>
+      <td><input type="checkbox"></td>
+      <td><div style="font-size:12px;font-weight:500;color:var(--gray-800)">${k.nama}</div></td>
+      <td style="font-family:monospace;font-size:11.5px;color:var(--gray-600)">${k.hp}</td>
+      <td><span class="badge ${k.segmen==='Pembeli VIP'?'badge-purple':k.segmen==='Pelanggan Baru'?'badge-blue':k.segmen==='Tidak Aktif'?'badge-gray':'badge-green'}" style="font-size:10px">${k.segmen}</span></td>
+      <td><span class="plat-icon ${ch.cls}" style="width:16px;height:16px;font-size:8px">${ch.lbl}</span></td>
+      <td style="font-weight:600;text-align:center">${k.order}</td>
+      <td style="font-weight:600;color:var(--green)">${fmtRp(k.belanja)}</td>
+      <td style="font-size:11px;color:var(--gray-500)">${k.lastOrder}</td>
+      <td><span class="badge ${k.status==='aktif'?'badge-green':'badge-red'}">${k.status==='aktif'?'Aktif':'Unsubscribe'}</span></td>
+    </tr>`;
+  }).join('');
+}
+
+// ============================================================ SEGMEN PILLS
+let selectedSegmen=new Set();
+function renderSegmenPills(){
+  const wrap=document.getElementById('segmen-pills');
+  wrap.innerHTML=segmenData.map(s=>`
+    <div class="kontak-tag" id="${s.id}" onclick="toggleSegmen('${s.id}',${s.count})">
+      ${s.lbl} <span class="badge badge-gray" style="font-size:9.5px">${s.count.toLocaleString('id-ID')}</span>
+    </div>
+  `).join('');
+}
+function toggleSegmen(id,count){
+  const el=document.getElementById(id);
+  if(selectedSegmen.has(id)){selectedSegmen.delete(id);el.classList.remove('active')}
+  else{selectedSegmen.add(id);el.classList.add('active')}
+  const total=[...selectedSegmen].reduce((a,sid)=>{const s=segmenData.find(x=>x.id===sid);return a+(s?s.count:0)},0);
+  document.getElementById('kontak-count').textContent=total.toLocaleString('id-ID')+' kontak';
+  document.getElementById('summary-count').textContent=total.toLocaleString('id-ID')+' penerima';
+  const mnt=Math.round(total*3/60);
+  document.getElementById('summary-eta').textContent=mnt<60?mnt+' menit':Math.floor(mnt/60)+'j '+mnt%60+'m';
+  document.getElementById('summary-cost').textContent=total>0?'Rp '+Math.round(total*0.5).toLocaleString('id-ID'):'—';
+}
+
+// ============================================================ VAR TAGS
+const varTags=[
+  {lbl:'{{nama}}',hint:'Nama pelanggan'},
+  {lbl:'{{no_pesanan}}',hint:'Nomor pesanan'},
+  {lbl:'{{produk}}',hint:'Nama produk'},
+  {lbl:'{{kode_voucher}}',hint:'Kode voucher'},
+  {lbl:'{{diskon}}',hint:'Persen diskon'},
+  {lbl:'{{tgl_expired}}',hint:'Tgl kadaluarsa'},
+  {lbl:'{{link_produk}}',hint:'Link produk'},
+];
+function renderVarTags(){
+  document.getElementById('var-row').innerHTML=varTags.map(v=>`
+    <div class="var-tag" title="${v.hint}" onclick="insertVar('${v.lbl}')">${v.lbl}</div>
+  `).join('');
+}
+function insertVar(v){
+  const ta=document.getElementById('msg-editor');
+  const s=ta.selectionStart,e=ta.selectionEnd;
+  ta.value=ta.value.substring(0,s)+v+ta.value.substring(e);
+  ta.selectionStart=ta.selectionEnd=s+v.length;
+  ta.focus();
+  updatePreview();
+}
+
+// ============================================================ PREVIEW
+function updatePreview(){
+  const raw=document.getElementById('msg-editor').value;
+  const len=raw.length;
+  document.getElementById('char-count').textContent=len;
+  let html=raw
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/\*([^*]+)\*/g,'<b>$1</b>')
+    .replace(/{{nama}}/g,'<em>Anisa</em>')
+    .replace(/{{no_pesanan}}/g,'<em>#SP-8845</em>')
+    .replace(/{{produk}}/g,'<em>HypoGlue 30ml</em>')
+    .replace(/{{kode_voucher}}/g,'<em>HYPO10</em>')
+    .replace(/{{diskon}}/g,'<em>20</em>')
+    .replace(/{{tgl_expired}}/g,'<em>30 Jun 2026</em>')
+    .replace(/{{link_produk}}/g,'<em>bit.ly/hypo1</em>')
+    .replace(/{{(\w+)}}/g,'<em>[$1]</em>')
+    .replace(/\n/g,'<br>');
+  document.getElementById('preview-text').innerHTML=html||'<span style="color:var(--gray-300)">Tulis pesan di sebelah kiri...</span>';
+}
+
+// ============================================================ JADWAL
+function toggleJadwal(el){
+  document.getElementById('jadwal-picker').style.display=el.value==='later'?'grid':'none';
+  document.getElementById('summary-jadwal').textContent=el.value==='later'?'Terjadwal':'Kirim Sekarang';
+}
+
+// ============================================================ RENDER AUTOPILOT
+function renderAutopilot(){
+  const list=document.getElementById('autopilot-list');
+  list.innerHTML=autopilotData.map((a,i)=>`<div class="auto-card">
+    <div class="auto-icon" style="background:var(--wa-bg)">${a.icon}</div>
+    <div class="auto-body">
+      <div class="auto-title">${a.trigger}</div>
+      <div class="auto-sub">${a.desc}</div>
+      <div style="font-size:11px;color:var(--gray-400);margin-top:4px">Template: <b>${a.tpl}</b> · ${a.on?`<span style="color:var(--green)">${a.terkirim.toLocaleString('id-ID')} terkirim bulan ini</span>`:'Nonaktif'}</div>
+    </div>
+    <div class="toggle-wrap">
+      <span style="font-size:11px;color:var(--gray-400)">${a.on?'Aktif':'Nonaktif'}</span>
+      <div class="toggle ${a.on?'on':''}" onclick="toggleAuto(this,${i})" id="auto-toggle-${i}"><div class="toggle-knob"></div></div>
+    </div>
+    <button class="hbtn hbtn-ghost" style="font-size:11px;padding:5px 9px;margin-left:4px" onclick="showToast('Edit autopilot: '+atob('${btoa(a.trigger)}'),'info')">Edit</button>
+  </div>`).join('');
+
+  const logTbody=document.getElementById('autopilot-log');
+  logTbody.innerHTML=autopilotLog.map(l=>`<tr>
+    <td style="font-size:11.5px;color:var(--gray-500)">${l.waktu}</td>
+    <td><span class="badge badge-wa" style="font-size:10px">${l.trigger}</span></td>
+    <td style="font-size:12px;font-weight:500">${l.penerima}</td>
+    <td style="font-size:11.5px;color:var(--gray-600)">${l.tpl}</td>
+    <td><span class="badge ${l.status==='terkirim'?'badge-green':'badge-red'}">${l.status}</span></td>
+  </tr>`).join('');
+}
+function toggleAuto(el,i){
+  el.classList.toggle('on');
+  autopilotData[i].on=el.classList.contains('on');
+  showToast(autopilotData[i].on?'Autopilot diaktifkan ✓':'Autopilot dinonaktifkan',autopilotData[i].on?'success':'');
+}
+
+// ============================================================ RENDER ANALITIK
+function renderAnalitik(){
+  const tbody=document.getElementById('analitik-tbody');
+  tbody.innerHTML=analitikData.map(a=>{
+    const readRate=Math.round(a.dibaca/a.kirim*100);
+    const clickRate=a.dibaca>0?Math.round(a.klik/a.dibaca*100):0;
+    return `<tr>
+      <td style="font-size:12px;font-weight:500">${a.nama}</td>
+      <td>${a.kirim.toLocaleString('id-ID')}</td>
+      <td><span style="font-weight:700;color:${readRate>=75?'var(--green)':readRate>=50?'var(--orange)':'var(--red)'}">${readRate}%</span></td>
+      <td><span style="font-weight:600;color:var(--blue-600)">${clickRate}%</span></td>
+      <td style="font-weight:600;color:var(--green)">${a.order}</td>
+      <td style="font-weight:700;color:var(--green)">${fmtRp(a.revenue)}</td>
+    </tr>`;
+  }).join('');
+
+  const jamEl=document.getElementById('jam-terbaik');
+  jamEl.innerHTML=jamData.sort((a,b)=>b.rate-a.rate).map(j=>`
+    <div style="display:flex;align-items:center;gap:10px">
+      <span style="font-size:11.5px;font-weight:600;color:var(--gray-700);min-width:110px">${j.jam}</span>
+      <div style="flex:1;height:7px;border-radius:4px;background:var(--gray-100);overflow:hidden">
+        <div style="height:100%;width:${j.rate}%;background:${j.rate>=80?'var(--wa)':'var(--wa-dark)'};border-radius:4px;opacity:${j.rate/100+0.2}"></div>
+      </div>
+      <span style="font-size:12px;font-weight:700;color:var(--wa-dark);min-width:30px">${j.rate}%</span>
+      <span style="font-size:10.5px;color:var(--gray-400)">${j.label}</span>
+    </div>
+  `).join('');
+}
+
+// ============================================================ TEMPLATE PICKER
+let selectedTplId=null;
+function openTemplatePickerModal(){
+  document.getElementById('tpl-picker-body').innerHTML=templates.map(t=>`
+    <div class="tpl-card" id="tpick-${t.id}" onclick="selectTplPick('${t.id}')" style="margin-bottom:9px">
+      <div class="tpl-card-check">✓</div>
+      <div style="display:flex;align-items:center;gap:7px;margin-bottom:5px">
+        <span style="font-size:16px">${t.icon}</span>
+        <div class="tpl-title">${t.nama}</div>
+        <span class="badge badge-wa" style="font-size:9.5px;margin-left:auto">${t.cat}</span>
+      </div>
+      <div class="tpl-preview" style="font-size:11px">${t.pesan.replace(/{{(\w+)}}/g,'<span class="tpl-var">{{$1}}</span>').replace(/\n/g,'<br>').replace(/\*(.*?)\*/g,'<b>$1</b>').substring(0,160)}...</div>
+    </div>
+  `).join('');
+  document.getElementById('tpl-picker-modal').classList.add('open');
+}
+function selectTplPick(id){
+  document.querySelectorAll('#tpl-picker-body .tpl-card').forEach(c=>c.classList.remove('selected'));
+  document.getElementById('tpick-'+id).classList.add('selected');
+  selectedTplId=id;
+}
+function closeTplPicker(){document.getElementById('tpl-picker-modal').classList.remove('open')}
+function applyTemplate(){
+  if(!selectedTplId){showToast('Pilih template terlebih dahulu','');return}
+  const t=templates.find(x=>x.id===selectedTplId);
+  if(t){
+    document.getElementById('msg-editor').value=t.pesan;
+    document.getElementById('summary-tpl').textContent=t.nama;
+    updatePreview();
+    showToast('Template "'+t.nama+'" diterapkan','success');
+  }
+  closeTplPicker();
+}
+function useTpl(id){
+  selectedTplId=id;
+  applyTemplate();
+  switchTab('buat',null);
+  document.querySelectorAll('.page-tab')[1].classList.add('active');
+}
+function selectTpl(id,el){
+  document.querySelectorAll('.tpl-card').forEach(c=>c.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedTplId=id;
+}
+
+// ============================================================ LAIN
+function openBuatBlast(){switchTab('buat',null);document.querySelectorAll('.page-tab')[1].classList.add('active')}
+function openBuatTemplate(){document.getElementById('buat-tpl-modal').classList.add('open')}
+function saveTemplate(){document.getElementById('buat-tpl-modal').classList.remove('open');showToast('Template berhasil disimpan!','success')}
+function kirimBlast(){
+  const nm=document.getElementById('blast-name-input').value;
+  if(!nm){showToast('Isi nama blast terlebih dahulu','');return}
+  if(selectedSegmen.size===0){showToast('Pilih minimal 1 segmen kontak','');return}
+  showToast('Blast "'+nm+'" sedang dikirim... 📡','success');
+  setTimeout(()=>showToast('1.284 pesan berhasil diantrekan ✓','success'),2000);
+}
+
+// ============================================================ TOAST
+function showToast(msg,type){
+  const wrap=document.getElementById('toast-wrap');
+  const t=document.createElement('div');
+  t.className=`toast${type==='success'?' ts-success':type==='info'?' ts-info':type==='warn'?' ts-warn':''}`;
+  const icon=type==='success'?'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>':type==='info'?'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/></svg>':'';
+  t.innerHTML=`${icon}<span>${msg}</span>`;
+  wrap.appendChild(t);
+  setTimeout(()=>{t.style.opacity='0';t.style.transform='translateY(6px)';t.style.transition='all .3s';setTimeout(()=>t.remove(),300)},2800);
+}
+
+// ============================================================ INIT
+renderBlast();
+renderTemplates();
+renderKontak();
+renderSegmenPills();
+renderVarTags();
+renderAutopilot();
+renderAnalitik();
+updatePreview();
+</script>
+</body>
+</html>
