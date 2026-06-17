@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>FusiOne Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --blue:#1A63D8;--blue-light:#2176F5;--blue-50:#E8F0FE;
+  --navy:#0C2D6B;--green:#16A34A;--red:#DC2626;--amber:#D97706;
+  --gray-50:#F7F8FA;--gray-100:#EEF0F4;--gray-200:#DDE1E9;
+  --gray-400:#9AA3B5;--gray-600:#4A5366;--gray-800:#1e293b;
+  --white:#fff;--font:'Plus Jakarta Sans',sans-serif;
+  --radius:12px;--radius-sm:8px;
+}
+html,body{height:100%;font-family:var(--font);background:var(--gray-50);color:var(--gray-800)}
+
+/* ── PHONE SHELL ── */
+.phone-shell{
+  width:390px;height:844px;margin:24px auto;
+  background:var(--gray-50);border-radius:44px;
+  box-shadow:0 0 0 10px #1a1a1a,0 30px 80px rgba(0,0,0,.4);
+  overflow:hidden;display:flex;flex-direction:column;position:relative;
+}
+.status-bar{
+  height:44px;background:var(--navy);display:flex;align-items:center;
+  justify-content:space-between;padding:0 28px;flex-shrink:0;
+}
+.status-time{font-size:13px;font-weight:700;color:#fff}
+.status-icons{display:flex;align-items:center;gap:5px;color:#fff}
+
+/* ── TOP HEADER ── */
+.top-header{
+  background:var(--navy);padding:8px 18px 16px;flex-shrink:0;
+}
+.header-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.brand-row{display:flex;align-items:center;gap:8px}
+.brand-icon{width:28px;height:28px;background:var(--blue-light);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff}
+.brand-name{font-size:14px;font-weight:800;color:#fff}
+.brand-sub{font-size:8px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.07em}
+.header-icons{display:flex;align-items:center;gap:8px}
+.h-icon{width:32px;height:32px;border-radius:var(--radius-sm);background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;color:#fff;position:relative}
+.h-dot{position:absolute;top:6px;right:6px;width:6px;height:6px;background:#ef4444;border-radius:50%;border:1.5px solid var(--navy)}
+.greeting-row{display:flex;align-items:center;justify-content:space-between}
+.greeting-text{font-size:11px;color:rgba(255,255,255,.6)}
+.greeting-name{font-size:16px;font-weight:700;color:#fff}
+.date-chip{background:rgba(255,255,255,.12);border-radius:20px;padding:4px 10px;font-size:10px;color:rgba(255,255,255,.7);display:flex;align-items:center;gap:4px}
+
+/* ── SCROLL CONTENT ── */
+.scroll-body{flex:1;overflow-y:auto;overflow-x:hidden;padding:14px 14px 80px;display:flex;flex-direction:column;gap:12px}
+.scroll-body::-webkit-scrollbar{display:none}
+
+/* ── KPI HORIZONTAL SCROLL ── */
+.kpi-label-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.section-title{font-size:12px;font-weight:700;color:var(--gray-800)}
+.see-all{font-size:11px;color:var(--blue);font-weight:600}
+.kpi-scroll{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.kpi-scroll::-webkit-scrollbar{display:none}
+.kpi-card{flex-shrink:0;background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius);padding:12px 14px;min-width:130px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.kpi-card.highlight{background:var(--blue);border-color:var(--blue-light);min-width:150px}
+.kpi-card-label{font-size:10px;color:var(--gray-400);font-weight:500;margin-bottom:4px}
+.kpi-card.highlight .kpi-card-label{color:rgba(255,255,255,.7)}
+.kpi-card-val{font-size:18px;font-weight:700;color:var(--gray-800);letter-spacing:-.5px;line-height:1.2}
+.kpi-card.highlight .kpi-card-val{color:#fff}
+.kpi-card-chg{font-size:10px;font-weight:600;margin-top:3px}
+.up{color:var(--green)}.dn{color:var(--red)}
+.kpi-card.highlight .kpi-card-chg{color:rgba(255,255,255,.8)}
+
+/* ── CARDS ── */
+.card{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius);box-shadow:0 1px 3px rgba(0,0,0,.05);overflow:hidden}
+.card-header{padding:11px 14px;border-bottom:1px solid var(--gray-100);display:flex;align-items:center;justify-content:space-between}
+.card-title{font-size:12px;font-weight:700;color:var(--gray-800)}
+.badge{display:inline-flex;padding:2px 8px;border-radius:20px;font-size:9.5px;font-weight:700}
+.b-blue{background:var(--blue-50);color:var(--blue)}
+.b-red{background:#fee2e2;color:var(--red)}
+.b-gray{background:var(--gray-100);color:var(--gray-600)}
+.b-green{background:#dcfce7;color:var(--green)}
+
+/* ── CHART CARD ── */
+.chart-legend{display:flex;gap:10px;font-size:10px;color:var(--gray-400)}
+.ldot{width:10px;height:3px;border-radius:2px;display:inline-block}
+.chart-wrap{padding:10px 12px 4px}
+
+/* ── CHANNEL BARS ── */
+.channel-list{padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.ch-row{display:flex;align-items:center;gap:8px}
+.pl{width:18px;height:18px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:800;color:#fff;flex-shrink:0}
+.p-sp{background:#EE4D2D}.p-tk{background:#00AA5B}.p-tt{background:#111}.p-lz{background:#0F2AB0}
+.ch-name{font-size:11px;font-weight:500;color:var(--gray-800);min-width:72px}
+.bar-bg{flex:1;height:6px;background:var(--gray-100);border-radius:3px;overflow:hidden}
+.bar-fill{height:100%;border-radius:3px}
+.ch-pct{font-size:10px;font-weight:600;color:var(--gray-800);min-width:38px;text-align:right}
+
+/* ── STATUS DONUT ── */
+.donut-wrap{padding:12px 14px;display:flex;align-items:center;gap:16px}
+.donut-legend{flex:1;display:flex;flex-direction:column;gap:8px}
+.leg-row{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--gray-800)}
+.leg-dot{width:9px;height:9px;border-radius:2px;flex-shrink:0}
+
+/* ── TOP PRODUK ── */
+.produk-list{padding:0}
+.produk-row{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--gray-100)}
+.produk-row:last-child{border-bottom:none}
+.produk-rank{font-size:13px;font-weight:800;color:var(--blue);min-width:16px}
+.produk-info{flex:1;min-width:0}
+.produk-name{font-size:11.5px;font-weight:600;color:var(--gray-800);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.produk-sku{font-size:9.5px;color:var(--gray-400)}
+.produk-right{text-align:right;flex-shrink:0}
+.produk-qty{font-size:12px;font-weight:700;color:var(--gray-800)}
+.produk-rev{font-size:10px;font-weight:600;color:var(--green)}
+
+/* ── CHAT LIST ── */
+.chat-item{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--gray-100)}
+.chat-item:last-of-type{border-bottom:none}
+.chat-avatar{width:32px;height:32px;border-radius:50%;background:var(--blue-50);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;position:relative}
+.chat-badge{position:absolute;bottom:-2px;right:-2px;width:14px;height:14px;border-radius:3px;border:1.5px solid var(--white);display:flex;align-items:center;justify-content:center;font-size:6.5px;font-weight:800;color:#fff}
+.chat-meta{flex:1;min-width:0}
+.chat-name{font-size:12px;font-weight:600;color:var(--gray-800)}
+.chat-preview{font-size:10.5px;color:var(--gray-400);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-time{font-size:10px;color:var(--gray-400);flex-shrink:0}
+.chat-footer{padding:8px 14px;text-align:center;border-top:1px solid var(--gray-100)}
+.chat-footer a{font-size:11px;color:var(--blue);font-weight:600}
+
+/* ── 2 COLUMN GRID ── */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mini-stat{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius);padding:12px 13px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.mini-icon{width:32px;height:32px;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.mini-label{font-size:10px;color:var(--gray-400);font-weight:500;margin-bottom:3px}
+.mini-val{font-size:16px;font-weight:700;color:var(--gray-800);letter-spacing:-.3px}
+.mini-chg{font-size:10px;font-weight:600;margin-top:2px}
+
+/* ── BOTTOM NAV ── */
+.bottom-nav{
+  position:absolute;bottom:0;left:0;right:0;
+  height:72px;background:var(--white);
+  border-top:1px solid var(--gray-200);
+  display:flex;align-items:center;
+  padding:0 8px 8px;
+  box-shadow:0 -4px 16px rgba(0,0,0,.08);
+}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;border-radius:var(--radius-sm);cursor:pointer;position:relative}
+.nav-item.active{background:var(--blue-50)}
+.nav-icon{color:var(--gray-400)}
+.nav-item.active .nav-icon{color:var(--blue)}
+.nav-label{font-size:9.5px;font-weight:600;color:var(--gray-400)}
+.nav-item.active .nav-label{color:var(--blue)}
+.nav-dot{position:absolute;top:6px;right:calc(50% - 12px);width:6px;height:6px;background:var(--red);border-radius:50%;border:1.5px solid var(--white)}
+
+/* ── SEPARATOR SECTION ── */
+.sep{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+</style>
+</head>
+<body>
+
+<div class="phone-shell">
+
+  <!-- Status bar -->
+  <div class="status-bar">
+    <span class="status-time">9:41</span>
+    <div class="status-icons">
+      <svg width="15" height="11" viewBox="0 0 15 11" fill="none"><rect x="0" y="4" width="3" height="7" rx="1" fill="white" opacity=".4"/><rect x="4" y="2.5" width="3" height="8.5" rx="1" fill="white" opacity=".6"/><rect x="8" y="1" width="3" height="10" rx="1" fill="white" opacity=".8"/><rect x="12" y="0" width="3" height="11" rx="1" fill="white"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="white"><path d="M8 2.4C5.6 2.4 3.5 3.4 2 5L0 3C2 1.1 4.9 0 8 0s6 1.1 8 3l-2 2C12.5 3.4 10.4 2.4 8 2.4z" opacity=".4"/><path d="M8 5.5c-1.5 0-2.9.6-3.9 1.6L2 5C3.5 3.5 5.6 2.6 8 2.6s4.5.9 6 2.4L12 7.1C11 6.1 9.6 5.5 8 5.5z" opacity=".7"/><circle cx="8" cy="10" r="2" fill="white"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0" y="1" width="22" height="10" rx="3" stroke="white" stroke-width="1.2" opacity=".5"/><rect x="1.5" y="2.5" width="17" height="7" rx="2" fill="white"/><rect x="23" y="4" width="2" height="4" rx="1" fill="white" opacity=".5"/></svg>
+    </div>
+  </div>
+
+  <!-- Top header (navy) -->
+  <div class="top-header">
+    <div class="header-row">
+      <div class="brand-row">
+        <div class="brand-icon">F1</div>
+        <div>
+          <div class="brand-name">FusiOne</div>
+          <div class="brand-sub">Omnichannel ERP</div>
+        </div>
+      </div>
+      <div class="header-icons">
+        <div class="h-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <div class="h-dot"></div>
+        </div>
+        <div class="h-icon" style="background:rgba(255,255,255,.15);width:32px;height:32px;border-radius:50%;font-size:11px;font-weight:700">DS</div>
+      </div>
+    </div>
+    <div class="greeting-row">
+      <div>
+        <div class="greeting-text">Selamat datang 👋</div>
+        <div class="greeting-name">David Septian</div>
+      </div>
+      <div class="date-chip">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        01–04 Jun 2026
+      </div>
+    </div>
+  </div>
+
+  <!-- Scrollable body -->
+  <div class="scroll-body">
+
+    <!-- KPI Horizontal scroll -->
+    <div>
+      <div class="kpi-label-row">
+        <span class="section-title">Ringkasan Performa</span>
+        <span class="see-all">Lihat Semua</span>
+      </div>
+      <div class="kpi-scroll">
+        <div class="kpi-card highlight">
+          <div class="kpi-card-label">Total Revenue</div>
+          <div class="kpi-card-val">Rp 284,7 Jt</div>
+          <div class="kpi-card-chg">▲ +18.3% vs bln lalu</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-card-label">Gross Profit</div>
+          <div class="kpi-card-val">Rp 136,5 Jt</div>
+          <div class="kpi-card-chg up">▲ +22.4%</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-card-label">Total Order</div>
+          <div class="kpi-card-val">1.328</div>
+          <div class="kpi-card-chg up">▲ +14.6%</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-card-label">HPP</div>
+          <div class="kpi-card-val">Rp 148,2 Jt</div>
+          <div class="kpi-card-chg dn">▼ -2.1%</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-card-label">Gross Margin</div>
+          <div class="kpi-card-val">48.0%</div>
+          <div class="kpi-card-chg up">▲ +2.1pp</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-card-label">AOV</div>
+          <div class="kpi-card-val">Rp 214 Rb</div>
+          <div class="kpi-card-chg up">▲ +3.2%</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mini stats grid -->
+    <div class="grid2">
+      <div class="mini-stat">
+        <div class="mini-icon" style="background:#FEE2E2">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>
+        </div>
+        <div class="mini-label">Pesanan Baru</div>
+        <div class="mini-val">39</div>
+        <div class="mini-chg" style="color:var(--red)">Perlu diproses</div>
+      </div>
+      <div class="mini-stat">
+        <div class="mini-icon" style="background:#dcfce7">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+        <div class="mini-label">Dalam Pengiriman</div>
+        <div class="mini-val">98</div>
+        <div class="mini-chg up">Di kurir</div>
+      </div>
+      <div class="mini-stat">
+        <div class="mini-icon" style="background:#FEF3C7">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2.2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <div class="mini-label">Chat Belum Balas</div>
+        <div class="mini-val">12</div>
+        <div class="mini-chg" style="color:var(--amber)">Segera balas</div>
+      </div>
+      <div class="mini-stat">
+        <div class="mini-icon" style="background:var(--blue-50)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1A63D8" stroke-width="2.2" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+        </div>
+        <div class="mini-label">Biaya Admin MP</div>
+        <div class="mini-val">Rp 14,2 Jt</div>
+        <div class="mini-chg dn">▼ -0.8%</div>
+      </div>
+    </div>
+
+    <!-- Revenue Chart -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Revenue vs Gross Profit</span>
+        <div class="chart-legend">
+          <span style="display:flex;align-items:center;gap:4px"><span class="ldot" style="background:#2176F5"></span>Revenue</span>
+          <span style="display:flex;align-items:center;gap:4px"><span class="ldot" style="background:#16A34A"></span>Gross</span>
+        </div>
+      </div>
+      <div class="chart-wrap">
+        <svg viewBox="0 0 340 110" width="100%">
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2176F5" stop-opacity=".18"/><stop offset="100%" stop-color="#2176F5" stop-opacity="0"/></linearGradient>
+            <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16A34A" stop-opacity=".12"/><stop offset="100%" stop-color="#16A34A" stop-opacity="0"/></linearGradient>
+          </defs>
+          <line x1="0" y1="20" x2="340" y2="20" stroke="#EEF0F4" stroke-width="1"/>
+          <line x1="0" y1="45" x2="340" y2="45" stroke="#EEF0F4" stroke-width="1"/>
+          <line x1="0" y1="70" x2="340" y2="70" stroke="#EEF0F4" stroke-width="1"/>
+          <line x1="0" y1="90" x2="340" y2="90" stroke="#EEF0F4" stroke-width="1"/>
+          <path d="M0 80 C55 72,110 58,165 48 C220 38,275 26,340 14 L340 100 L0 100Z" fill="url(#g1)"/>
+          <path d="M0 88 C55 82,110 72,165 64 C220 56,275 46,340 38 L340 100 L0 100Z" fill="url(#g2)"/>
+          <path d="M0 80 C55 72,110 58,165 48 C220 38,275 26,340 14" fill="none" stroke="#2176F5" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M0 88 C55 82,110 72,165 64 C220 56,275 46,340 38" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="340" cy="14" r="4" fill="#2176F5"/>
+          <circle cx="340" cy="38" r="4" fill="#16A34A"/>
+          <text x="2"   y="107" font-size="9" fill="#9AA3B5" font-family="Plus Jakarta Sans,sans-serif">Des</text>
+          <text x="52"  y="107" font-size="9" fill="#9AA3B5" font-family="Plus Jakarta Sans,sans-serif">Jan</text>
+          <text x="107" y="107" font-size="9" fill="#9AA3B5" font-family="Plus Jakarta Sans,sans-serif">Feb</text>
+          <text x="163" y="107" font-size="9" fill="#9AA3B5" font-family="Plus Jakarta Sans,sans-serif">Mar</text>
+          <text x="220" y="107" font-size="9" fill="#9AA3B5" font-family="Plus Jakarta Sans,sans-serif">Apr</text>
+          <text x="278" y="107" font-size="9" fill="#9AA3B5" font-family="Plus Jakarta Sans,sans-serif">Mei</text>
+          <text x="320" y="107" font-size="9" fill="#2176F5" font-weight="600" font-family="Plus Jakarta Sans,sans-serif">Jun</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Order per Channel -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Order per Channel</span>
+        <span class="badge b-gray">Juni 2026</span>
+      </div>
+      <div class="channel-list">
+        <div class="ch-row">
+          <span class="pl p-sp">S</span>
+          <span class="ch-name">Shopee</span>
+          <div class="bar-bg"><div class="bar-fill" style="width:38.6%;background:#EE4D2D"></div></div>
+          <span class="ch-pct">512 <span style="color:var(--gray-400);font-weight:400">(38.6%)</span></span>
+        </div>
+        <div class="ch-row">
+          <span class="pl p-tk">T</span>
+          <span class="ch-name">Tokopedia</span>
+          <div class="bar-bg"><div class="bar-fill" style="width:30%;background:#00AA5B"></div></div>
+          <span class="ch-pct">398 <span style="color:var(--gray-400);font-weight:400">(30.0%)</span></span>
+        </div>
+        <div class="ch-row">
+          <span class="pl p-tt" style="font-size:7px">TT</span>
+          <span class="ch-name">TikTok Shop</span>
+          <div class="bar-bg"><div class="bar-fill" style="width:21.4%;background:#111"></div></div>
+          <span class="ch-pct">284 <span style="color:var(--gray-400);font-weight:400">(21.4%)</span></span>
+        </div>
+        <div class="ch-row">
+          <span class="pl p-lz">L</span>
+          <span class="ch-name">Lazada</span>
+          <div class="bar-bg"><div class="bar-fill" style="width:10.1%;background:#0F2AB0"></div></div>
+          <span class="ch-pct">134 <span style="color:var(--gray-400);font-weight:400">(10.1%)</span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Status Pesanan + Donut -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Status Pesanan Hari Ini</span>
+        <span class="badge b-blue">187 total</span>
+      </div>
+      <div class="donut-wrap">
+        <svg viewBox="0 0 100 100" width="88" height="88" style="flex-shrink:0">
+          <circle cx="50" cy="50" r="38" fill="none" stroke="#EEF0F4" stroke-width="15"/>
+          <circle cx="50" cy="50" r="38" fill="none" stroke="#2176F5" stroke-width="15" stroke-dasharray="95 144" stroke-dashoffset="0" transform="rotate(-90 50 50)"/>
+          <circle cx="50" cy="50" r="38" fill="none" stroke="#16A34A" stroke-width="15" stroke-dasharray="47 144" stroke-dashoffset="-95" transform="rotate(-90 50 50)"/>
+          <circle cx="50" cy="50" r="38" fill="none" stroke="#D97706" stroke-width="15" stroke-dasharray="24 144" stroke-dashoffset="-142" transform="rotate(-90 50 50)"/>
+          <text x="50" y="54" text-anchor="middle" font-size="14" font-weight="700" fill="#111827" font-family="Plus Jakarta Sans,sans-serif">187</text>
+        </svg>
+        <div class="donut-legend">
+          <div class="leg-row">
+            <span style="display:flex;align-items:center;gap:6px"><span class="leg-dot" style="background:#2176F5"></span>Siap Proses</span>
+            <strong>39</strong>
+          </div>
+          <div class="leg-row">
+            <span style="display:flex;align-items:center;gap:6px"><span class="leg-dot" style="background:#16A34A"></span>Dikirim</span>
+            <strong>98</strong>
+          </div>
+          <div class="leg-row">
+            <span style="display:flex;align-items:center;gap:6px"><span class="leg-dot" style="background:#D97706"></span>Perlu Konfirmasi</span>
+            <strong>50</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top 5 Produk -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Top 5 Produk Terlaris</span>
+        <span class="badge b-blue">Juni 2026</span>
+      </div>
+      <div class="produk-list">
+        <div class="produk-row">
+          <span class="produk-rank">1</span>
+          <div class="produk-info">
+            <div class="produk-name">HypoGlue Lem Sepatu Super</div>
+            <div class="produk-sku">HSBP000001</div>
+          </div>
+          <div class="produk-right">
+            <div class="produk-qty">342 terjual</div>
+            <div class="produk-rev">Rp 49,3 Jt</div>
+          </div>
+        </div>
+        <div class="produk-row">
+          <span class="produk-rank">2</span>
+          <div class="produk-info">
+            <div class="produk-name">Starterkit Premium Paket</div>
+            <div class="produk-sku">HSSK000004</div>
+          </div>
+          <div class="produk-right">
+            <div class="produk-qty">217 terjual</div>
+            <div class="produk-rev">Rp 38,1 Jt</div>
+          </div>
+        </div>
+        <div class="produk-row">
+          <span class="produk-rank">3</span>
+          <div class="produk-info">
+            <div class="produk-name">Silica Gel Anti Jamur 50-200g</div>
+            <div class="produk-sku">HSBP000005</div>
+          </div>
+          <div class="produk-right">
+            <div class="produk-qty">198 terjual</div>
+            <div class="produk-rev">Rp 21,8 Jt</div>
+          </div>
+        </div>
+        <div class="produk-row">
+          <span class="produk-rank">4</span>
+          <div class="produk-info">
+            <div class="produk-name">Alat Press Penjepit Sepatu</div>
+            <div class="produk-sku">HSDV000005</div>
+          </div>
+          <div class="produk-right">
+            <div class="produk-qty">156 terjual</div>
+            <div class="produk-rev">Rp 18,4 Jt</div>
+          </div>
+        </div>
+        <div class="produk-row">
+          <span class="produk-rank">5</span>
+          <div class="produk-info">
+            <div class="produk-name">Amplas Bulat 4 Inch Grid 400</div>
+            <div class="produk-sku">HSDV000034</div>
+          </div>
+          <div class="produk-right">
+            <div class="produk-qty">143 terjual</div>
+            <div class="produk-rev">Rp 12,9 Jt</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pesan Belum Dibalas -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Pesan Belum Dibalas</span>
+        <span class="badge b-red">12 chat</span>
+      </div>
+      <div class="chat-item">
+        <div class="chat-avatar" style="background:#dcfce7;color:#16A34A">AN
+          <div class="chat-badge" style="background:#EE4D2D">S</div>
+        </div>
+        <div class="chat-meta">
+          <div class="chat-name">Anisa Rahayu</div>
+          <div class="chat-preview">Kak stok lem sepatu masih ada?</div>
+        </div>
+        <div class="chat-time">10:32</div>
+      </div>
+      <div class="chat-item">
+        <div class="chat-avatar" style="background:#fef3c7;color:#92400e">RP
+          <div class="chat-badge" style="background:#25D366">W</div>
+        </div>
+        <div class="chat-meta">
+          <div class="chat-name">Rizky Prabowo</div>
+          <div class="chat-preview">Bisa COD gak kak?</div>
+        </div>
+        <div class="chat-time">09:58</div>
+      </div>
+      <div class="chat-item">
+        <div class="chat-avatar" style="background:#fce7f3;color:#9d174d">SM
+          <div class="chat-badge" style="background:linear-gradient(135deg,#E1306C,#833AB4)">I</div>
+        </div>
+        <div class="chat-meta">
+          <div class="chat-name">Siti Munawaroh</div>
+          <div class="chat-preview">Request produk custom bisa?</div>
+        </div>
+        <div class="chat-time">09:21</div>
+      </div>
+      <div class="chat-footer">
+        <a>Lihat Semua Chat →</a>
+      </div>
+    </div>
+
+  </div><!-- /scroll-body -->
+
+  <!-- Bottom Navigation -->
+  <div class="bottom-nav">
+    <div class="nav-item active">
+      <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      <span class="nav-label">Dashboard</span>
+    </div>
+    <div class="nav-item" style="position:relative">
+      <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>
+      <span class="nav-label">Pesanan</span>
+      <div class="nav-dot"></div>
+    </div>
+    <div class="nav-item" style="position:relative">
+      <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span class="nav-label">Chat</span>
+      <div class="nav-dot"></div>
+    </div>
+    <div class="nav-item">
+      <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+      <span class="nav-label">Inventory</span>
+    </div>
+    <div class="nav-item">
+      <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      <span class="nav-label">Finance</span>
+    </div>
+  </div>
+
+</div><!-- /phone-shell -->
+
+</body>
+</html>
